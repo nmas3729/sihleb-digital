@@ -1,6 +1,7 @@
 import { domainToASCII } from 'node:url'
+import { managedPlanOptions } from './managed-plans.ts'
 
-export type ContactFormType = 'contact' | 'express'
+export type ContactFormType = 'contact' | 'managed-plan'
 
 type ContactEnquiry = {
   formType: 'contact'
@@ -14,17 +15,16 @@ type ContactEnquiry = {
   details: string
 }
 
-type ExpressEnquiry = {
-  formType: 'express'
+type ManagedPlanEnquiry = {
+  formType: 'managed-plan'
   name: string
   business: string
   email: string
   phone: string
-  payment: string
-  layout: string
+  plan: string
 }
 
-export type Enquiry = ContactEnquiry | ExpressEnquiry
+export type Enquiry = ContactEnquiry | ManagedPlanEnquiry
 
 export type ParsedEnquiry = {
   enquiry: Enquiry
@@ -56,8 +56,7 @@ const contactServices = [
 
 const packages = ['Essential', 'Launch', 'Growth', 'Signature']
 const budgets = ['', 'Under R8,000', 'R8,000–R15,000', 'R15,000–R25,000', 'R25,000+', 'Not sure yet']
-const expressPayments = ['R4,200 once-off', 'R450/month · 12-month plan']
-const expressLayouts = ['Layout 01 — Editorial', 'Layout 02 — Split feature', 'Layout 03 — Studio grid']
+const managedPlans = managedPlanOptions.map(({ value }) => value)
 const emailLocalPattern = /^[A-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Z0-9!#$%&'*+/=?^_`{|}~-]+)*$/i
 const emailDomainLabelPattern = /^[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?$/i
 const phoneCharactersPattern = /^\+?[\d ().-]+$/
@@ -164,7 +163,7 @@ function validateSharedFields(record: Record<string, unknown>, errors: Record<st
   })
   const phone = textField(record, 'phone', 40, errors, {
     required: phoneRequired,
-    requiredMessage: 'Enter your WhatsApp number.',
+    requiredMessage: 'Enter your phone number.',
   })
 
   if (email && !isValidEmailAddress(email)) {
@@ -208,10 +207,10 @@ export function parseEnquiry(value: unknown): ParsedEnquiry {
     required: true,
     requiredMessage: 'Complete the security check and try again.',
   })
-  if (formType !== 'contact' && formType !== 'express') {
+  if (formType !== 'contact' && formType !== 'managed-plan') {
     addFieldError(errors, '_form', 'Choose a valid enquiry form and try again.')
   }
-  const shared = validateSharedFields(record, errors, formType === 'express')
+  const shared = validateSharedFields(record, errors, formType === 'managed-plan')
 
   if (formType === 'contact') {
     assertAllowedKeys(record, [
@@ -240,7 +239,7 @@ export function parseEnquiry(value: unknown): ParsedEnquiry {
     }
   }
 
-  if (formType === 'express') {
+  if (formType === 'managed-plan') {
     assertAllowedKeys(record, [
       'formType',
       'turnstileToken',
@@ -248,21 +247,15 @@ export function parseEnquiry(value: unknown): ParsedEnquiry {
       'business',
       'email',
       'phone',
-      'payment',
-      'layout',
-      'ready',
+      'plan',
       'consent',
     ], errors)
-    const payment = choiceField(record, 'payment', expressPayments, errors, true)
-    const layout = choiceField(record, 'layout', expressLayouts, errors, true)
-    if (record.ready !== true) {
-      addFieldError(errors, 'ready', 'Confirm your final text, logo, and contact details are ready.')
-    }
+    const plan = choiceField(record, 'plan', managedPlans, errors, true)
 
     if (Object.keys(errors).length > 0) throw new ContactValidationError(errors)
 
     return {
-      enquiry: { formType, ...shared, payment, layout },
+      enquiry: { formType, ...shared, plan },
       turnstileToken,
     }
   }

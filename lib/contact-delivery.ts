@@ -38,8 +38,7 @@ function getEnquiryFields(enquiry: Enquiry): Array<[string, string]> {
 
   return [
     ...shared,
-    ['Payment option', enquiry.payment],
-    ['Layout choice', enquiry.layout],
+    ['Selected plan', enquiry.plan],
   ]
 }
 
@@ -53,14 +52,14 @@ function formatEmail(enquiry: Enquiry) {
       heading: 'New website project enquiry',
     }
     : {
-      prefix: '🔵 [EXPRESS ENQUIRY]',
-      badge: 'EXPRESS ENQUIRY',
+      prefix: '🔵 [MANAGED WEBSITE PLAN ENQUIRY]',
+      badge: 'MANAGED WEBSITE PLAN ENQUIRY',
       accent: '#0088FF',
-      heading: 'New SihleB Express enquiry',
+      heading: 'New SihleB Managed Website Plan enquiry',
     }
 
   return {
-    subject: `${identity.prefix} ${identity.heading}`,
+    subject: `${identity.prefix} ${identity.heading}${enquiry.formType === 'managed-plan' ? ` — ${enquiry.plan}` : ''}`,
     text: `${identity.prefix}\n\n${fields.map(([label, value]) => `${label}: ${value}`).join('\n')}`,
     html: `<div style="font-family:Arial,sans-serif;color:#1f2937;line-height:1.5"><div style="background-color:${identity.accent};color:#fff;padding:16px 20px"><span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);padding:5px 9px;font-size:12px;font-weight:700">${identity.badge}</span><h1 style="margin:10px 0 0;font-size:20px">${identity.heading}</h1></div><table>${fields.map(([label, value]) => `<tr><th align="left">${escapeHtml(label)}</th><td>${escapeHtml(value).replaceAll('\n', '<br>')}</td></tr>`).join('')}</table></div>`,
   }

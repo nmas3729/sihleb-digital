@@ -4,7 +4,7 @@ import Script from 'next/script'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 type TurnstileWidgetProps = {
-  action: 'contact' | 'express'
+  action: 'contact' | 'managed-plan'
   resetVersion: number
   onToken: (token: string) => void
   onError: () => void

@@ -218,6 +218,20 @@ button, input, select, textarea { font: inherit; }
 .express-pricing .pricing-card { min-height: 260px; }
 .express-pricing .service-copy { margin-top: 20px; color: var(--muted-foreground); line-height: 1.7; }
 .price-unit { margin-left: 6px; font-size: 18px; letter-spacing: -.02em; }
+.managed-plan-overview { display: grid; gap: 0; border-top: 1px solid var(--border); }
+.managed-plan-overview > div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); padding-block: 9px; font-size: 13px; }
+.managed-plan-overview strong { font-weight: 550; text-align: right; }
+.managed-plan-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.managed-plan-card { min-height: 310px; }
+.managed-plan-card .service-copy { margin-top: 16px; color: var(--muted-foreground); line-height: 1.7; }
+.managed-plan-card .line-link { margin-top: auto; padding-top: 24px; }
+.managed-plan-featured { border-color: var(--accent-foreground); }
+.managed-plan-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; border: 1px solid var(--border); }
+.managed-plan-options p { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; }
+.managed-plan-options p + p { border-left: 1px solid var(--border); }
+.managed-plan-options strong { font-size: 14px; font-weight: 550; }
+.managed-plan-options span { color: var(--muted-foreground); font-size: 12px; }
+.managed-benefits { margin-bottom: 18px; }
 .express-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .express-columns h3 { font-size: 17px; font-weight: 550; }
 .express-columns ul { display: grid; gap: 10px; margin-top: 16px; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.6; }
@@ -324,9 +338,10 @@ button, input, select, textarea { font: inherit; }
 .service-summary { margin-top: 10px; }
 .service-detail .line-link { margin-top: 16px; font-size: 12px; }
 .brand-logo { display: flex; width: 104px; height: 62px; flex: 0 0 auto; align-items: center; justify-content: center; overflow: hidden; }
-.brand-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-logo img { display: block; width: 62px; height: 62px; border-radius: 12px; object-fit: contain; }
 .footer-brand { display: inline-flex; width: 156px; height: 105px; align-items: center; justify-content: start; overflow: hidden; }
-.footer-brand img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.footer-brand img { display: block; width: 105px; height: 105px; border-radius: 12px; object-fit: contain; object-position: left center; }
+.about-brand-image { border-radius: 12px; }
 .footer-brand-block { max-width: 330px; }
 .footer-brand-block > p { max-width: 290px; margin-top: 18px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .footer-brand-block > p.footer-identity { margin-top: 12px; color: var(--muted); font-size: 11px; }
@@ -514,7 +529,7 @@ button, input, select, textarea { font: inherit; }
   .nav-links a { display: flex; min-height: 44px; align-items: center; padding-inline: 12px; }
   .nav-links .nav-cta { justify-content: space-between; margin-top: 4px; padding: 10px 12px; font-size: 14px; }
   .about-grid, .service-home-grid, .pricing-home, .form-layout, .express-band-inner, .service-area-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .work-preview-section .project-grid, .project-grid, .pricing-grid, .insight-grid { grid-template-columns: minmax(0, 1fr); }
+  .work-preview-section .project-grid, .project-grid, .pricing-grid, .insight-grid, .managed-plan-cards { grid-template-columns: minmax(0, 1fr); }
   .project-visuals { height: 250px; }
   .project-meta { flex-direction: row; }
   .concept-grid, .review-grid { grid-template-columns: 1fr; }
@@ -528,6 +543,8 @@ button, input, select, textarea { font: inherit; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cta-panel { align-items: start; flex-direction: column; }
   .express-columns { grid-template-columns: 1fr; }
+  .managed-plan-options { grid-template-columns: 1fr; }
+  .managed-plan-options p + p { border-top: 1px solid var(--border); border-left: 0; }
 }
 @media (max-width: 480px) {
   .form-fields { grid-template-columns: 1fr; }

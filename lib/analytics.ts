@@ -10,10 +10,10 @@ let inMemoryConsent: AnalyticsConsentChoice | null | undefined
 
 type ButtonLocation = 'header' | 'footer' | 'floating' | 'homepage' | 'pricing' | 'services' | 'contact' | 'express' | 'other'
 type CtaType = 'direct_link' | 'floating_button' | 'form_submit' | 'package_enquiry' | 'service_enquiry' | 'pricing_page_link'
-type FormType = 'contact' | 'express'
-type ServiceCategory = 'website_design' | 'web_development' | 'ecommerce' | 'hosting_maintenance_email' | 'seo_optimisation' | 'custom_software' | 'express' | 'unspecified'
+type FormType = 'contact' | 'managed-plan'
+type ServiceCategory = 'website_design' | 'web_development' | 'ecommerce' | 'hosting_maintenance_email' | 'seo_optimisation' | 'custom_software' | 'express' | 'managed_plan' | 'unspecified'
 type PackageName = 'Essential' | 'Launch' | 'Growth' | 'Signature'
-type AnalyticsEvent = 'whatsapp_click' | 'contact_form_start' | 'express_enquiry' | 'generate_lead' | 'pricing_cta_click' | 'service_cta_click'
+type AnalyticsEvent = 'whatsapp_click' | 'contact_form_start' | 'managed_plan_enquiry' | 'generate_lead' | 'pricing_cta_click' | 'service_cta_click'
 
 type EventParameters = {
   button_location?: ButtonLocation
@@ -149,7 +149,7 @@ export function trackAnalyticsEvent(eventName: AnalyticsEvent, parameters: Event
 
   if (buttonLocation) safeParameters.button_location = buttonLocation
   if (ctaType) safeParameters.cta_type = ctaType
-  if (parameters.form_type === 'contact' || parameters.form_type === 'express') safeParameters.form_type = parameters.form_type
+  if (parameters.form_type === 'contact' || parameters.form_type === 'managed-plan') safeParameters.form_type = parameters.form_type
   if (serviceCategory) safeParameters.service_category = serviceCategory
   if (packageName) safeParameters.package_name = packageName
 

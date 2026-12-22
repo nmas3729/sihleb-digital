@@ -12,7 +12,7 @@ const links = [
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/express', label: 'Express' },
+  { href: '/express', label: 'Managed Plans' },
   { href: '/insights', label: 'Insights' },
   { href: '/portal-preview', label: 'Client Support' },
 ]

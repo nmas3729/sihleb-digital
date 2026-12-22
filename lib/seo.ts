@@ -25,8 +25,8 @@ export const staticPageMetadata = {
     description: 'Compare SihleB website packages, starting prices and included scope for South African business website projects.',
   },
   express: {
-    title: 'Fixed-Scope Landing Page',
-    description: 'See the fixed-scope SihleB Express landing page, its R4,200 once-off option, monthly plan and included deliverables.',
+    title: 'Managed Website Plans in South Africa',
+    description: 'SihleB managed website plans include hosting, Website Care and ongoing support for South African businesses.',
   },
   contact: {
     title: 'Contact the Studio',
