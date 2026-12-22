@@ -13,7 +13,7 @@ type CtaType = 'direct_link' | 'floating_button' | 'form_submit' | 'package_enqu
 type FormType = 'contact' | 'express'
 type ServiceCategory = 'website_design' | 'web_development' | 'ecommerce' | 'hosting_maintenance_email' | 'seo_optimisation' | 'custom_software' | 'express' | 'unspecified'
 type PackageName = 'Essential' | 'Launch' | 'Growth' | 'Signature'
-type AnalyticsEvent = 'whatsapp_click' | 'contact_form_start' | 'contact_enquiry_draft' | 'express_enquiry' | 'pricing_cta_click' | 'service_cta_click'
+type AnalyticsEvent = 'whatsapp_click' | 'contact_form_start' | 'express_enquiry' | 'generate_lead' | 'pricing_cta_click' | 'service_cta_click'
 
 type EventParameters = {
   button_location?: ButtonLocation

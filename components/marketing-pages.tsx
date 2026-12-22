@@ -160,7 +160,7 @@ export function ExpressPage() {
       <section className="dark-section section-pad"><div className="wrap about-grid"><div><span className="eyebrow brand-accent">Personalised for your business</span><h2 className="section-title">Your identity, within a defined layout.</h2></div><div className="express-columns"><div><h3>What we personalise</h3><ul>{['Your logo', 'Colours', 'Typography pairing', 'Copy and photos you provide', 'WhatsApp and direct email links'].map((item) => <li key={item}>{item}</li>)}</ul></div><div><h3>What stays fixed</h3><ul>{['Section order, grid and navigation pattern', 'One landing page only; no additional pages', 'No custom components'].map((item) => <li key={item}>{item}</li>)}</ul></div></div></div></section>
       <section className="section-pad"><div className="wrap about-grid"><div><span className="eyebrow">The plan</span><h2 className="section-title">Payment, delivery and handover.</h2></div><div className="body-copy"><ul className="plain-list"><li>The 1–2 day delivery window starts once Month 1 (R450) or the full R4,200 has been paid and your final text, logo and contact details are ready.</li><li>Automated billing applies to the monthly plan only.</li><li>Full handover and zero-lock-in migration become available after 12 paid months, or earlier with early settlement.</li><li>If a payment is missed, the site pauses after a 7-day reminder.</li><li>From month 13, hosting is R149.99/month. Business email renews at R35.99 per mailbox per month. The client covers annual .co.za domain renewal at standard registrar rates.</li></ul></div></div></section>
       <section className="section-pad section-muted"><div className="wrap about-grid"><div><span className="eyebrow">Clear scope</span><h2 className="section-title">Included in the build</h2></div><div className="express-columns"><ul className="plain-list"><li>One predefined in-house SihleB landing-page layout</li><li>Mobile-ready build</li><li>WhatsApp and direct email links</li><li>SSL and daily backups</li><li>One consolidated revision round</li></ul><div><h3>Outside the fixed scope</h3><ul className="plain-list"><li>Copywriting or logo design</li><li>Extra pages</li><li>Booking, e-commerce or custom integrations</li><li>Discovery calls</li></ul></div></div></div></section>
-      <section className="section-pad"><div className="wrap form-layout"><div><span className="eyebrow">Request an Express website</span><h2 className="section-title">Choose your option and tell us what’s ready.</h2><p className="body-copy">Complete the short enquiry and send it to SihleB through WhatsApp. We respond within one business day; WhatsApp is the fastest route.</p></div><ExpressEnquiryForm /></div></section>
+      <section className="section-pad"><div className="wrap form-layout"><div><span className="eyebrow">Request an Express website</span><h2 className="section-title">Choose your option and tell us what’s ready.</h2><p className="body-copy">Complete the short enquiry and send it to SihleB by email. We respond within one business day; WhatsApp is also available as a separate contact option.</p></div><ExpressEnquiryForm /></div></section>
     </main>
   )
 }
@@ -220,7 +220,7 @@ const privacySections = [
   {
     heading: 'Service providers',
     paragraphs: [
-      'We use Resend to deliver emails, Upstash to apply rate limits and securely store enquiries, Google Analytics when you accept analytics cookies, Cloudflare for security, delivery and Turnstile security checks, and our hosting provider. We also use local HTML signal assessment when you submit a website for a free check. We use Cloudflare Turnstile on our forms to help prevent spam and abuse; Cloudflare may process technical information from your browser for this purpose.',
+      'We use Resend to deliver enquiry emails, Upstash to apply rate limits and prevent reuse of security-check tokens, Google Analytics when you accept analytics cookies, Cloudflare for security, delivery and Turnstile security checks, and our hosting provider. Enquiry submissions are not stored in an application database. We also use local HTML signal assessment when you submit a website for a free check. We use Cloudflare Turnstile on our forms to help prevent spam and abuse; Cloudflare may process technical information from your browser for this purpose.',
       'For the Website Check, the URL you submit, after its query string and fragment are removed, is processed by the website’s checker, which retrieves public HTML and evaluates the listed HTML and connection checks. It makes HTTP or HTTPS GET requests, revalidates each redirect destination, follows at most three redirects, has a 10-second timeout and a 2 MiB response limit. It does not call Google PageSpeed Insights, execute the page’s JavaScript or download its assets.',
       'The application does not persist the submitted URL or audit results as an application record, or include them in Google Analytics events. The checker does not read visitor IP addresses for rate limiting; it applies an in-memory limit of 30 requests per hour and two concurrent requests per application process. These limits reset on process restart and are not shared across instances. Hosting and network providers may process IP addresses or other technical request information; their logging and retention depend on provider configuration and are not established by this checker.',
       'The results page can open WhatsApp with a prefilled draft containing the final audited URL and, when available, its score. The checker does not send the draft; you can review or edit it and choose whether to send it in WhatsApp.',
@@ -230,7 +230,7 @@ const privacySections = [
   {
     heading: 'Retention',
     paragraphs: [
-      'Enquiries that do not become projects are deleted after 24 months. Client and billing records are kept for as long as the law requires.',
+      'Enquiry submissions are delivered to SihleB by email when delivery is configured and are not stored in an application database. Email retention depends on the recipient mailbox handling. Client and billing records are kept for as long as the law requires.',
     ],
   },
   {
@@ -306,13 +306,13 @@ export function LegalPage({ page }: { page: 'privacy-policy' | 'terms' | 'cookie
         'Analytics is not loaded and no analytics events are sent before you accept. If you reject, or later change your choice to rejected, analytics is stopped. You can continue to use the website normally.',
         'Google Analytics may use measurement cookies after consent. Changing your choice to rejected stops this website from using analytics, but may not remove Google Analytics cookies already stored in your browser; you can clear those through your browser settings.',
         'Analytics events may include the page path, broad service category, package name and CTA location. They do not include enquiry form values, names, email addresses, telephone numbers, WhatsApp message text or uploaded filenames.',
-        'Contact and Express forms prepare a WhatsApp draft in your browser. They do not send submissions to a SihleB backend, email service or analytics.',
+        'Contact and Express forms send validated enquiry details to the server. When email delivery is configured, Resend delivers them to SihleB; submissions are not stored in an application database. A test-mode response is a mock and does not send email. Names, email addresses, telephone numbers and message contents are not sent to Google Analytics.',
       ],
     },
     {
       heading: 'Security checks',
       paragraphs: [
-        'No live Cloudflare Turnstile security check is currently implemented on the website forms.',
+        'Cloudflare Turnstile protects the Contact and Express forms. The server verifies each challenge before processing an enquiry, and a challenge token cannot be reused.',
       ],
     },
     {
@@ -322,7 +322,7 @@ export function LegalPage({ page }: { page: 'privacy-policy' | 'terms' | 'cookie
       ],
     },
   ]
-  return <main><PageIntro eyebrow="SihleB Digital Studio" title={title} description={description} /><section className="section-pad"><div className="wrap legal-content"><p className="fine-print">Last updated: 22 December 2026.</p><p className="fine-print" role="note">Local preview: This page reproduces the policies published for the live site. Google Analytics is not activated in the local preview; consent choices are stored in your browser. The preview does not have live email delivery, enquiry storage or Turnstile connected. Its enquiry forms only prepare WhatsApp drafts; they do not send or store submissions. Do not submit sensitive information here.</p>{sections.map(({ heading, paragraphs }) => <section key={heading}><h2>{heading}</h2>{paragraphs.map((paragraph, index) => <p key={`${heading}-${index}`}>{paragraph}</p>)}</section>)}</div></section></main>
+  return <main><PageIntro eyebrow="SihleB Digital Studio" title={title} description={description} /><section className="section-pad"><div className="wrap legal-content"><p className="fine-print">Last updated: 22 December 2026.</p><p className="fine-print" role="note">Form delivery is available only when server-side email, rate limiting and security-check services are configured. If the service is unavailable, the form will say so; a test-mode response does not send an email. Enquiry details are not stored in an application database. Google Analytics is active only on the canonical production host and after consent.</p>{sections.map(({ heading, paragraphs }) => <section key={heading}><h2>{heading}</h2>{paragraphs.map((paragraph, index) => <p key={`${heading}-${index}`}>{paragraph}</p>)}</section>)}</div></section></main>
 }
 
 export function ResourcePage({ slug }: { slug: string }) {
