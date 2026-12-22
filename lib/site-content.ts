@@ -95,71 +95,9 @@ export const localResources: Record<string, LocalResource> = {
     category: 'Remote website services',
     description: 'Website design and development for South African businesses, with a clear scope, responsive build and direct working relationship.',
     paragraphs: [
-      'SihleB works remotely throughout South Africa. The studio plans information structure, visual direction and the website build around each business and its customers.',
+      'SihleB works remotely with businesses throughout South Africa. The studio plans information structure, visual direction and the website build around each business and its customers.',
       'Projects can include custom design, development, technical SEO foundations, hosting and ongoing support. Final scope and commercial terms are confirmed before work begins.',
-    ],
-  },
-  'web-design-ekurhuleni': {
-    title: 'Web Design in Ekurhuleni',
-    category: 'Gauteng / remote service',
-    description: 'Remote website design and development for businesses in Ekurhuleni and across South Africa.',
-    paragraphs: [
-      'SihleB does not operate a physical office or branch in Ekurhuleni. Project discussions, design reviews and handovers are completed remotely.',
-      'The website scope is agreed around your business, audience and practical requirements before design begins.',
-    ],
-  },
-  'web-design-johannesburg': {
-    title: 'Web Design in Johannesburg',
-    category: 'Gauteng / remote service',
-    description: 'Remote website design and development for businesses in Johannesburg and across South Africa.',
-    paragraphs: [
-      'SihleB works remotely with Johannesburg businesses. The website process is planned around agreed reviews and clear communication rather than an in-person office visit.',
-      'Custom design, responsive development, hosting and support can be scoped together or separately.',
-    ],
-  },
-  'web-design-pretoria': {
-    title: 'Web Design in Pretoria',
-    category: 'Gauteng / remote service',
-    description: 'Remote website design and development for businesses in Pretoria and across South Africa.',
-    paragraphs: [
-      'SihleB provides remote website services to businesses in Pretoria and Tshwane. Location does not limit the project process or the support available after launch.',
-      'The agreed scope determines the page structure, features and final written quotation.',
-    ],
-  },
-  'web-design-cape-town': {
-    title: 'Web Design in Cape Town',
-    category: 'Remote service',
-    description: 'Remote website design and development for businesses in Cape Town and across South Africa.',
-    paragraphs: [
-      'SihleB supports Cape Town businesses remotely, with project reviews and approvals coordinated online.',
-      'Each build is planned around the agreed pages, content, functionality and commercial terms.',
-    ],
-  },
-  'web-design-durban': {
-    title: 'Web Design in Durban',
-    category: 'KwaZulu-Natal / remote service',
-    description: 'Remote website design and development for businesses in Durban, eThekwini and across South Africa.',
-    paragraphs: [
-      'SihleB works remotely with businesses in Durban and eThekwini. There is no claimed physical office or branch.',
-      'The studio brings design, development and ongoing website support together where the project requires them.',
-    ],
-  },
-  'web-design-gqeberha': {
-    title: 'Web Design in Gqeberha',
-    category: 'Eastern Cape / remote service',
-    description: 'Remote website design and development for businesses in Gqeberha, Nelson Mandela Bay and across South Africa.',
-    paragraphs: [
-      'SihleB provides remote website project support to businesses in Gqeberha and Nelson Mandela Bay.',
-      'Scope, content responsibilities, delivery and ongoing support are agreed before work begins.',
-    ],
-  },
-  'web-design-bloemfontein': {
-    title: 'Web Design in Bloemfontein',
-    category: 'Free State / remote service',
-    description: 'Remote website design and development for businesses in Bloemfontein, Mangaung and across South Africa.',
-    paragraphs: [
-      'SihleB works remotely with businesses in Bloemfontein and Mangaung. Reviews and handover do not require a physical meeting.',
-      'A clear written scope establishes pages, functionality, approvals and commercial terms.',
+      'Service-area pages describe remote coverage only. The service-area index provides province-level information and links to selected city pages.',
     ],
   },
   'web-development-johannesburg': {

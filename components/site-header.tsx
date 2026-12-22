@@ -51,7 +51,7 @@ export function SiteHeader() {
           }}
         >
           {links.map((link) => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} onClick={() => setIsMenuOpen(false)}>{link.label}</Link>)}
-          <Link href="/contact" className="nav-cta" data-conversion-event="primary-cta-click" onClick={() => setIsMenuOpen(false)}>Let&apos;s talk <ArrowUpRight size={13} aria-hidden="true" /></Link>
+          <Link href="/contact" className="nav-cta" onClick={() => setIsMenuOpen(false)}>Let&apos;s talk <ArrowUpRight size={13} aria-hidden="true" /></Link>
         </nav>
       </div>
     </header>

@@ -1,7 +1,8 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import { useRef, useState, type FocusEvent, type FormEvent } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { getPackageName, getServiceCategory, trackAnalyticsEvent, trackWhatsAppClick } from '@/lib/analytics'
 import { createWhatsAppUrl } from '@/lib/whatsapp'
 
 const services = [
@@ -20,8 +21,19 @@ type EnquiryFormProps = { initialService?: string; initialPackage?: string }
 
 export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps) {
   const [status, setStatus] = useState('')
+  const hasTrackedStart = useRef(false)
   const selectedService = services.find((service) => service === initialService) ?? ''
   const selectedPackage = packages.find((packageName) => packageName === initialPackage) ?? ''
+
+  function handleFormFocus(event: FocusEvent<HTMLFormElement>) {
+    if (hasTrackedStart.current || !(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement)) return
+    hasTrackedStart.current = true
+    const values = new FormData(event.currentTarget)
+    trackAnalyticsEvent('contact_form_start', {
+      form_type: 'contact',
+      service_category: getServiceCategory(String(values.get('service') ?? '')),
+    })
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -41,13 +53,26 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
       `Project details: ${values.get('details') || 'I would like to discuss my requirements.'}`,
     ].join('\n')
 
+    const serviceCategory = getServiceCategory(String(values.get('service') ?? ''))
+    const packageName = getPackageName(String(values.get('package') ?? ''))
+    trackAnalyticsEvent('contact_enquiry_draft', {
+      form_type: 'contact',
+      service_category: serviceCategory,
+      package_name: packageName,
+    })
+    trackWhatsAppClick({
+      button_location: 'contact',
+      cta_type: 'form_submit',
+      service_category: serviceCategory,
+      package_name: packageName,
+    })
     window.open(createWhatsAppUrl(message), '_blank', 'noopener,noreferrer')
     setStatus('WhatsApp opened with your enquiry draft. Review the details and press Send there; no server-side email has been sent.')
     form.reset()
   }
 
   return (
-    <form className="enquiry-form" onSubmit={handleSubmit} aria-label="Project enquiry form" data-conversion-event="contact-form-submit" data-conversion-channel="whatsapp">
+    <form className="enquiry-form" onSubmit={handleSubmit} onFocusCapture={handleFormFocus} aria-label="Project enquiry form">
       <div className="form-fields">
         <label className="field">Full name<input name="name" autoComplete="name" required placeholder="Your name" /></label>
         <label className="field">Business name<input name="business" autoComplete="organization" placeholder="Your business" /></label>

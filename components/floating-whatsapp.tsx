@@ -49,7 +49,8 @@ export function FloatingWhatsApp() {
     <a
       className={`floating-whatsapp${isObstructingContent ? ' is-obstructing-content' : ''}`}
       href={createWhatsAppUrl()}
-      data-conversion-event="whatsapp-click"
+      data-button-location="floating"
+      data-cta-type="floating_button"
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with SihleB on WhatsApp"

@@ -9,11 +9,12 @@ import { localInsights, localResources } from '@/lib/site-content'
 import { Breadcrumbs, type BreadcrumbItem } from '@/components/breadcrumbs'
 import { JsonLd } from '@/components/json-ld'
 import { createBreadcrumbStructuredData, createServiceStructuredData } from '@/lib/seo'
+import { getServiceCategory } from '@/lib/analytics'
 import { createWhatsAppUrl } from '@/lib/whatsapp'
 
 type IntroProps = { eyebrow: string; title: string; description: string; breadcrumbs?: BreadcrumbItem[] }
 
-function PageIntro({ eyebrow, title, description, breadcrumbs }: IntroProps) {
+export function PageIntro({ eyebrow, title, description, breadcrumbs }: IntroProps) {
   return (
     <section className="dark-section">
       <div className="wrap page-intro">
@@ -26,12 +27,12 @@ function PageIntro({ eyebrow, title, description, breadcrumbs }: IntroProps) {
   )
 }
 
-function CTA({ title = 'Have a project in mind?', label = 'Start a conversation', href = '/contact' }: { title?: string; label?: string; href?: string }) {
+export function CTA({ title = 'Have a project in mind?', label = 'Start a conversation', href = '/contact' }: { title?: string; label?: string; href?: string }) {
   return (
     <section className="section-pad">
       <div className="wrap cta-panel">
         <h2>{title}</h2>
-        <Link href={href} className="btn" data-conversion-event="primary-cta-click">{label} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        <Link href={href} className="btn">{label} <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </div>
     </section>
   )
@@ -85,8 +86,8 @@ export function ServicesPage() {
     <main>
       <JsonLd data={serviceStructuredData} />
       <PageIntro eyebrow="What we do" title="Website design, development, hosting and support." description="SihleB brings website design, development, hosting and support together. Start with the service you need; we’ll agree on the scope before work begins." />
-      <section className="section-pad"><div className="wrap service-list">{services.map((service, index) => <article className="service-detail" key={service.title}><span className="service-number">0{index + 1}</span><div><h2>{service.title}</h2><p className="service-summary">{service.summary}</p></div><div><p className="service-fit"><strong>Best for:</strong> {service.fit}</p><p className="service-copy">{service.detail}</p><Link href={`/contact?service=${encodeURIComponent(service.enquiryService)}`} className="line-link" data-conversion-event="service-enquiry" data-service={service.enquiryService} aria-label={`Discuss ${service.title}`}>Discuss this service <ArrowUpRight size={15} aria-hidden="true" /></Link></div></article>)}</div></section>
-      <section className="section-pad section-muted"><div className="wrap about-grid"><div><span className="eyebrow">Choose a starting point</span><h2 className="section-title">Match the scope to the work.</h2></div><div className="body-copy"><p>Compare the page limits, deliverables and renewal terms before choosing a package. E-commerce and custom development requirements are scoped separately where needed.</p><p><Link href="/pricing" className="line-link">Compare website packages and pricing <ArrowUpRight size={15} aria-hidden="true" /></Link></p></div></div></section>
+      <section className="section-pad"><div className="wrap service-list">{services.map((service, index) => <article className="service-detail" key={service.title}><span className="service-number">0{index + 1}</span><div><h2>{service.title}</h2><p className="service-summary">{service.summary}</p></div><div><p className="service-fit"><strong>Best for:</strong> {service.fit}</p><p className="service-copy">{service.detail}</p><Link href={`/contact?service=${encodeURIComponent(service.enquiryService)}`} className="line-link" data-analytics-event="service_cta_click" data-button-location="services" data-cta-type="service_enquiry" data-service-category={getServiceCategory(service.enquiryService)} aria-label={`Discuss ${service.title}`}>Discuss this service <ArrowUpRight size={15} aria-hidden="true" /></Link></div></article>)}</div></section>
+      <section className="section-pad section-muted"><div className="wrap about-grid"><div><span className="eyebrow">Choose a starting point</span><h2 className="section-title">Match the scope to the work.</h2></div><div className="body-copy"><p>Compare the page limits, deliverables and renewal terms before choosing a package. E-commerce and custom development requirements are scoped separately where needed.</p><p><Link href="/pricing" className="line-link">Compare website packages and pricing <ArrowUpRight size={15} aria-hidden="true" /></Link></p><p><Link href="/industries" className="line-link">Explore website planning by industry <ArrowUpRight size={15} aria-hidden="true" /></Link></p></div></div></section>
       <section className="dark-section section-pad"><div className="wrap about-grid"><div><span className="eyebrow brand-accent">Delivery</span><h2 className="section-title">A clear route from brief to launch.</h2></div><div className="body-copy body-copy-light"><p>Eligible website projects can be completed in 3–5 days once the project scope, initial payment and required content are confirmed. Larger projects and custom integrations may take longer. Client feedback and approvals affect the schedule.</p><p>SihleB Digital Studio is based in Gauteng and works remotely with businesses throughout South Africa. Service-area pages describe remote coverage and do not claim offices or branches in those cities.</p></div></div></section>
       <CTA title="Not sure which service fits? We’ll help you scope it." />
     </main>
@@ -94,7 +95,7 @@ export function ServicesPage() {
 }
 
 export async function WorkPage() {
-  return <main><PageIntro eyebrow="Client work and concepts" title="Real businesses. Real projects. Clearly labelled." description="A selection of SihleB client websites and the NMAS Innovations internal site. Concept directions are shown separately and are not described as commissioned client work." /><ProjectShowcase /><ConceptWork /><section className="section-pad section-muted"><div className="wrap about-grid"><div><span className="eyebrow">Explore the work behind the projects</span><h2 className="section-title">Design, development and online stores.</h2></div><p className="body-copy">See the full <Link href="/services" className="line-link">website service list <ArrowUpRight size={15} aria-hidden="true" /></Link> or learn about <Link href="/ecommerce-website-design-south-africa" className="line-link">e-commerce website design <ArrowUpRight size={15} aria-hidden="true" /></Link>.</p></div></section><CTA title="Seen a project that feels relevant?" label="Discuss similar work" href="/contact?service=Website%20design%20or%20redesign" /></main>
+  return <main><PageIntro eyebrow="Client work and concepts" title="Real businesses. Real projects. Clearly labelled." description="A selection of SihleB client websites and the NMAS Innovations internal site. Concept directions are shown separately and are not described as commissioned client work." /><ProjectShowcase /><ConceptWork /><section className="section-pad section-muted"><div className="wrap about-grid"><div><span className="eyebrow">Explore the work behind the projects</span><h2 className="section-title">Design, development and online stores.</h2></div><p className="body-copy">See the full <Link href="/services" className="line-link">website service list <ArrowUpRight size={15} aria-hidden="true" /></Link>, explore <Link href="/industries" className="line-link">industry website planning <ArrowUpRight size={15} aria-hidden="true" /></Link> or learn about <Link href="/ecommerce-website-design-south-africa" className="line-link">e-commerce website design <ArrowUpRight size={15} aria-hidden="true" /></Link>.</p></div></section><CTA title="Seen a project that feels relevant?" label="Discuss similar work" href="/contact?service=Website%20design%20or%20redesign" /></main>
 }
 
 function ConceptWork() {
@@ -125,7 +126,7 @@ export function RegionalPricingSummary() {
           {packages.map((plan) => <article className="pricing-card" key={plan.name}>
             <div className="pricing-heading"><div><span className="eyebrow">{plan.name}</span><p className="pricing-pages">{plan.pages}</p></div><p className="pricing-price">{plan.price}</p></div>
             <ul>{plan.features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}</ul>
-            <Link href={`/contact?service=${encodeURIComponent('Website design or redesign')}&package=${encodeURIComponent(plan.name)}`} className="line-link" data-conversion-event="pricing-package-enquiry" data-package={plan.name}>Discuss {plan.name} <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <Link href={`/contact?service=${encodeURIComponent('Website design or redesign')}&package=${encodeURIComponent(plan.name)}`} className="line-link" data-analytics-event="pricing_cta_click" data-button-location="pricing" data-cta-type="package_enquiry" data-service-category="website_design" data-package-name={plan.name}>Discuss {plan.name} <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </article>)}
         </div>
         <div className="regional-pricing-terms">
@@ -143,7 +144,7 @@ export function PricingPage() {
   return (
     <main>
       <PageIntro eyebrow="Website investment" title="Website design packages and pricing." description="Choose a package as a starting point. Your final written quote reflects the agreed pages, content readiness, custom functionality and design complexity." />
-      <section className="section-pad"><div className="wrap pricing-grid">{packages.map((plan) => <article className="pricing-card" key={plan.name}><div className="pricing-heading"><div><span className="eyebrow">{plan.name}</span><p className="pricing-pages">{plan.pages}</p></div><p className="pricing-price">{plan.price}</p></div><ul>{plan.features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}</ul><Link href={`/contact?service=${encodeURIComponent('Website design or redesign')}&package=${encodeURIComponent(plan.name)}`} className="line-link" data-conversion-event="pricing-package-enquiry" data-package={plan.name}>Discuss {plan.name} <ArrowUpRight size={15} aria-hidden="true" /></Link></article>)}</div></section>
+      <section className="section-pad"><div className="wrap pricing-grid">{packages.map((plan) => <article className="pricing-card" key={plan.name}><div className="pricing-heading"><div><span className="eyebrow">{plan.name}</span><p className="pricing-pages">{plan.pages}</p></div><p className="pricing-price">{plan.price}</p></div><ul>{plan.features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}</ul><Link href={`/contact?service=${encodeURIComponent('Website design or redesign')}&package=${encodeURIComponent(plan.name)}`} className="line-link" data-analytics-event="pricing_cta_click" data-button-location="pricing" data-cta-type="package_enquiry" data-service-category="website_design" data-package-name={plan.name}>Discuss {plan.name} <ArrowUpRight size={15} aria-hidden="true" /></Link></article>)}</div></section>
       <section className="section-pad section-muted"><div className="wrap"><p className="body-copy">Need help choosing a deliverable? Browse <Link href="/services" className="line-link">website services <ArrowUpRight size={15} aria-hidden="true" /></Link>, review <Link href="/ecommerce-website-design-south-africa" className="line-link">e-commerce project scope <ArrowUpRight size={15} aria-hidden="true" /></Link> or read about <Link href="/custom-software-south-africa" className="line-link">custom web applications <ArrowUpRight size={15} aria-hidden="true" /></Link>.</p></div></section>
       <section className="dark-section section-pad"><div className="wrap about-grid"><div><span className="eyebrow brand-accent">Included with qualifying packages</span><h2 className="section-title">The year-one details, upfront.</h2></div><div className="body-copy body-copy-light"><ul className="included-list">{['12 months of managed hosting.', 'One .co.za domain registration for the first year. Other extensions are quoted at registrar cost.', 'Three business email accounts for 12 months.', 'After year one: hosting renews at R149.99 per month.', 'After year one: business email renews at R35.99 per mailbox per month (three mailboxes: R107.97/month).', 'The client pays the domain renewal fee.', 'SihleB Digital Studio is not VAT registered; VAT is not added.'].map((item) => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul><p className="fine-print">A 50% deposit is required to start a project. The balance, project milestones, cancellation terms and any package-specific exclusions are confirmed in the written quote or agreement. You may move your website to another hosting provider.</p><p className="fine-print">Advanced web applications, booking platforms, customer portals, marketplaces and complex software are quoted separately according to requirements and scope.</p></div></div></section>
       <CTA title="Not sure which package fits? We’ll help you scope it." />
@@ -165,7 +166,7 @@ export function ExpressPage() {
 }
 
 export function ContactPage({ service, packageName }: { service?: string; packageName?: string }) {
-  return <main><PageIntro eyebrow="South Africa / online" title="Tell us what you’re looking to build." description="Share a little about your business and what you need from your website. We’ll use that to begin a useful conversation about fit, scope and next steps." /><section className="section-pad"><div className="wrap form-layout"><div><span className="eyebrow">What happens next</span><h2 className="section-title">A few details help us get started.</h2><p className="body-copy">No need to have every answer yet. Tell us where you are and what you want the website to help you do. We respond within one business day; WhatsApp is fastest.</p><a className="line-link" href={createWhatsAppUrl()} target="_blank" rel="noreferrer" data-conversion-event="whatsapp-click">Chat on WhatsApp <ArrowUpRight size={15} aria-hidden="true" /></a></div><EnquiryForm initialService={service} initialPackage={packageName} /></div></section></main>
+  return <main><PageIntro eyebrow="South Africa / online" title="Tell us what you’re looking to build." description="Share a little about your business and what you need from your website. We’ll use that to begin a useful conversation about fit, scope and next steps." /><section className="section-pad"><div className="wrap form-layout"><div><span className="eyebrow">What happens next</span><h2 className="section-title">A few details help us get started.</h2><p className="body-copy">No need to have every answer yet. Tell us where you are and what you want the website to help you do. We respond within one business day; WhatsApp is fastest.</p><a className="line-link" href={createWhatsAppUrl()} target="_blank" rel="noreferrer" data-button-location="contact">Chat on WhatsApp <ArrowUpRight size={15} aria-hidden="true" /></a></div><EnquiryForm initialService={service} initialPackage={packageName} /></div></section></main>
 }
 
 export function FAQPage() {
@@ -291,14 +292,18 @@ export function LegalPage({ page }: { page: 'privacy-policy' | 'terms' | 'cookie
     {
       heading: 'Essential storage',
       paragraphs: [
-        'This website does not currently set analytics consent or preference cookies. No consent-choice storage is implemented in the live site.',
+        'Your analytics choice is saved in this browser as accepted or rejected, using local storage with a session-storage copy. It contains no personal information and is used only to remember your preference.',
+        'Essential website functionality continues to work if you reject analytics.',
       ],
     },
     {
       heading: 'Google Analytics',
       paragraphs: [
-        'No Google Analytics script or analytics cookies are currently implemented on this website.',
-        'Enquiry forms prepare WhatsApp drafts locally and do not send form fields to analytics.',
+        'Google Analytics 4 is loaded only after you explicitly accept analytics, and only on the canonical production host, sihleb.co.za, when its measurement ID is configured. It does not load on the local preview or test.sihleb.co.za.',
+        'Analytics is not loaded and no analytics events are sent before you accept. If you reject, or later change your choice to rejected, analytics is stopped. You can continue to use the website normally.',
+        'Google Analytics may use measurement cookies after consent. Changing your choice to rejected stops this website from using analytics, but may not remove Google Analytics cookies already stored in your browser; you can clear those through your browser settings.',
+        'Analytics events may include the page path, broad service category, package name and CTA location. They do not include enquiry form values, names, email addresses, telephone numbers, WhatsApp message text or uploaded filenames.',
+        'Contact and Express forms prepare a WhatsApp draft in your browser. They do not send submissions to a SihleB backend, email service or analytics.',
       ],
     },
     {
@@ -310,11 +315,11 @@ export function LegalPage({ page }: { page: 'privacy-policy' | 'terms' | 'cookie
     {
       heading: 'Changing your choice',
       paragraphs: [
-        'There is currently no cookie settings button, consent banner or analytics opt-in control. There is therefore no stored cookie choice for this website to change.',
+        'Use the Cookie settings button to reopen your choice. You can accept or reject analytics at any time; the preference remains in this browser until you change it or clear browser storage.',
       ],
     },
   ]
-  return <main><PageIntro eyebrow="SihleB Digital Studio" title={title} description={description} /><section className="section-pad"><div className="wrap legal-content"><p className="fine-print">Last updated: 12 December 2026.</p><p className="fine-print" role="note">Local preview: This page reproduces the policies published on the live site. The preview does not have live email delivery, enquiry storage, Google Analytics, cookie consent controls or Turnstile connected. Its enquiry forms only prepare WhatsApp drafts; they do not send or store submissions. Do not submit sensitive information here.</p>{sections.map(({ heading, paragraphs }) => <section key={heading}><h2>{heading}</h2>{paragraphs.map((paragraph, index) => <p key={`${heading}-${index}`}>{paragraph}</p>)}</section>)}</div></section></main>
+  return <main><PageIntro eyebrow="SihleB Digital Studio" title={title} description={description} /><section className="section-pad"><div className="wrap legal-content"><p className="fine-print">Last updated: 22 December 2026.</p><p className="fine-print" role="note">Local preview: This page reproduces the policies published for the live site. Google Analytics is not activated in the local preview; consent choices are stored in your browser. The preview does not have live email delivery, enquiry storage or Turnstile connected. Its enquiry forms only prepare WhatsApp drafts; they do not send or store submissions. Do not submit sensitive information here.</p>{sections.map(({ heading, paragraphs }) => <section key={heading}><h2>{heading}</h2>{paragraphs.map((paragraph, index) => <p key={`${heading}-${index}`}>{paragraph}</p>)}</section>)}</div></section></main>
 }
 
 export function ResourcePage({ slug }: { slug: string }) {
@@ -335,8 +340,8 @@ export function ResourcePage({ slug }: { slug: string }) {
       <JsonLd data={createBreadcrumbStructuredData(breadcrumbs)} />
       {serviceStructuredData && <JsonLd data={serviceStructuredData} />}
       <PageIntro eyebrow={category} title={title} description={description} breadcrumbs={breadcrumbs} />
-      <section className="section-pad"><div className="wrap rich-content">{resource.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section>
-      {slug.startsWith('web-design-') && <RegionalPricingSummary />}
+      <section className="section-pad"><div className="wrap rich-content">{resource.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{slug === 'web-design-south-africa' && <p><Link href="/service-areas">Browse all nine provincial service areas <ArrowUpRight size={15} aria-hidden="true" /></Link></p>}</div></section>
+      {slug === 'web-design-south-africa' && <RegionalPricingSummary />}
       <CTA title="Planning a website for your business?" label="Discuss your project" />
     </main>
   )

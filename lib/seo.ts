@@ -50,37 +50,77 @@ export const staticPageMetadata = {
     title: 'Cookie Policy',
     description: 'Read about essential storage, optional analytics and security checks described in the SihleB website policy.',
   },
+  'service-areas': {
+    title: 'Website Design Service Areas in South Africa',
+    description: 'Explore SihleB Digital Studio remote website design coverage across all nine South African provinces and selected cities.',
+  },
   'web-design-south-africa': {
     title: 'Web Design in South Africa',
     description: 'Website design and development for South African businesses, with remote support from SihleB Digital Studio.',
   },
+  'web-design-gauteng': {
+    title: 'Website Design in Gauteng',
+    description: 'Remote website design and development for Gauteng businesses, including Johannesburg, Pretoria and Ekurhuleni.',
+  },
+  'web-design-limpopo': {
+    title: 'Website Design in Limpopo',
+    description: 'Remote website design and development for businesses serving Polokwane, Tzaneen, Makhado and other parts of Limpopo.',
+  },
+  'web-design-mpumalanga': {
+    title: 'Website Design in Mpumalanga',
+    description: 'Remote website design and development for businesses in Mbombela, eMalahleni, Middelburg, Secunda and Mpumalanga.',
+  },
+  'web-design-northern-cape': {
+    title: 'Website Design in the Northern Cape',
+    description: 'Remote website design and development for businesses serving Kimberley, Upington, Kathu and the Northern Cape.',
+  },
+  'web-design-north-west': {
+    title: 'Website Design in North West',
+    description: 'Remote website design and development for businesses in Rustenburg, Mahikeng, Potchefstroom, Klerksdorp and North West.',
+  },
+  'web-design-western-cape': {
+    title: 'Website Design in the Western Cape',
+    description: 'Remote website design and development for businesses in Cape Town, Stellenbosch, George and across the Western Cape.',
+  },
+  'web-design-kwazulu-natal': {
+    title: 'Website Design in KwaZulu-Natal',
+    description: 'Remote website design and development for businesses in Durban, Pietermaritzburg, Richards Bay and KwaZulu-Natal.',
+  },
+  'web-design-free-state': {
+    title: 'Website Design in the Free State',
+    description: 'Remote website design and development for businesses in Bloemfontein, Welkom, Bethlehem and across the Free State.',
+  },
+  'web-design-eastern-cape': {
+    title: 'Website Design in the Eastern Cape',
+    description: 'Remote website design and development for businesses in Gqeberha, East London, Mthatha and the Eastern Cape.',
+  },
   'web-design-ekurhuleni': {
-    title: 'Web Design in Ekurhuleni',
-    description: 'Remote website design and development support for businesses in Ekurhuleni, Gauteng and South Africa.',
+    title: 'Website Design in Ekurhuleni',
+    description: 'Remote website design and development for Ekurhuleni businesses, with clear project scope and online reviews.',
   },
   'web-design-johannesburg': {
-    title: 'Web Design in Johannesburg',
-    description: 'Remote website design and development support for businesses in Johannesburg and across South Africa.',
+    title: 'Website Design in Johannesburg',
+    description: 'Custom website design and development for Johannesburg businesses, delivered remotely with an agreed scope.',
   },
   'web-design-pretoria': {
-    title: 'Web Design in Pretoria',
-    description: 'Remote website design and development support for businesses in Pretoria and across South Africa.',
+    title: 'Website Design in Pretoria',
+    description: 'Remote website design and development for Pretoria and Tshwane businesses, scoped to real project requirements.',
   },
   'web-design-cape-town': {
-    title: 'Web Design in Cape Town',
-    description: 'Remote website design and development support for businesses in Cape Town and across South Africa.',
+    title: 'Website Design in Cape Town',
+    description: 'Remote website design and development for Cape Town businesses, with online project reviews and agreed scope.',
   },
   'web-design-durban': {
-    title: 'Web Design in Durban',
-    description: 'Remote website design and development support for businesses in Durban and across South Africa.',
+    title: 'Website Design in Durban',
+    description: 'Remote website design and development for Durban and eThekwini businesses, planned around agreed requirements.',
   },
   'web-design-gqeberha': {
-    title: 'Web Design in Gqeberha',
-    description: 'Remote website design and development support for businesses in Gqeberha and across South Africa.',
+    title: 'Website Design in Gqeberha',
+    description: 'Remote website design and development for Gqeberha and Nelson Mandela Bay businesses.',
   },
   'web-design-bloemfontein': {
-    title: 'Web Design in Bloemfontein',
-    description: 'Remote website design and development support for businesses in Bloemfontein and across South Africa.',
+    title: 'Website Design in Bloemfontein',
+    description: 'Remote website design and development for Bloemfontein and Mangaung businesses.',
   },
   'web-development-johannesburg': {
     title: 'Web Development in Johannesburg',
@@ -175,6 +215,15 @@ export function createPageMetadata({
 
 export const serviceAreasBySlug: Record<string, string[]> = {
   'web-design-south-africa': ['South Africa'],
+  'web-design-gauteng': ['Gauteng', 'South Africa'],
+  'web-design-limpopo': ['Limpopo', 'South Africa'],
+  'web-design-mpumalanga': ['Mpumalanga', 'South Africa'],
+  'web-design-northern-cape': ['Northern Cape', 'South Africa'],
+  'web-design-north-west': ['North West', 'South Africa'],
+  'web-design-western-cape': ['Western Cape', 'South Africa'],
+  'web-design-kwazulu-natal': ['KwaZulu-Natal', 'South Africa'],
+  'web-design-free-state': ['Free State', 'South Africa'],
+  'web-design-eastern-cape': ['Eastern Cape', 'South Africa'],
   'web-design-ekurhuleni': ['Ekurhuleni', 'Gauteng', 'South Africa'],
   'web-design-johannesburg': ['Johannesburg', 'Gauteng', 'South Africa'],
   'web-design-pretoria': ['Pretoria', 'City of Tshwane', 'Gauteng', 'South Africa'],
@@ -192,6 +241,15 @@ export const serviceAreasBySlug: Record<string, string[]> = {
 
 const serviceTypesBySlug: Record<string, string> = {
   'web-design-south-africa': 'Website design and development',
+  'web-design-gauteng': 'Website design and development',
+  'web-design-limpopo': 'Website design and development',
+  'web-design-mpumalanga': 'Website design and development',
+  'web-design-northern-cape': 'Website design and development',
+  'web-design-north-west': 'Website design and development',
+  'web-design-western-cape': 'Website design and development',
+  'web-design-kwazulu-natal': 'Website design and development',
+  'web-design-free-state': 'Website design and development',
+  'web-design-eastern-cape': 'Website design and development',
   'web-design-ekurhuleni': 'Website design and development',
   'web-design-johannesburg': 'Website design and development',
   'web-design-pretoria': 'Website design and development',
@@ -205,6 +263,12 @@ const serviceTypesBySlug: Record<string, string> = {
   'website-maintenance': 'Website maintenance and support',
   'seo-web-design': 'Technical SEO and website optimisation',
   'custom-software-south-africa': 'Custom software and web application development',
+  'industries/solar-energy': 'Website design and development for solar and energy businesses',
+  'industries/travel-tourism': 'Website design and development for travel and tourism businesses',
+  'industries/manufacturing': 'Website design and development for manufacturing businesses',
+  'industries/mining-services': 'Website design and development for mining services businesses',
+  'industries/beauty-wellness': 'Website design and development for beauty and wellness businesses',
+  'industries/technology-ict': 'Website design and development for technology and ICT businesses',
 }
 
 export function createServiceStructuredData({

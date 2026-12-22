@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { AboutPage, ContactPage, ExpressPage, FAQPage, InsightsPage, LegalPage, PricingPage, ResourcePage, ServicesPage, WorkPage } from '@/components/marketing-pages'
 import { localResources } from '@/lib/site-content'
+import { serviceAreaPagesBySlug } from '@/lib/seo-pages'
+import { ServiceAreasIndexPage, ServiceAreaPage } from '@/components/seo-pages'
 import { createPageMetadata, staticPageMetadata, type StaticPageSlug } from '@/lib/seo'
 
 type PageProps = {
@@ -13,7 +15,11 @@ function firstQueryValue(value: string | string[] | undefined) {
 }
 
 export async function generateStaticParams() {
-  return [...new Set([...Object.keys(staticPageMetadata), ...Object.keys(localResources)])].map((slug) => ({ slug }))
+  return [...new Set([
+    ...Object.keys(staticPageMetadata),
+    ...Object.keys(localResources),
+    ...Object.keys(serviceAreaPagesBySlug),
+  ])].map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -41,9 +47,12 @@ export default async function StudioPage({ params, searchParams }: PageProps) {
     }
     case 'faq': return <FAQPage />
     case 'insights': return <InsightsPage />
+    case 'service-areas': return <ServiceAreasIndexPage />
     case 'privacy-policy':
     case 'terms':
     case 'cookie-policy': return <LegalPage page={slug} />
-    default: return <ResourcePage slug={slug} />
+    default: return serviceAreaPagesBySlug[slug]
+      ? <ServiceAreaPage slug={slug} />
+      : <ResourcePage slug={slug} />
   }
 }

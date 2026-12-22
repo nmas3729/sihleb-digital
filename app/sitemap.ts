@@ -1,14 +1,18 @@
 import type { MetadataRoute } from 'next'
 import { localInsights } from '@/lib/site-content'
+import { industryPages } from '@/lib/seo-pages'
 import { canonicalUrl, staticPageMetadata } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticUrls: MetadataRoute.Sitemap = [
     { url: canonicalUrl('/') },
+    { url: canonicalUrl('/industries') },
+    { url: canonicalUrl('/website-check') },
     ...Object.keys(staticPageMetadata).map((slug) => ({ url: canonicalUrl(`/${slug}`) })),
   ]
   const articleUrls: MetadataRoute.Sitemap = localInsights.map((article) => ({ url: canonicalUrl(`/insights/${article.slug}`) }))
+  const industryUrls: MetadataRoute.Sitemap = industryPages.map((industry) => ({ url: canonicalUrl(`/industries/${industry.slug}`) }))
 
-  const uniqueUrls = new Map([...staticUrls, ...articleUrls].map((entry) => [entry.url, entry]))
+  const uniqueUrls = new Map([...staticUrls, ...articleUrls, ...industryUrls].map((entry) => [entry.url, entry]))
   return [...uniqueUrls.values()]
 }

@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { trackAnalyticsEvent, trackWhatsAppClick } from '@/lib/analytics'
 import { createWhatsAppUrl } from '@/lib/whatsapp'
 
 export function ExpressEnquiryForm() {
@@ -24,13 +25,15 @@ export function ExpressEnquiryForm() {
       `Final text, logo and contact details ready: ${values.get('ready') ? 'Yes' : 'No'}`,
     ].join('\n')
 
+    trackAnalyticsEvent('express_enquiry', { form_type: 'express', service_category: 'express' })
+    trackWhatsAppClick({ button_location: 'express', cta_type: 'form_submit', service_category: 'express' })
     window.open(createWhatsAppUrl(message), '_blank', 'noopener,noreferrer')
     setStatus('WhatsApp opened with your enquiry draft. Review the details and press Send there; no server-side email has been sent.')
     form.reset()
   }
 
   return (
-    <form className="enquiry-form" onSubmit={handleSubmit} aria-label="SihleB Express enquiry" data-conversion-event="express-enquiry-submit" data-conversion-channel="whatsapp">
+    <form className="enquiry-form" onSubmit={handleSubmit} aria-label="SihleB Express enquiry">
       <div className="form-fields">
         <label className="field">Name<input name="name" autoComplete="name" required /></label>
         <label className="field">Business name<input name="business" autoComplete="organization" required /></label>
