@@ -37,6 +37,7 @@ function checkStatusLabel(check: WebsiteAuditCheck) {
 }
 
 function gradeClass(grade: WebsiteAuditResult['grade']) {
+  if (grade === null) return ''
   if (grade === 'Strong') return 'is-strong'
   if (grade === 'Needs Attention') return 'is-attention'
   return 'is-critical'
@@ -52,6 +53,7 @@ export function WebsiteCheckClient() {
   const submitting = useRef(false)
   const urlInput = useRef<HTMLInputElement>(null)
   const results = useRef<HTMLElement>(null)
+  const resultsHeading = useRef<HTMLHeadingElement>(null)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -95,7 +97,10 @@ export function WebsiteCheckClient() {
 
       if (response.ok && isWebsiteAuditResult(payload)) {
         setResult(payload)
-        requestAnimationFrame(() => results.current?.scrollIntoView({ block: 'start' }))
+        requestAnimationFrame(() => {
+          resultsHeading.current?.focus()
+          results.current?.scrollIntoView({ block: 'start' })
+        })
         return
       }
       if (isWebsiteAuditErrorResponse(payload)) {
@@ -203,20 +208,32 @@ export function WebsiteCheckClient() {
       )}
 
       {result && (
+        <p className="website-check-live-status" role="status" aria-live="polite" aria-atomic="true">
+          Website check complete. {result.score === null
+            ? 'No overall score could be calculated because no checks were applicable.'
+            : `Your score is ${result.score} out of 100. ${result.grade}.`}
+          {' '}The results are displayed below.
+        </p>
+      )}
+
+      {result && (
         <section ref={results} className="website-check-results" aria-labelledby="website-check-results-title" tabIndex={-1}>
           <div className={`website-check-overview ${gradeClass(result.grade)}`}>
             <div className="website-check-score">
               <span>Website check score</span>
-              <strong aria-label={`${result.score} out of 100`}>{result.score}</strong>
-              <span>out of 100</span>
+              <strong aria-label={result.score === null ? 'Score unavailable' : `${result.score} out of 100`}>
+                {result.score ?? '—'}
+              </strong>
+              <span>{result.score === null ? 'No score available' : 'out of 100'}</span>
             </div>
             <div className="website-check-summary">
-              <span className="website-check-grade">{result.grade}</span>
-              <h2 id="website-check-results-title">Your preliminary results</h2>
+              <span className="website-check-grade">{result.grade ?? 'Not scored'}</span>
+              <h2 ref={resultsHeading} id="website-check-results-title" tabIndex={-1}>Your preliminary results</h2>
               <p>This automated check reflects signals found in the public HTML returned for this page. It is not a full audit and does not predict rankings or business results.</p>
               <dl>
                 <div><dt>Checked URL</dt><dd><code>{result.url}</code></dd></div>
                 {result.finalUrl !== result.url && <div><dt>Final URL after redirects</dt><dd><code>{result.finalUrl}</code></dd></div>}
+                <div><dt>Audit date</dt><dd><time dateTime={result.checkedAt}>{new Date(result.checkedAt).toLocaleDateString('en-ZA', { dateStyle: 'long' })}</time></dd></div>
                 <div><dt>HTML response time</dt><dd>{result.responseTimeMs} ms, including DNS lookup and redirects</dd></div>
               </dl>
             </div>
@@ -224,16 +241,27 @@ export function WebsiteCheckClient() {
 
           <div className="website-check-category-grid">
             {result.categories.map((category) => {
-              const passedCount = category.checks.filter((check) => check.status === 'passed' || check.status === 'not_applicable').length
+              const passedCount = category.checks.filter((check) => check.status === 'passed').length
               const attentionCount = category.checks.filter((check) => check.status === 'failed').length
+              const notApplicableCount = category.checks.filter((check) => check.status === 'not_applicable').length
               const notAssessedCount = category.checks.filter((check) => check.status === 'not_assessed').length
               return (
                 <article className="website-check-category" key={category.name}>
                   <div className="website-check-category-heading">
-                    <div><h3>{category.name}</h3><p>{passedCount} passed · {attentionCount} need attention{notAssessedCount ? ` · ${notAssessedCount} not assessed` : ''}</p></div>
-                    <strong>{category.awardedPoints}<span>/{category.maxPoints}</span></strong>
+                    <div>
+                      <h3>{category.name}</h3>
+                      <p>{category.maxPoints === 0
+                        ? 'No applicable checks'
+                        : `${passedCount} passed · ${attentionCount} need attention${notApplicableCount ? ` · ${notApplicableCount} not applicable` : ''}${notAssessedCount ? ` · ${notAssessedCount} not assessed` : ''}`}
+                      </p>
+                    </div>
+                    {category.maxPoints === 0
+                      ? <strong aria-label={`${category.name}: no applicable checks`}>—</strong>
+                      : <strong>{category.awardedPoints}<span>/{category.maxPoints}</span></strong>}
                   </div>
-                  <progress value={category.awardedPoints} max={category.maxPoints} aria-label={`${category.name}: ${category.awardedPoints} out of ${category.maxPoints}`} />
+                  {category.maxPoints > 0 && (
+                    <progress value={category.awardedPoints} max={category.maxPoints} aria-label={`${category.name}: ${category.awardedPoints} out of ${category.maxPoints}`} />
+                  )}
                   <div className="website-check-checks">
                     {category.checks.map((check) => (
                       <details className={`website-check-check is-${check.status}`} key={check.name}>
@@ -275,7 +303,7 @@ export function WebsiteCheckClient() {
             <div className="website-check-actions">
               <a
                 className="btn"
-                href={createWhatsAppUrl(`Hi SihleB, I just completed a website check on ${result.finalUrl} and received a score of ${result.score}/100. I would like help improving my website.`)}
+                href={createWhatsAppUrl(`Hi SihleB, I just completed a website check on ${result.finalUrl}${result.score === null ? ' but no score could be calculated because no checks were applicable' : ` and received a score of ${result.score}/100`}. I would like help improving my website.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-button-location="services"

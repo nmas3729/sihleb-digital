@@ -28,8 +28,9 @@ export type WebsiteAuditPriority = {
 export type WebsiteAuditResult = {
   url: string
   finalUrl: string
-  score: number
-  grade: WebsiteAuditGrade
+  checkedAt: string
+  score: number | null
+  grade: WebsiteAuditGrade | null
   responseTimeMs: number
   categories: WebsiteAuditCategory[]
   topPriorities: WebsiteAuditPriority[]
@@ -85,8 +86,10 @@ function isCheck(value: unknown): value is WebsiteAuditCheck {
 export function isWebsiteAuditResult(value: unknown): value is WebsiteAuditResult {
   if (!isRecord(value)) return false
   if (typeof value.url !== 'string' || typeof value.finalUrl !== 'string') return false
-  if (typeof value.score !== 'number' || typeof value.responseTimeMs !== 'number') return false
-  if (value.grade !== 'Strong' && value.grade !== 'Needs Attention' && value.grade !== 'Critical') return false
+  if (typeof value.checkedAt !== 'string' || !Number.isFinite(Date.parse(value.checkedAt))) return false
+  if ((value.score !== null && typeof value.score !== 'number') || typeof value.responseTimeMs !== 'number') return false
+  if (value.grade !== null && value.grade !== 'Strong' && value.grade !== 'Needs Attention' && value.grade !== 'Critical') return false
+  if ((value.score === null) !== (value.grade === null)) return false
   if (!Array.isArray(value.categories) || !Array.isArray(value.topPriorities)) return false
 
   const categoriesValid = value.categories.every((category) => isRecord(category)

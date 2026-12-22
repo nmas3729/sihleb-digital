@@ -113,12 +113,90 @@ Default to **no result or URL persistence**: return the report for the current s
 
 ### C. Industry Solutions and Demonstrations
 
-- **Target/problem:** Prospects need to see how a site could address the questions their customers ask in that sector.
-- **Path/value:** Existing industry content/portfolio → relevant industry demonstration or client preview → service/package fit → consultation. The current industry pages are informative and link to project destinations; they are not interactive demo sites.
-- **Priorities:** Keep solar/energy, manufacturing/industrial, mining services, travel/tourism and beauty/wellness linked to their existing client previews. Technology/ICT must continue to identify NMAS Innovations as internal. Add construction/building and plumbing/electrical demonstrations only as explicitly labelled fictional concept work, not client case studies. Treat “small businesses” as a broad audience/service guide rather than another thin industry page.
-- **Demonstration examples:** A construction concept could show service/project structure and a quote brief; plumbing/electrical concepts could show service categories, real operating-area fields supplied by the demo brief and a direct enquiry action. Do not claim 24/7 availability, certifications, projects or customer results unless verified.
-- **Dependencies/complexity:** **Medium.** Approved demo content, design, imagery rights and a clear concept label. Reuse the current industry route/data structure and portfolio cards; do not mass-generate near-duplicate location/industry pages.
-- **Risks/operations:** Visitors mistaking a fictional demo for commissioned work; keep visible “concept demonstration—not a client project” labels throughout the demo, metadata, images and any structured data.
+- **Target/problem:** Businesses across South Africa need websites that explain their services, establish credibility and make it easy for customers to enquire. SihleB provides the website and digital-development work; it does not provide the underlying construction, medical, financial or other sector services.
+- **Path/value:** Search or referral → useful service/industry guidance → relevant genuine client preview or clearly labelled concept → suitable package/service → consultation. Use industry phrases to understand search intent and plan useful content, not as instructions to repeat exact-match terms unnaturally.
+- **Commercial objective:** Make SihleB’s existing website design, development, e-commerce, hosting, SEO and custom digital services discoverable to appropriate businesses, while converting qualified visitors through the existing pricing and enquiry paths.
+- **Current evidence:** Existing industry pages cover solar/energy, travel/tourism, manufacturing, mining services, beauty/wellness and technology/ICT. Reuse the genuine portfolio references listed below. No new pages or demos are authorized by this strategy alone.
+
+#### Industry search-intent coverage
+
+These are candidate topic and phrase ideas, not a requirement to create a page for every sector or target every phrase verbatim.
+
+| Industry / audience | Candidate website-service searches |
+|---|---|
+| Construction and building | Construction website design South Africa; construction company website development; building contractor website design; civil construction website design; building and renovation website design; property development company website design; construction services website development. |
+| Solar, energy and electrical power | Solar company website design; solar installation website development; renewable energy website design; energy company website development; inverter repair website design; backup power company website design; electrical power solutions website design; solar installation business website South Africa. |
+| Manufacturing and industrial businesses | Manufacturing website design South Africa; industrial company website development; factory website design; manufacturing supplier website design; engineering manufacturer website design; industrial equipment website design; product catalogue website development; B2B manufacturing website design. |
+| Travel, tourism and hospitality | Travel agency website design; travel management website development; tourism website design South Africa; tour operator website development; travel company website design; accommodation website design; guesthouse website development; lodge website design; hotel website development; safari website design; booking enquiry website development. |
+| Mining and mining services | Mining company website design; mining services website development; mining contractor website design; mining supplier website design; mining equipment website development; mineral exploration company website design; mining engineering website design; industrial mining website development. |
+| Beauty, wellness and personal care | Beauty salon website design; beauty bar website development; nail salon website design; hair salon website development; spa website design; skincare business website design; beauty therapist website development; wellness business website design; aesthetic clinic website design. |
+| Plumbing and water services | Plumbing company website design; plumber website development; plumbing contractor website design; water services website design; drainage company website development; borehole services website design; plumbing maintenance website development. |
+| Electrical contractors and engineering | Electrician website design; electrical contractor website development; electrical engineering website design; electrical services company website design; industrial electrical website development; engineering company website design; technical services website development. |
+| Professional services and consulting | Professional services website design; consulting company website development; business consulting website design; management consulting website development; corporate consulting website design; business advisory website development; professional consultant website design; specialist consultancy website development. |
+| Information technology and technology businesses | IT company website design; technology company website development; software company website design; IT support business website design; ICT company website development; managed IT services website design; digital solutions company website design; custom software development South Africa; web application development South Africa. |
+| Property and real estate | Real estate website design South Africa; property company website development; estate agency website design; property management website development; real estate agent website design; property development website design; commercial property website development; property investment website design. |
+| Retail and e-commerce | Retail website design South Africa; online store development South Africa; e-commerce website design for retailers; shop website development; clothing store website design; product catalogue website development; wholesale business website design; online shopping website development; retail business website design. |
+| Automotive and vehicle services | Automotive website design South Africa; motor repair website development; vehicle workshop website design; auto electrical website design; car dealership website development; vehicle parts supplier website design; tyre shop website design; fleet services website development; vehicle maintenance website design. |
+| Transport, logistics and distribution | Logistics company website design; transport company website development; freight company website design; courier business website development; distribution company website design; trucking company website development; supply chain company website design; fleet management website development. |
+| Agriculture and farming | Agricultural website design South Africa; farming business website development; agricultural company website design; farm website development; agricultural equipment website design; agricultural supplier website development; farming services website design; agribusiness website development. |
+| Security and protection services | Security company website design; security services website development; security installation website design; CCTV company website development; access control company website design; security solutions website development; private security business website design. |
+| Cleaning and facilities management | Cleaning company website design; commercial cleaning website development; cleaning services website design; facilities management website development; property maintenance website design; industrial cleaning website development; hygiene services website design. |
+| Food, restaurants and catering | Restaurant website design South Africa; catering company website development; food business website design; takeaway website development; bakery website design; food supplier website development; restaurant menu website design; hospitality business website development. |
+| Events and entertainment | Event company website design; event management website development; event planner website design; wedding services website development; entertainment company website design; conference services website development; event equipment rental website design; events business website development. |
+| Healthcare and medical services | Healthcare website design South Africa; medical practice website development; doctor website design; dental practice website development; physiotherapy website design; healthcare clinic website development; medical services website design; healthcare professional website development. |
+| Education and training | Education website design South Africa; training company website development; training provider website design; school website development; college website design; skills development website design; corporate training website development; online learning website development. |
+| Finance, accounting and insurance | Accounting firm website design; financial services website development; bookkeeping business website design; tax consultant website development; insurance company website design; financial consulting website development; accounting practice website design; professional financial services website development. |
+| Legal and business administration | Law firm website design South Africa; legal practice website development; attorney website design; legal consulting website development; business administration website design; company registration services website development; corporate services website design. |
+| Creative, branding and media businesses | Creative agency website design; branding company website development; graphic design studio website design; photography website development; video production company website design; marketing agency website development; media company website design; creative business website development. |
+| Small businesses, startups and premium/established businesses | Small business website design South Africa; website design for small businesses; small business website development; startup website design South Africa; entrepreneur website development; local business website design; business website design packages; premium website design South Africa; luxury website design South Africa; high-end website development; bespoke website design South Africa; corporate website design South Africa; premium business website development; professional brand website design; custom website development for established businesses. |
+
+For premium and established businesses, position services around design quality, brand presentation, usability, agreed custom functionality and professional execution. Do not describe every standard package as bespoke or enterprise-level.
+
+#### Service-specific search-intent coverage
+
+In addition to industry topics, maintain discoverability for the actual SihleB services:
+
+| Service | Candidate searches |
+|---|---|
+| Website design and development | Custom website design South Africa; professional website development; business website redesign; responsive website design; corporate website development; website development company South Africa. |
+| E-commerce | E-commerce website development South Africa; online store design South Africa; e-commerce website redesign; online shop development; product catalogue website development. |
+| Hosting and maintenance | Website hosting South Africa; managed website hosting; business website maintenance; website support services; website management services; business email hosting. |
+| SEO and website optimisation | Technical SEO services South Africa; website SEO optimisation; website performance optimisation; website speed optimisation; business website SEO; website search engine optimisation. |
+| Custom software and web applications | Custom software development South Africa; web application development South Africa; business web applications; custom business software; business process web applications; custom digital solutions. |
+| Landing pages | Landing page design South Africa; business landing page development; lead generation landing pages; professional landing page design; small business landing page design. |
+
+#### Existing portfolio authority and evidence boundaries
+
+Use real commissioned work accurately and link to its existing destination:
+
+| Existing project | Relevant sector |
+|---|---|
+| Travel Class SA | Travel management and tourism |
+| Eclipse Power Energy | Solar and energy |
+| SPOT Inverter Repairs | Inverter repair and energy services |
+| Armstrong SVT | Manufacturing and branding |
+| Siko Mining Services | Mining services |
+| Lolly Beauty Bar | Beauty services |
+| NMAS Innovations | ICT and technology; clearly identify as an internal project |
+
+Do not invent project features, client outcomes, rankings, performance statistics, testimonials, certifications or experience. Keep concept and demonstration work visibly separate from commissioned client projects.
+
+#### Page selection and implementation rules
+
+Evaluate commercial value before creating any industry landing page. Potential URL themes include `/industries/construction/`, `/industries/solar-energy/`, `/industries/manufacturing/`, `/industries/travel-tourism/`, `/industries/mining/`, `/industries/beauty-wellness/`, `/industries/plumbing/`, `/industries/electrical-engineering/`, `/industries/professional-services/`, `/industries/technology/`, `/industries/real-estate/`, `/industries/retail-ecommerce/`, `/industries/automotive/`, `/industries/logistics-transport/`, `/industries/agriculture/`, `/industries/security/`, `/industries/cleaning-facilities/`, `/industries/food-hospitality/`, `/industries/events/`, `/industries/healthcare/`, `/industries/education-training/`, `/industries/finance-accounting/`, `/industries/legal/`, `/industries/creative-media/`, `/industries/small-business/` and `/industries/premium-businesses/`. These are possibilities, not an approved route backlog.
+
+Prioritise candidate pages where:
+
+1. Search intent is commercially relevant.
+2. SihleB can provide a genuine, relevant website solution.
+3. Original useful content can be produced.
+4. There is matching portfolio evidence or a credible explanation of the sector’s web requirements.
+5. There is a clear enquiry path.
+
+Start with existing portfolio-backed industries, then assess small businesses/professional services, e-commerce/retail, construction/engineering/technical services, hospitality/tourism, and premium/established businesses. Assess remaining sectors through a future content programme, not an automatic bulk launch. Industry/geographic combinations may be used naturally where useful, but do not create hundreds of near-identical location pages or thin doorway pages. Do not imply medical accreditation, regulatory compliance or specialist healthcare functionality unless verified.
+
+- **Dependencies/complexity:** **Medium.** Research, approved sector content, portfolio verification, design and imagery rights. Reuse the current industry route/data structure; a keyword list alone is not a reason to create a page.
+- **Risks/operations:** Thin/repetitive content, keyword stuffing, fabricated authority, users mistaking concepts for client work and claims outside SihleB’s actual services. Review facts, page purpose, evidence and links before publication.
 - **Measurement:** `industry_demo_open`, `industry_demo_interaction`, `industry_consultation_click` with industry slug and interaction type only. Continue existing `service_cta_click` / `whatsapp_click` where appropriate, not duplicate them.
 
 ### D. Google Business Profile Services
@@ -226,7 +304,7 @@ Complexity covers the likely engineering and operational work, not only the UI. 
 
 ### Phase 3 — Industry solutions and educational content
 
-**Scope:** Improve selected existing industry journeys, publish a small number of clearly labelled construction/plumbing/electrical concepts if approved, and create an editorial queue from real customer questions.
+**Scope:** Improve selected existing industry journeys using the expanded industry and service search-intent coverage above; prioritise portfolio-backed sectors, small businesses/professional services, e-commerce/retail, construction/technical services, hospitality/tourism and premium businesses. Consider new pages or clearly labelled concepts only after commercial and evidence review. Create an editorial queue from real customer questions.
 
 **Complexity:** Medium.
 
@@ -234,7 +312,8 @@ Complexity covers the likely engineering and operational work, not only the UI. 
 
 - Each client reference links to its existing destination and is labelled client preview; internal work and concept demonstrations remain unmistakably labelled.
 - No fabricated testimonials, reviews, metrics, service certifications or availability.
-- Each new page has distinct user intent and useful content; no location/industry template spam.
+- Each approved page has distinct user intent, useful original content and a relevant SihleB service path; keyword lists inform research but are not copied as keyword-stuffed text, and no location/industry template spam is published.
+- Healthcare, finance, legal and other regulated-sector content avoids implying accreditation, compliance or specialist functionality unless verified.
 - Demo interactions work on keyboard and mobile and cannot be mistaken for a completed project.
 - Articles are fact-checked, internally linked, and prices/terms have an update owner.
 
@@ -283,7 +362,7 @@ Complexity covers the likely engineering and operational work, not only the UI. 
 2. Lead handoff: keep WhatsApp draft-only or separately approve server-side email delivery, provider, spam controls, privacy notice and operational response owner.
 3. Privacy/legal: verify the current public policy's provider, audit, enquiry-retention and address statements against actual services. Resolve any statutory disclosure question privately; do not publish a street address.
 4. Estimator: approve question set, mapping to packages, handling of e-commerce/custom work, and exact indicative-estimate wording.
-5. Industry: approve which concept demos to create and their labels/assets; confirm no copy is presented as commissioned work or client results.
+5. Industry: select which sectors from the expanded strategy warrant content investment; verify portfolio associations and approve any concept demos, labels and assets. Confirm no copy is presented as commissioned work or client results.
 6. GBP/care: confirm eligibility, staff capacity, responsibilities, deliverables, access model, service names and any new prices/renewal terms.
 7. Process: approve client inputs, timing language, scope-change steps and revision limits against the actual contract.
 8. Concierge: approve curated source content, update owner, data/logging policy and whether a third-party AI service is ever acceptable.

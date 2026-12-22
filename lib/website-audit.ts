@@ -46,9 +46,11 @@ ipv6GlobalUnicast.addSubnet('2000::', 3, 'ipv6')
 
 const ipv6BlockedRanges = new BlockList()
 for (const [subnet, prefix] of [
+  // Special-purpose allocations within global unicast are excluded conservatively.
   ['2001::', 23],
   ['2001:db8::', 32],
   ['2002::', 16],
+  ['3fff::', 20],
 ] as const) {
   ipv6BlockedRanges.addSubnet(subnet, prefix, 'ipv6')
 }
@@ -413,7 +415,7 @@ function makeCheck(
   statusOverride?: WebsiteAuditCheck['status'],
 ) {
   const status = statusOverride ?? (passed ? 'passed' : 'failed')
-  const isPassing = status === 'passed' || status === 'not_applicable'
+  const isPassing = status === 'passed'
   return {
     check: {
       name,
@@ -428,10 +430,38 @@ function makeCheck(
   }
 }
 
-function gradeForScore(score: number) {
+export function gradeForScore(score: number) {
   if (score >= 80) return 'Strong' as const
   if (score >= 50) return 'Needs Attention' as const
   return 'Critical' as const
+}
+
+export function calculateWebsiteAuditScore(
+  categoryDefinitions: Array<{ name: string; items: Array<{ check: WebsiteAuditCheck }> }>,
+) {
+  const categories: WebsiteAuditCategory[] = categoryDefinitions.map(({ name, items }) => {
+    const checks = items.map(({ check }) => ({
+      ...check,
+      awardedPoints: check.status === 'passed' ? check.maxPoints : 0,
+      passed: check.status === 'passed',
+    }))
+    const applicableChecks = checks.filter((check) => check.status === 'passed' || check.status === 'failed')
+    return {
+      name,
+      maxPoints: applicableChecks.reduce((total, check) => total + check.maxPoints, 0),
+      awardedPoints: applicableChecks.reduce((total, check) => total + check.awardedPoints, 0),
+      checks,
+    }
+  })
+  const availablePoints = categories.reduce((total, category) => total + category.maxPoints, 0)
+  const awardedPoints = categories.reduce((total, category) => total + category.awardedPoints, 0)
+  const score = availablePoints === 0 ? null : Math.round((awardedPoints / availablePoints) * 100)
+
+  return {
+    categories,
+    score,
+    grade: score === null ? null : gradeForScore(score),
+  }
 }
 
 export function createWebsiteAuditResult({
@@ -564,20 +594,14 @@ export function createWebsiteAuditResult({
       relevantImages.length === 0 ? 'not_applicable' : undefined),
   ]
 
-  const categoryDefinitions: { name: string; maxPoints: number; items: typeof checks }[] = [
-    { name: 'Technical & Mobile', maxPoints: 25, items: checks.slice(0, 3) },
-    { name: 'SEO & Answer-Readiness', maxPoints: 30, items: checks.slice(3, 8) },
-    { name: 'Conversion & Contact Signals', maxPoints: 30, items: checks.slice(8, 12) },
-    { name: 'Trust & Compliance', maxPoints: 15, items: checks.slice(12, 14) },
+  const categoryDefinitions: { name: string; items: typeof checks }[] = [
+    { name: 'Technical & Mobile', items: checks.slice(0, 3) },
+    { name: 'SEO & Answer-Readiness', items: checks.slice(3, 8) },
+    { name: 'Conversion & Contact Signals', items: checks.slice(8, 12) },
+    { name: 'Trust & Compliance', items: checks.slice(12, 14) },
   ]
 
-  const categories: WebsiteAuditCategory[] = categoryDefinitions.map(({ name, maxPoints, items }) => ({
-    name,
-    maxPoints,
-    awardedPoints: items.reduce((total, item) => total + item.check.awardedPoints, 0),
-    checks: items.map((item) => item.check),
-  }))
-  const score = categories.reduce((total, category) => total + category.awardedPoints, 0)
+  const { categories, score, grade } = calculateWebsiteAuditScore(categoryDefinitions)
   const topPriorities: WebsiteAuditPriority[] = checks
     .filter(({ check }) => check.status === 'failed')
     .sort((a, b) => b.check.maxPoints - a.check.maxPoints || a.impactRank - b.impactRank)
@@ -592,8 +616,9 @@ export function createWebsiteAuditResult({
   return {
     url,
     finalUrl,
+    checkedAt: new Date().toISOString(),
     score,
-    grade: gradeForScore(score),
+    grade,
     responseTimeMs,
     categories,
     topPriorities,

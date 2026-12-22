@@ -361,6 +361,7 @@ button, input, select, textarea { font: inherit; }
 .website-check-error p { margin: 0 0 12px; color: #632525; }
 .website-check-error button { border: 0; background: transparent; padding: 0 0 5px; cursor: pointer; }
 .website-check-error button:focus-visible, .website-check-report-actions button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.website-check-live-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .website-check-results { display: grid; gap: 30px; min-width: 0; margin-top: 44px; scroll-margin-top: 100px; }
 .website-check-results:focus { outline: none; }
 .website-check-overview { display: grid; grid-template-columns: minmax(150px, .35fr) minmax(0, 1fr); gap: 28px; border: 1px solid var(--border); padding: clamp(22px, 4vw, 38px); background: #FFFFFF; }
@@ -373,6 +374,7 @@ button, input, select, textarea { font: inherit; }
 .is-attention .website-check-grade { background: #FFF0C7; color: #5B4100; }
 .is-critical .website-check-grade { background: #F5DEDE; color: #652525; }
 .website-check-summary h2 { margin-top: 13px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.045em; font-weight: 500; }
+.website-check-summary h2:focus { outline: 3px solid var(--accent); outline-offset: 5px; }
 .website-check-summary > p { max-width: 740px; margin-top: 10px; color: var(--muted-foreground); font-size: 13px; line-height: 1.7; }
 .website-check-summary dl { display: grid; gap: 11px; margin: 20px 0 0; }
 .website-check-summary dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; font-size: 12px; line-height: 1.6; }
@@ -452,16 +454,29 @@ button, input, select, textarea { font: inherit; }
 }
 @media print {
   .site-header, .site-footer, .floating-whatsapp, .cookie-consent, .cookie-settings-button,
-  .website-check-hero, .website-check-tool-section, .website-check-method, .website-check-faq,
-  .website-check-report-actions, .website-check-actions { display: none !important; }
-  .website-check-page, .website-check-results { display: block; margin: 0; padding: 0; color: #000000; }
-  .website-check-overview, .website-check-category, .website-check-priorities li { break-inside: avoid; }
-  .website-check-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .website-check-conversion { grid-template-columns: minmax(0, 1fr); background: #FFFFFF; padding-inline: 0; color: #000000; }
-  .website-check-conversion p { color: #2C3A4B; }
+  .website-check-hero, .website-check-method, .website-check-faq,
+  .website-check-report-actions, .website-check-actions, .website-check-conversion,
+  .website-check-form, .website-check-progress, .website-check-error { display: none !important; }
+  .website-check-page { display: block !important; margin: 0 !important; padding: 0 !important; background: #FFFFFF !important; color: #000000 !important; }
+  .website-check-tool-section { display: block !important; margin: 0 !important; padding: 0 !important; }
+  .website-check-results { display: grid !important; margin: 0 !important; padding: 0 !important; }
+  .website-check-tool-section .wrap { width: 100%; max-width: none; margin: 0; }
+  .website-check-tool-layout { display: block; width: 100%; }
+  .website-check-tool-layout > div:first-child { display: none !important; }
+  .website-check-overview { break-inside: avoid; page-break-inside: avoid; }
+  .website-check-category-grid { grid-template-columns: minmax(0, 1fr); }
+  .website-check-overview, .website-check-category { background: #FFFFFF !important; }
+  .website-check-results, .website-check-results * { color: #000000 !important; box-shadow: none !important; text-shadow: none !important; }
+  .website-check-results { gap: 18px; overflow: visible; }
+  .website-check-overview, .website-check-check, .website-check-priorities li { page-break-inside: avoid; break-inside: avoid-page; }
+  .website-check-category-heading, .website-check-priorities h2 { page-break-after: avoid; break-after: avoid-page; }
+  .website-check-summary code { overflow-wrap: anywhere; }
   .website-check-check:not([open]) > p { display: block !important; }
-  .website-check-results { gap: 18px; }
-  a { text-decoration: none; }
+  .website-check-checks { border-color: #777777; }
+  .website-check-check, .website-check-priorities li { border-color: #777777; }
+  .website-check-summary, .website-check-category, .website-check-priorities { overflow-wrap: anywhere; }
+  .website-check-results { widows: 3; orphans: 3; }
+  .website-check-results a { text-decoration: none; }
 }
 @media (max-width: 1100px) {
   .hero-layout { grid-template-columns: 1fr; gap: 40px; }
