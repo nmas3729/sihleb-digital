@@ -10,6 +10,7 @@ type HandlerError = {
   code: string
   message: string
   retryAfterSeconds?: number
+  fields?: Record<string, string>
 }
 
 class ContactRequestError extends Error implements HandlerError {
@@ -73,11 +74,23 @@ function errorResponse(error: HandlerError) {
     'X-Content-Type-Options': 'nosniff',
   })
   if (error.retryAfterSeconds !== undefined) headers.set('Retry-After', String(error.retryAfterSeconds))
-  return Response.json({ error: { code: error.code, message: error.message } }, { status: error.status, headers })
+  return Response.json({
+    error: {
+      code: error.code,
+      message: error.message,
+      ...(error.fields ? { fields: error.fields } : {}),
+    },
+  }, { status: error.status, headers })
 }
 
-function contactError(status: number, code: string, message: string, retryAfterSeconds?: number): HandlerError {
-  return { status, code, message, retryAfterSeconds }
+function contactError(
+  status: number,
+  code: string,
+  message: string,
+  retryAfterSeconds?: number,
+  fields?: Record<string, string>,
+): HandlerError {
+  return { status, code, message, retryAfterSeconds, fields }
 }
 
 async function readJsonBody(request: Request): Promise<unknown> {
@@ -209,7 +222,7 @@ export function createContactPostHandler(dependencies: ContactHandlerDependencie
     } catch (error) {
       if (error instanceof ContactRequestError) return errorResponse(error)
       if (error instanceof ContactValidationError) {
-        return errorResponse(contactError(400, 'invalid_request', error.message))
+        return errorResponse(contactError(400, 'validation_error', error.message, undefined, error.fields))
       }
       if (error instanceof ContactConfigurationError || error instanceof RateLimitUnavailableError) {
         return errorResponse(contactError(503, 'service_unavailable', 'The enquiry service is temporarily unavailable. Please try again later.'))

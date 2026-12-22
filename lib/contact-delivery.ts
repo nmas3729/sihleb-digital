@@ -45,10 +45,24 @@ function getEnquiryFields(enquiry: Enquiry): Array<[string, string]> {
 
 function formatEmail(enquiry: Enquiry) {
   const fields = getEnquiryFields(enquiry)
+  const identity = enquiry.formType === 'contact'
+    ? {
+      prefix: '🔴 [CONTACT ENQUIRY]',
+      badge: 'CONTACT ENQUIRY',
+      accent: '#DC2626',
+      heading: 'New website project enquiry',
+    }
+    : {
+      prefix: '🔵 [EXPRESS ENQUIRY]',
+      badge: 'EXPRESS ENQUIRY',
+      accent: '#0088FF',
+      heading: 'New SihleB Express enquiry',
+    }
+
   return {
-    subject: enquiry.formType === 'express' ? 'New SihleB Express enquiry' : 'New website project enquiry',
-    text: fields.map(([label, value]) => `${label}: ${value}`).join('\n'),
-    html: `<table>${fields.map(([label, value]) => `<tr><th align="left">${escapeHtml(label)}</th><td>${escapeHtml(value).replaceAll('\n', '<br>')}</td></tr>`).join('')}</table>`,
+    subject: `${identity.prefix} ${identity.heading}`,
+    text: `${identity.prefix}\n\n${fields.map(([label, value]) => `${label}: ${value}`).join('\n')}`,
+    html: `<div style="font-family:Arial,sans-serif;color:#1f2937;line-height:1.5"><div style="background-color:${identity.accent};color:#fff;padding:16px 20px"><span style="display:inline-block;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);padding:5px 9px;font-size:12px;font-weight:700">${identity.badge}</span><h1 style="margin:10px 0 0;font-size:20px">${identity.heading}</h1></div><table>${fields.map(([label, value]) => `<tr><th align="left">${escapeHtml(label)}</th><td>${escapeHtml(value).replaceAll('\n', '<br>')}</td></tr>`).join('')}</table></div>`,
   }
 }
 
