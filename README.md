@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SihleB Digital Studio
 
-## Getting Started
+The SihleB Digital Studio website is a Next.js App Router application. Published portfolio and supporting-page content is stored locally in `lib/site-content.ts`; images are served from `public/`.
 
-First, run the development server:
+The site does not require a hosted CMS or a platform-specific runtime. Insights and testimonial lists are empty until approved content is added.
+
+## Requirements
+
+- Node.js compatible with the installed Next.js version.
+- pnpm (the package manager declared in `package.json`).
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks and production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm exec tsc --noEmit
+pnpm build
+pnpm start
+```
 
-## Learn More
+`NEXT_PUBLIC_SITE_URL` optionally sets the canonical site origin. It defaults to `https://sihleb.co.za`.
 
-To learn more about Next.js, take a look at the following resources:
+## Local content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Portfolio project details and current supporting-page copy are in `lib/site-content.ts`.
+- Portfolio screenshots and brand files are local assets under `public/`.
+- No article bodies or testimonial quotes were present in the local repository during migration; none have been fabricated.

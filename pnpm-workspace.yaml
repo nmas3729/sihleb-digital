@@ -1,0 +1,8 @@
+pmOnFail: ignore
+
+overrides:
+  semver@6: 6.3.2
+
+minimumReleaseAgeExclude:
+  - '@next/*'
+  - next
