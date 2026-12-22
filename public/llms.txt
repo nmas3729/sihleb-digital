@@ -1,0 +1,18 @@
+# SihleB Digital Studio
+
+> SihleB Digital Studio designs and develops websites, online stores, and web applications for South African businesses, with hosting and support. The studio is based in Gauteng and works remotely nationwide.
+
+## Pages
+
+- [Home](https://sihleb.co.za/): Studio overview and website services.
+- [Work](https://sihleb.co.za/work): Selected client projects and clearly labelled concept work.
+- [Services](https://sihleb.co.za/services): Website design, development, e-commerce, hosting, maintenance, business email, SEO foundations, and custom web applications.
+- [About](https://sihleb.co.za/about): Studio background and working approach.
+- [Contact](https://sihleb.co.za/contact): Start a project enquiry.
+- [FAQ](https://sihleb.co.za/faq): Answers about website pricing, timelines, hosting, and support.
+
+## Notes
+
+- SihleB Digital Studio is a division of NMAS Innovations (Pty) Ltd. SihleB focuses on website design and development, e-commerce, managed website hosting, and Website Care. [NMAS Innovations](https://nmas.co.za/) is the broader technology business, with publicly listed services including ICT hardware sourcing and supply, software licensing, procurement support, and nationwide distribution.
+- SihleB works remotely with businesses throughout South Africa; service-area pages describe coverage, not local offices or branches.
+- Project scope and terms are confirmed for each enquiry. Website content does not guarantee search rankings, AI recommendations, enquiries, or sales.
