@@ -6,6 +6,7 @@ const canonicalOrigin = `${siteUrl.protocol}//${canonicalHostname}${canonicalPor
 const wwwHostname = `www.${canonicalHostname}${canonicalPort}`
 
 const nextConfig = {
+  output: 'standalone',
   async redirects() {
     return [
       {

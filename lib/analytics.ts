@@ -1,4 +1,5 @@
 import { sendGAEvent } from '@next/third-parties/google'
+import { getSiteHostname } from './env'
 
 export const ANALYTICS_CONSENT_KEY = 'sihleb-analytics-consent-v1'
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() ?? ''
@@ -99,10 +100,12 @@ export function saveAnalyticsConsent(choice: AnalyticsConsentChoice) {
 }
 
 export function canLoadAnalytics() {
-  return GA_ID.length > 0
+  return (
+    GA_ID.length > 0
     && typeof window !== 'undefined'
     && window.location.protocol === 'https:'
-    && window.location.hostname.toLowerCase() === 'sihleb.co.za'
+    && window.location.hostname.toLowerCase() === getSiteHostname()
+  )
 }
 
 export function getServiceCategory(value: string | undefined): ServiceCategory | undefined {

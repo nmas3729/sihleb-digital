@@ -1,0 +1,10 @@
+node_modules
+.pnpm-store
+.pnp
+.pnp.*
+*.log
+.next
+out
+build
+.env*
+.git

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 
-export const SITE_URL = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sihleb.co.za').origin
+import { SITE_URL } from './env'
+export { SITE_URL } from './env'
+
 export const SITE_NAME = 'SihleB Digital Studio'
 export const DEFAULT_DESCRIPTION = 'SihleB Digital Studio designs business websites, online stores and web applications, with hosting and support. Based in Gauteng, serving South Africa remotely.'
 export const SOCIAL_IMAGE_PATH = '/opengraph-image'
