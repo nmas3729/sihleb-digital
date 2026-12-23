@@ -1,3 +1,6 @@
+import { PHASE_PRODUCTION_BUILD } from 'next/constants.js'
+import { assertTurnstileSiteKeyForBuild } from './lib/build-guards.mjs'
+
 /** @type {import('next').NextConfig} */
 const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sihleb.co.za')
 const canonicalHostname = siteUrl.hostname.replace(/^www\./, '')
@@ -41,4 +44,16 @@ const nextConfig = {
   },
 }
 
-export default nextConfig
+const config = (phase) => {
+  if (phase === PHASE_PRODUCTION_BUILD) {
+    assertTurnstileSiteKeyForBuild({
+      nodeEnv: process.env.NODE_ENV,
+      phase,
+      siteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    })
+  }
+
+  return nextConfig
+}
+
+export default config
