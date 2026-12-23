@@ -4,6 +4,7 @@ import { getSiteHostname } from './env'
 export const ANALYTICS_CONSENT_KEY = 'sihleb-analytics-consent-v1'
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() ?? ''
 const CONSENT_CHANGE_EVENT = 'sihleb:analytics-consent-change'
+export const ANALYTICS_PREFERENCES_EVENT = 'sihleb:open-analytics-preferences'
 
 export type AnalyticsConsentChoice = 'accepted' | 'rejected'
 let inMemoryConsent: AnalyticsConsentChoice | null | undefined
@@ -59,6 +60,10 @@ export function readAnalyticsConsent(): AnalyticsConsentChoice | null {
 
 export function setAnalyticsConsentOverride(choice: AnalyticsConsentChoice | null) {
   inMemoryConsent = choice
+}
+
+export function requestAnalyticsPreferences() {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(ANALYTICS_PREFERENCES_EVENT))
 }
 
 export function subscribeToAnalyticsConsent(onChange: () => void) {

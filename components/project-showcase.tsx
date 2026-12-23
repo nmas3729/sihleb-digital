@@ -1,8 +1,8 @@
 import Image from 'next/image'
-import { localProjects } from '@/lib/site-content'
+import { localProjects, type LocalProject } from '@/lib/site-content'
 
-export function ProjectShowcase({ limit }: { limit?: number }) {
-  const projects = typeof limit === 'number' ? localProjects.slice(0, limit) : localProjects
+export function ProjectShowcase({ limit, projects: selectedProjects }: { limit?: number; projects?: readonly LocalProject[] }) {
+  const projects = selectedProjects ?? (typeof limit === 'number' ? localProjects.slice(0, limit) : localProjects)
 
   return (
     <section className="section-pad">
@@ -21,11 +21,19 @@ export function ProjectShowcase({ limit }: { limit?: number }) {
             </div>
             <div className="project-meta">
               <div>
-                <span className="eyebrow project-kind">{project.projectType === 'internal' ? 'Internal project' : 'Client project'}</span>
+                <span className="eyebrow project-kind">
+                  {project.projectType === 'parent-company'
+                    ? 'Parent company of SihleB Digital Studio'
+                    : project.projectType === 'internal'
+                      ? 'Internal project'
+                      : 'Client project'}
+                </span>
                 <h2>{project.title}</h2>
                 <p className="project-category">{project.category}</p>
                 <p className="project-description">{project.description}</p>
-                <a className="line-link" href={project.destination} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${project.title} website (opens in a new tab)`}>Visit website</a>
+                <a className="line-link" href={project.destination} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${project.title} website (opens in a new tab)`}>
+                  {project.projectType === 'parent-company' ? 'Visit NMAS website' : 'Visit website'}
+                </a>
               </div>
             </div>
           </article>

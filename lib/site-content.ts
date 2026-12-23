@@ -5,7 +5,7 @@ export type LocalProject = {
   desktopPreview: string
   mobilePreview: string
   description: string
-  projectType: 'client' | 'internal'
+  projectType: 'client' | 'internal' | 'parent-company'
   destination: string
 }
 
@@ -16,7 +16,7 @@ export const localProjects: LocalProject[] = [
     category: 'Client website preview',
     desktopPreview: '/spot-inverter-desktop.png',
     mobilePreview: '/spot-inverter-mobile.png',
-    description: 'Website preview for Spot Inverter Repairs.',
+    description: 'For Spot Inverter Repairs, SihleB built an inverter-repair site explaining its repair-first service across Gauteng and Mpumalanga, with phone and WhatsApp enquiry routes.',
     projectType: 'client',
     destination: 'https://spotinverterrepairs.co.za/',
   },
@@ -26,7 +26,7 @@ export const localProjects: LocalProject[] = [
     category: 'Client website preview',
     desktopPreview: '/images/work/travel-class-sa-desktop.webp',
     mobilePreview: '/images/work/travel-class-sa-mobile.webp',
-    description: 'Website preview for Travel Class SA.',
+    description: 'Travel Class SA’s SihleB-built travel-management site presents flights, accommodation, transfers, and group or corporate travel, with quote and consultant-contact routes.',
     projectType: 'client',
     destination: 'https://travelclasssa.com/',
   },
@@ -36,7 +36,7 @@ export const localProjects: LocalProject[] = [
     category: 'Client website preview',
     desktopPreview: '/images/work/eclipse-power-energy-desktop.webp',
     mobilePreview: '/images/work/eclipse-power-energy-mobile.webp',
-    description: 'Website preview for Eclipse Power Energy.',
+    description: 'Eclipse Power Energy’s SihleB-built solar site presents Solar Kits, Best Sellers, and Components, with a quote route for residential, commercial, and industrial visitors.',
     projectType: 'client',
     destination: 'https://eclipsepower.co.za/',
   },
@@ -46,7 +46,7 @@ export const localProjects: LocalProject[] = [
     category: 'Client website preview',
     desktopPreview: '/images/work/lolly-beauty-bar-desktop.webp',
     mobilePreview: '/images/work/lolly-beauty-bar-mobile.webp',
-    description: 'Website preview for Lolly Beauty Bar.',
+    description: 'For Lolly Beauty Bar, SihleB built a nail-bar site that introduces the brand and services and directs visitors to Book Now.',
     projectType: 'client',
     destination: 'https://lollybeautybar.co.za/',
   },
@@ -56,7 +56,7 @@ export const localProjects: LocalProject[] = [
     category: 'Client website preview',
     desktopPreview: '/images/work/armstrong-svt-desktop.webp',
     mobilePreview: '/images/work/armstrong-svt-mobile.webp',
-    description: 'Website preview for Armstrong SVT.',
+    description: 'Armstrong SVT is a manufacturing client; SihleB’s website preview presents its collection and company story, with clear routes to services and contact.',
     projectType: 'client',
     destination: 'https://armstrongsvt.co.za/',
   },
@@ -78,6 +78,20 @@ export const localProjects: LocalProject[] = [
     mobilePreview: '/images/work/nmas-innovations-mobile.webp',
     description: 'Internal website preview for NMAS Innovations.',
     projectType: 'internal',
+    destination: 'https://nmas.co.za/',
+  },
+]
+
+export const homepageProjects: LocalProject[] = [
+  ...localProjects.slice(0, 5),
+  {
+    slug: 'nmas-innovations-parent-company',
+    title: 'NMAS Innovations',
+    category: 'Technology & IT Services',
+    desktopPreview: '/images/work/nmas-innovations-desktop.webp',
+    mobilePreview: '/images/work/nmas-innovations-mobile.webp',
+    description: 'NMAS Innovations provides ICT hardware supply, software licensing, procurement support and nationwide distribution.',
+    projectType: 'parent-company',
     destination: 'https://nmas.co.za/',
   },
 ]

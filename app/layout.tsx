@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { FloatingWhatsApp } from '@/components/floating-whatsapp'
 import { JsonLd } from '@/components/json-ld'
+import { AnalyticsConsent } from '@/components/analytics-consent'
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_IMAGE_PATH, globalStructuredData } from '@/lib/seo'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
@@ -36,5 +37,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#071A23' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-ZA" className="bg-background" data-scroll-behavior="smooth"><body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}><a className="skip-link" href="#main-content">Skip to main content</a><JsonLd data={globalStructuredData} /><SiteHeader /><div id="main-content" tabIndex={-1}>{children}</div><SiteFooter /><FloatingWhatsApp /></body></html>
+  return <html lang="en-ZA" className="bg-background" data-scroll-behavior="smooth"><body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}><a className="skip-link" href="#main-content">Skip to main content</a><JsonLd data={globalStructuredData} /><SiteHeader /><div id="main-content" tabIndex={-1}>{children}</div><AnalyticsConsent /><SiteFooter /><FloatingWhatsApp /></body></html>
 }

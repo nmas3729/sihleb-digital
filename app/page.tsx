@@ -1,9 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import Script from 'next/script'
 import { HomepageBento, HomepageExperience } from '@/components/homepage-experience'
 import { ProjectShowcase } from '@/components/project-showcase'
 import { JsonLd } from '@/components/json-ld'
+import { homepageProjects } from '@/lib/site-content'
 import styles from '@/components/homepage-experience.module.css'
 import { createPageMetadata, SITE_URL } from '@/lib/seo'
 
@@ -46,6 +48,11 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeServiceStructuredData} />
+      <Script
+        id="trustindex-loader"
+        src="https://cdn.trustindex.io/loader.js"
+        strategy="afterInteractive"
+      />
       <main>
         <section className={`dark-section hero-section ${styles.heroAtmosphere}`}>
           <div className="wrap hero-layout">
@@ -70,33 +77,6 @@ export default function HomePage() {
           <div className="wrap hero-bottom"><span>For established service businesses</span><span>Based in Gauteng · Serving South Africa remotely</span></div>
         </section>
 
-        <section className="section-pad section-muted" aria-labelledby="managed-plans-title">
-          <div className="wrap">
-            <div className="section-heading">
-              <div><span className="eyebrow">Managed website plans</span><h2 id="managed-plans-title" className="section-title font-serif">A professional website, looked after over time.</h2></div>
-            </div>
-            <div className={`managed-plan-cards ${styles.homePlanCards}`}>
-              <article className={`pricing-card managed-plan-card managed-plan-featured ${styles.essentialCard}`}>
-                <span className={`eyebrow ${styles.recommendedLabel}`}>Recommended</span>
-                <h3 className="eyebrow">Essential</h3>
-                <p className="pricing-price">R950<span className="price-unit">/month</span></p>
-                <p className="service-copy">Custom designed and built for your business, then hosted and looked after.</p>
-                <p className="service-copy">Monthly website improvements and designer access, subject to the plan’s defined allowances.</p>
-                <Link href="/express" className={`line-link ${styles.planLink}`}>Explore Essential <ArrowUpRight size={15} aria-hidden="true" /></Link>
-              </article>
-              <article className={`pricing-card managed-plan-card ${styles.expressCard}`}>
-                <span className="eyebrow">Entry-level fixed scope</span>
-                <h3 className="eyebrow">Express</h3>
-                <p className="pricing-price">R450<span className="price-unit">/month</span></p>
-                <p className="service-copy">A fixed-scope, single-page website, custom built on SihleB’s in-house layout. Personalised with your logo, colours, copy and photos—not a bought template.</p>
-                <Link href="/express" className={`line-link ${styles.planLink}`}>See the plan details <ArrowUpRight size={15} aria-hidden="true" /></Link>
-              </article>
-            </div>
-            <p className={styles.planAvailability}>Launch and Growth are available monthly with scope agreed; Signature is custom. <Link href="/express" className="line-link">Compare managed plans</Link></p>
-            <p className={styles.onceOffLink}><Link href="/pricing" className="line-link">Prefer a conventional once-off project? See website packages.</Link></p>
-          </div>
-        </section>
-
         <section className={`section-pad ${styles.challengeSection}`} aria-labelledby="challenge-title">
           <div className="wrap">
             <header className={styles.challengeHeader}>
@@ -119,18 +99,6 @@ export default function HomePage() {
         </section>
 
         <HomepageBento />
-
-        <section className={`section-pad ${styles.processSection}`} aria-labelledby="process-title">
-          <div className="wrap">
-            <div className={styles.processIntro}>
-              <div><span className="eyebrow brand-accent">A clear process</span><h2 id="process-title" className="section-title font-serif">From an agreed plan to a website that’s looked after.</h2></div>
-              <p>Content, scope and responsibilities are confirmed before the build begins.</p>
-            </div>
-            <ol className={styles.processSteps}>
-              {processSteps.map(([number, title, description]) => <li key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></li>)}
-            </ol>
-          </div>
-        </section>
 
         <section className={`section-pad ${styles.industrySection}`} aria-labelledby="industry-title">
           <div className="wrap">
@@ -157,10 +125,65 @@ export default function HomePage() {
 
         <section className="dark-section work-preview-section" aria-labelledby="work-title">
           <div className="wrap section-heading">
-            <div><span className="eyebrow brand-accent">Selected client work</span><h2 id="work-title" className="section-title font-serif">Built for real businesses.</h2></div>
+            <div><span className="eyebrow brand-accent">Selected client work and related company</span><h2 id="work-title" className="section-title font-serif">Built for real businesses.</h2></div>
             <Link href="/work" className="line-link brand-accent">See Client Work <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
-          <ProjectShowcase limit={5} />
+          <ProjectShowcase projects={homepageProjects} />
+        </section>
+
+        <section className="section-pad" aria-labelledby="clients-say-title">
+          <div className="wrap">
+            <div className="section-heading">
+              <h2 id="clients-say-title" className="section-title font-serif">
+                What Our Clients Say
+              </h2>
+              <p>
+                Real feedback from customers who have worked with SihleB Digital Studio.
+              </p>
+            </div>
+            <div className="trustindex-widget"
+              data-src="https://cdn.trustindex.io/loader.js?1d2fb2088b7237216c76218701b"
+            />
+          </div>
+        </section>
+
+        <section className="section-pad section-muted" aria-labelledby="managed-plans-title">
+          <div className="wrap">
+            <div className="section-heading">
+              <div><span className="eyebrow">Managed website plans</span><h2 id="managed-plans-title" className="section-title font-serif">A professional website, looked after over time.</h2></div>
+            </div>
+            <div className={`managed-plan-cards ${styles.homePlanCards}`}>
+              <article className={`pricing-card managed-plan-card managed-plan-featured ${styles.essentialCard}`}>
+                <span className={`eyebrow ${styles.recommendedLabel}`}>Recommended</span>
+                <h3 className="eyebrow">Essential</h3>
+                <p className="pricing-price">R950<span className="price-unit">/month</span></p>
+                <p className="service-copy">Custom designed and built for your business, then hosted and looked after.</p>
+                <p className="service-copy">Monthly website improvements and designer access, subject to the plan’s defined allowances.</p>
+                <Link href="/express#essential" className={`line-link ${styles.planLink}`}>Explore Essential <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              </article>
+              <article className={`pricing-card managed-plan-card ${styles.expressCard}`}>
+                <span className="eyebrow">Entry-level fixed scope</span>
+                <h3 className="eyebrow">Express</h3>
+                <p className="pricing-price">R450<span className="price-unit">/month</span></p>
+                <p className="service-copy">A fixed-scope, single-page website, custom built on SihleB’s in-house layout. Personalised with your logo, colours, copy and photos—not a bought template.</p>
+                <Link href="/express" className={`line-link ${styles.planLink}`}>See the plan details <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              </article>
+            </div>
+            <p className={styles.planAvailability}>Launch and Growth are available monthly with scope agreed; Signature is custom. <Link href="/express" className="line-link">Compare managed plans</Link></p>
+            <p className={styles.onceOffLink}><Link href="/pricing" className="line-link">Prefer a conventional once-off project? See website packages.</Link></p>
+          </div>
+        </section>
+
+        <section className={`section-pad ${styles.processSection}`} aria-labelledby="process-title">
+          <div className="wrap">
+            <div className={styles.processIntro}>
+              <div><span className="eyebrow brand-accent">A clear process</span><h2 id="process-title" className="section-title font-serif">From an agreed plan to a website that’s looked after.</h2></div>
+              <p>Content, scope and responsibilities are confirmed before the build begins.</p>
+            </div>
+            <ol className={styles.processSteps}>
+              {processSteps.map(([number, title, description]) => <li key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></li>)}
+            </ol>
+          </div>
         </section>
 
         <section className={`section-pad ${styles.faqSection}`} aria-labelledby="faq-title">

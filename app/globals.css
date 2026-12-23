@@ -267,6 +267,7 @@ button, input, select, textarea { font: inherit; }
 .managed-plan-overview strong { font-weight: 550; text-align: right; }
 .managed-plan-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .managed-plan-card { min-height: 310px; }
+.managed-plan-card[id] { scroll-margin-top: 96px; }
 .managed-plan-card .service-copy { margin-top: 16px; color: var(--muted-foreground); line-height: 1.7; }
 .managed-plan-card .line-link { margin-top: auto; padding-top: 24px; }
 .managed-plan-featured { border-color: var(--accent-foreground); }
@@ -306,7 +307,7 @@ button, input, select, textarea { font: inherit; }
 .enquiry-success-icon { display: grid; width: 68px; aspect-ratio: 1; place-items: center; margin: 0 auto 20px; border-radius: 50%; background: var(--color-accent); color: var(--color-primary); }
 .enquiry-success-title { margin: 0; color: var(--color-primary); font-size: 25px; line-height: 1.2; }
 .enquiry-success-description { margin: 14px 0 26px; color: var(--color-text-dark); font-size: 15px; line-height: 1.65; }
-.enquiry-success-close { min-width: 128px; }
+.enquiry-success-close { min-width: 128px; border-radius: 24px; }
 .enquiry-success-dialog button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 @media (max-width: 480px) { .enquiry-success-dialog { padding: 38px 24px 24px; } .enquiry-success-title { font-size: 22px; } .enquiry-success-description { font-size: 14px; } }
 .form-context { margin: 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.5; }

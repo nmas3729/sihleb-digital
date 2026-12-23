@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { CookieSettingsButton } from '@/components/cookie-settings-button'
 
 export function SiteFooter() {
   return (
@@ -25,7 +26,7 @@ export function SiteFooter() {
           <span className="location">Based in Gauteng · Serving businesses across South Africa</span>
         </div>
         <div className="cookie-wrapper">
-          <button className="cookie-settings-button">Cookie settings</button>
+          <CookieSettingsButton />
         </div>
       </div>
     </footer>
