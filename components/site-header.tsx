@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -24,22 +24,71 @@ export function SiteHeader() {
   const pathname = usePathname()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const supportButtonRef = useRef<HTMLButtonElement>(null)
+  const supportMenuRef = useRef<HTMLDivElement>(null)
 
-  const handleSupportKeyDown = (event: React.KeyboardEvent) => {
+  function closeNavigation() {
+    setIsMenuOpen(false)
+    setIsSupportOpen(false)
+  }
+
+  function handleSupportKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      setIsSupportOpen(true)
+      requestAnimationFrame(() => supportMenuRef.current?.querySelector<HTMLAnchorElement>('[role="menuitem"]')?.focus())
+      return
+    }
     if (event.key === 'Escape') {
+      event.preventDefault()
       setIsSupportOpen(false)
       supportButtonRef.current?.focus()
+    }
+  }
+
+  function handleNavigationKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key !== 'Escape') return
+    if (isSupportOpen) {
+      setIsSupportOpen(false)
+      supportButtonRef.current?.focus()
+    } else if (isMenuOpen) {
+      setIsMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+  }
+
+  function handleSupportMenuKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const items = Array.from(supportMenuRef.current?.querySelectorAll<HTMLAnchorElement>('[role="menuitem"]') ?? [])
+    const currentIndex = items.indexOf(document.activeElement as HTMLAnchorElement)
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      setIsSupportOpen(false)
+      supportButtonRef.current?.focus()
+      return
+    }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End') {
+      event.preventDefault()
+      const nextIndex = event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? items.length - 1
+          : (currentIndex + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
+      items[nextIndex]?.focus()
     }
   }
 
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <Link href="/" className="brand-logo" aria-label="SihleB Digital Studio home" onClick={() => setIsMenuOpen(false)}>
-          <Image src="/images/sihleb-about-logo.jpeg" alt="SihleB Digital Studio — Web Design + Hosting" width={200} height={200} priority sizes="104px" />
+        <Link href="/" className="brand-logo" aria-label="SihleB Digital Studio home" onClick={closeNavigation}>
+          <Image src="/images/sihleb-about-logo.jpeg" alt="SihleB Digital Studio — Web Design + Hosting" width={200} height={200} priority sizes="72px" />
         </Link>
 
-        <nav className="main-nav">
+        <nav
+          className={`main-nav${isMenuOpen ? ' is-open' : ''}`}
+          id="main-navigation"
+          aria-label="Main navigation"
+          onKeyDown={handleNavigationKeyDown}
+        >
           <ul className="main-nav-list">
             {mainNavLinks.map((link) => (
               <li key={link.href} className="main-nav-item">
@@ -47,58 +96,52 @@ export function SiteHeader() {
                   href={link.href}
                   className="main-nav-link"
                   aria-current={pathname === link.href ? 'page' : undefined}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={closeNavigation}
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
+            <li className="main-nav-item main-nav-support">
+              <button
+                ref={supportButtonRef}
+                className="support-dropdown-btn"
+                aria-expanded={isSupportOpen}
+                aria-haspopup="menu"
+                aria-controls="support-dropdown-menu"
+                onClick={() => setIsSupportOpen((open) => !open)}
+                onKeyDown={handleSupportKeyDown}
+              >
+                Support
+                <ChevronDown className="support-dropdown-chevron" size={15} aria-hidden="true" />
+              </button>
+              <div
+                ref={supportMenuRef}
+                className="support-dropdown-menu"
+                id="support-dropdown-menu"
+                role="menu"
+                hidden={!isSupportOpen}
+                onKeyDown={handleSupportMenuKeyDown}
+              >
+                {supportLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    role="menuitem"
+                    aria-current={pathname === link.href ? 'page' : undefined}
+                    onClick={closeNavigation}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </li>
           </ul>
-          <div className="main-nav-support">
-            <button
-              ref={supportButtonRef}
-              className="support-dropdown-btn"
-              aria-label="Support"
-              aria-expanded={isSupportOpen}
-              aria-haspopup="true"
-              onClick={() => setIsSupportOpen((open) => !open)}
-              onKeyDown={handleSupportKeyDown}
-            >
-              Support
-              <ChevronDown className="support-dropdown-chevron" size={12} aria-hidden="true" />
-            </button>
-          </div>
-          <Link href="/express" className="nav-cta">
-            Managed Plans <ArrowUpRight size={13} aria-hidden="true" />
-          </Link>
         </nav>
 
-        <nav className="nav-links" id="main-navigation" aria-label="Main navigation">
-          {mainNavLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="nav-links-link"
-              aria-current={pathname === link.href ? 'page' : undefined}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/express" className="nav-links-nav-cta">
-            Managed Plans <ArrowUpRight size={13} aria-hidden="true" />
-          </Link>
-          {supportLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="nav-links-support"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <Link href="/express" className="nav-cta" onClick={closeNavigation}>
+          Managed Plans <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
 
         <button
           ref={menuButtonRef}
@@ -106,8 +149,15 @@ export function SiteHeader() {
           type="button"
           aria-label={isMenuOpen ? 'Close main navigation' : 'Open main navigation'}
           aria-expanded={isMenuOpen}
-          aria-controls="main-navigation-mobile"
+          aria-controls="main-navigation"
           onClick={() => setIsMenuOpen((open) => !open)}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && isMenuOpen) {
+              event.preventDefault()
+              setIsMenuOpen(false)
+              menuButtonRef.current?.focus()
+            }
+          }}
         >
           {isMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
