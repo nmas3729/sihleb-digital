@@ -1,4 +1,5 @@
 import { ContactConfigurationError, getAllowedOrigins, getEmailMode, getLiveContactConfig, shouldTrustCloudflareProxy, type EmailMode, type LiveContactConfig } from './contact-env.ts'
+import { getSafeErrorDetails, logContactDiagnostic } from './contact-diagnostics.ts'
 import { deliverEnquiry, EnquiryDeliveryError } from './contact-delivery.ts'
 import { claimTurnstileToken, getClientIp, RateLimitUnavailableError, takeEnquiryRateLimit, verifyTurnstile } from './contact-security.ts'
 import { ContactValidationError, parseEnquiry, type ContactFormType, type Enquiry } from './contact-validation.ts'
@@ -51,7 +52,7 @@ type ContactHandlerDependencies = {
     allowedOrigins: string[],
     mode: EmailMode,
     config?: LiveContactConfig,
-  ) => Promise<{ success: boolean; hostname?: string; action?: string }>
+  ) => Promise<{ success: boolean; hostname?: string; action?: string; errorCodes?: string[] }>
   claimTurnstileToken: (token: string, mode: EmailMode, config?: LiveContactConfig) => Promise<boolean>
   deliverEnquiry: (enquiry: Enquiry, mode: EmailMode, config?: LiveContactConfig) => Promise<'sent' | 'mocked'>
 }
@@ -155,23 +156,116 @@ function unavailableResponse() {
   ))
 }
 
+let configurationLogged = false
+
+function normalizedHostnames(origins: string[]) {
+  return [...new Set(origins.flatMap((origin) => {
+    try {
+      const hostname = new URL(origin).hostname.toLowerCase()
+      return /^[a-z0-9.-]{1,253}$/.test(hostname) ? [hostname] : []
+    } catch {
+      return []
+    }
+  }))].sort()
+}
+
+function getOriginHostname(origin: string | null) {
+  if (!origin) return null
+  try {
+    const hostname = new URL(origin).hostname.toLowerCase()
+    return /^[a-z0-9.-]{1,253}$/.test(hostname) ? hostname : null
+  } catch {
+    return null
+  }
+}
+
+function safeEmailModeValue(value: string | undefined) {
+  if (value === undefined) return 'missing'
+  const trimmed = value.trim()
+  if (!trimmed) return 'empty'
+  if (trimmed === 'test' || trimmed === 'live') return trimmed
+
+  const words = trimmed.split(/\s+/)
+  return words.length <= 3 && words.every((word) => /^[A-Za-z0-9_-]{1,24}$/.test(word))
+    ? trimmed
+    : '<unexpected>'
+}
+
+function logContactConfiguration(mode: EmailMode) {
+  if (configurationLogged) return
+  configurationLogged = true
+
+  const configuredOrigins = process.env.ALLOWED_ORIGINS?.trim()
+  const allowedHostnames = normalizedHostnames(
+    configuredOrigins
+      ? configuredOrigins.split(',').map((origin) => origin.trim())
+      : [process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.SITE_URL?.trim() || 'https://sihleb.co.za'],
+  )
+
+  logContactDiagnostic('info', 'configuration', {
+    mode,
+    envPresent: {
+      RESEND_API_KEY: Boolean(process.env.RESEND_API_KEY?.trim()),
+      CONTACT_EMAIL: Boolean(process.env.CONTACT_EMAIL?.trim()),
+      RESEND_FROM_EMAIL: Boolean(process.env.RESEND_FROM_EMAIL?.trim()),
+      TURNSTILE_SECRET_KEY: Boolean(process.env.TURNSTILE_SECRET_KEY?.trim()),
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()),
+      UPSTASH_REDIS_REST_URL: Boolean(process.env.UPSTASH_REDIS_REST_URL?.trim()),
+      UPSTASH_REDIS_REST_TOKEN: Boolean(process.env.UPSTASH_REDIS_REST_TOKEN?.trim()),
+    },
+    allowedHostnames,
+    trustCloudflareProxy: process.env.TRUST_CLOUDFLARE_PROXY === 'true',
+    devSecurityBypass: process.env.NODE_ENV !== 'production'
+      && process.env.CONTACT_DEV_BYPASS_SECURITY === 'true',
+  })
+}
+
+function safeTurnstileErrorCodes(errorCodes: string[] | undefined) {
+  return (errorCodes ?? [])
+    .filter((code) => /^[a-z0-9_-]{1,64}$/i.test(code))
+    .slice(0, 10)
+}
+
+function safeTurnstileAction(action: string | undefined) {
+  return action && /^[a-z0-9_-]{1,64}$/i.test(action) ? action : null
+}
+
 export function createContactPostHandler(dependencies: ContactHandlerDependencies = defaultDependencies) {
   return async function POST(request: Request) {
     const mode = dependencies.getEmailMode()
-    if (mode === 'disabled') return unavailableResponse()
+    logContactConfiguration(mode)
+    if (mode === 'disabled') {
+      logContactDiagnostic('warn', 'email_mode_missing_or_disabled', {
+        rawEmailMode: safeEmailModeValue(process.env.EMAIL_MODE),
+      })
+      return unavailableResponse()
+    }
 
+    let sensitiveRequestValues: string[] = []
     try {
       const origins = dependencies.getAllowedOrigins()
       if (!validateOrigin(request.headers.get('origin'), origins)) {
+        logContactDiagnostic('warn', 'origin_rejected', {
+          receivedHostname: getOriginHostname(request.headers.get('origin')),
+          allowedHostnames: normalizedHostnames(origins),
+        })
         return errorResponse(contactError(403, 'origin_not_allowed', 'This enquiry request could not be accepted.'))
       }
 
       const { enquiry, turnstileToken } = parseEnquiry(await readJsonBody(request))
+      sensitiveRequestValues = [
+        ...Object.values(enquiry).filter((value): value is string => typeof value === 'string'),
+        turnstileToken,
+      ]
       const clientIp = dependencies.getClientIp(request, dependencies.getTrustCloudflareProxy())
       const config = mode === 'live' ? dependencies.getLiveContactConfig() : undefined
       const rateLimit = await dependencies.takeRateLimit(enquiry.formType, clientIp, mode, config)
       if (!rateLimit.success) {
         const retryAfterSeconds = Math.max(1, Math.ceil((rateLimit.resetAt - Date.now()) / 1000))
+        logContactDiagnostic('warn', 'rate_limited', {
+          formType: enquiry.formType,
+          retryAfterSeconds,
+        })
         return errorResponse(contactError(
           429,
           'rate_limited',
@@ -193,6 +287,17 @@ export function createContactPostHandler(dependencies: ContactHandlerDependencie
         || !allowedTurnstileHostname(verification.hostname, origins)
         || verification.action !== enquiry.formType
       ) {
+        const hostname = getOriginHostname(
+          verification.hostname ? `https://${verification.hostname}` : null,
+        )
+        logContactDiagnostic('warn', 'turnstile_failed', {
+          errorCodes: safeTurnstileErrorCodes(verification.errorCodes),
+          expectedAction: enquiry.formType,
+          returnedAction: safeTurnstileAction(verification.action),
+          actionMatchesExpected: verification.action === enquiry.formType,
+          returnedHostname: hostname,
+          hostnameMatchesAllowed: allowedTurnstileHostname(verification.hostname, origins),
+        })
         return errorResponse(contactError(
           403,
           'turnstile_failed',
@@ -201,6 +306,14 @@ export function createContactPostHandler(dependencies: ContactHandlerDependencie
       }
 
       if (!await dependencies.claimTurnstileToken(turnstileToken, mode, config)) {
+        logContactDiagnostic('warn', 'turnstile_failed', {
+          failure: 'token_reused',
+          expectedAction: enquiry.formType,
+          returnedAction: null,
+          actionMatchesExpected: false,
+          returnedHostname: null,
+          hostnameMatchesAllowed: false,
+        })
         return errorResponse(contactError(
           403,
           'turnstile_reused',
@@ -220,18 +333,38 @@ export function createContactPostHandler(dependencies: ContactHandlerDependencie
         headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
       })
     } catch (error) {
-      if (error instanceof ContactRequestError) return errorResponse(error)
+      if (error instanceof ContactRequestError) {
+        if (error.code === 'unsupported_media_type') {
+          logContactDiagnostic('warn', 'method_or_content_type_rejected', { method: request.method })
+        } else if (error.code === 'request_too_large') {
+          logContactDiagnostic('warn', 'body_too_large')
+        } else {
+          logContactDiagnostic('warn', 'invalid_request')
+        }
+        return errorResponse(error)
+      }
       if (error instanceof ContactValidationError) {
+        logContactDiagnostic('warn', 'validation_failed', {
+          fieldNames: Object.keys(error.fields),
+        })
         return errorResponse(contactError(400, 'validation_error', error.message, undefined, error.fields))
       }
-      if (error instanceof ContactConfigurationError || error instanceof RateLimitUnavailableError) {
+      if (error instanceof ContactConfigurationError) {
+        logContactDiagnostic('error', 'config_load_failed', {
+          failedKeys: error.failedKeys,
+        })
+        return errorResponse(contactError(503, 'service_unavailable', 'The enquiry service is temporarily unavailable. Please try again later.'))
+      }
+      if (error instanceof RateLimitUnavailableError) {
+        logContactDiagnostic('error', 'rate_limit_unavailable', getSafeErrorDetails(error))
         return errorResponse(contactError(503, 'service_unavailable', 'The enquiry service is temporarily unavailable. Please try again later.'))
       }
       if (error instanceof EnquiryDeliveryError) {
+        logContactDiagnostic('error', 'delivery_failed')
         return errorResponse(contactError(502, 'delivery_failed', 'Your enquiry could not be sent. Please try again later.'))
       }
 
-      console.error('Contact enquiry processing failed unexpectedly.')
+      logContactDiagnostic('error', 'unexpected_error', getSafeErrorDetails(error, sensitiveRequestValues))
       return errorResponse(contactError(500, 'internal_error', 'Your enquiry could not be processed. Please try again later.'))
     }
   }

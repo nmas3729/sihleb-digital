@@ -1,4 +1,5 @@
 import { Resend } from 'resend'
+import { getSafeErrorDetails, logContactDiagnostic } from './contact-diagnostics.ts'
 import type { LiveContactConfig, EmailMode } from './contact-env.ts'
 import type { Enquiry } from './contact-validation.ts'
 
@@ -74,6 +75,12 @@ export async function deliverEnquiry(
   if (mode !== 'live' || !config) throw new EnquiryDeliveryError()
 
   const email = formatEmail(enquiry)
+  const sensitiveValues = [
+    config.resendApiKey,
+    config.contactEmail,
+    config.resendFromEmail,
+    ...Object.values(enquiry).filter((value): value is string => typeof value === 'string'),
+  ]
   try {
     const resend = new Resend(config.resendApiKey)
     const { data, error } = await resend.emails.send({
@@ -85,9 +92,21 @@ export async function deliverEnquiry(
       html: email.html,
     }, { signal: AbortSignal.timeout(8000) })
 
-    if (error || !data?.id) throw new EnquiryDeliveryError()
+    if (error) {
+      logContactDiagnostic('error', 'resend_provider_error', getSafeErrorDetails(error, sensitiveValues))
+      throw new EnquiryDeliveryError()
+    }
+    if (!data?.id) {
+      logContactDiagnostic('error', 'resend_provider_error', {
+        errorName: 'ResendResponseError',
+        errorMessage: 'Missing email ID',
+      })
+      throw new EnquiryDeliveryError()
+    }
     return 'sent'
-  } catch {
+  } catch (error) {
+    if (error instanceof EnquiryDeliveryError) throw error
+    logContactDiagnostic('error', 'resend_exception', getSafeErrorDetails(error, sensitiveValues))
     throw new EnquiryDeliveryError()
   }
 }

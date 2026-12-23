@@ -6,6 +6,7 @@
   "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "next dev",
+    "dev:mock-resend": "node scripts/dev-mock-resend.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
