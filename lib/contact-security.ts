@@ -1,23 +1,20 @@
 import { createHash } from 'node:crypto'
-import { isIP } from 'node:net'
-import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 import { getSafeErrorDetails, logContactDiagnostic } from './contact-diagnostics.ts'
+import { checkEnquiryRateLimit, RateLimitUnavailableError } from './ratelimit.ts'
+import { getVisitorIp } from './request-ip.ts'
+import { verifyTurnstileToken } from './turnstile.ts'
+import { shouldTrustCloudflareProxy } from './contact-env.ts'
 import type { EmailMode, LiveContactConfig } from './contact-env.ts'
 import type { ContactFormType } from './contact-validation.ts'
 
-const WINDOW_MS = 10 * 60 * 1000
+const WINDOW_MS = 60 * 60 * 1000
 const TURNSTILE_TOKEN_TTL_SECONDS = 10 * 60
 
 type MemoryLimit = { count: number; resetAt: number }
 type TurnstileVerification = { success: boolean; hostname?: string; action?: string; errorCodes?: string[] }
 
-export class RateLimitUnavailableError extends Error {
-  constructor() {
-    super('The enquiry rate limiter is unavailable.')
-    this.name = 'RateLimitUnavailableError'
-  }
-}
+export { RateLimitUnavailableError }
 
 const testLimits = new Map<string, MemoryLimit>()
 const testTurnstileTokens = new Map<string, number>()
@@ -31,10 +28,8 @@ function logLocalDevSecurityBypass(operation: string) {
   logContactDiagnostic('warn', 'contact_dev_security_bypass', { operation })
 }
 
-export function getClientIp(request: Request, trustCloudflareProxy: boolean): string | null {
-  if (!trustCloudflareProxy) return null
-  const address = request.headers.get('cf-connecting-ip')?.trim()
-  return address && isIP(address) ? address : null
+export function getClientIp(request: Request): string | null {
+  return getVisitorIp(request.headers, shouldTrustCloudflareProxy())
 }
 
 export async function takeEnquiryRateLimit(
@@ -49,7 +44,7 @@ export async function takeEnquiryRateLimit(
   }
 
   const identifier = clientIp ?? 'unknown'
-  const limit = formType === 'contact' ? 5 : 10
+  const limit = formType === 'contact' ? 5 : 3
 
   if (mode === 'test') {
     const now = Date.now()
@@ -67,16 +62,8 @@ export async function takeEnquiryRateLimit(
   if (mode !== 'live' || !config) throw new RateLimitUnavailableError()
 
   try {
-    const redis = new Redis({ url: config.upstashRestUrl, token: config.upstashRestToken })
-    const limiter = new Ratelimit({
-      redis,
-      limiter: Ratelimit.slidingWindow(limit, '10 m'),
-      prefix: `sihleb:enquiry:${formType}`,
-      analytics: false,
-      timeout: 0,
-    })
-    const result = await limiter.limit(identifier)
-    return { success: result.success, resetAt: result.reset }
+    const result = await checkEnquiryRateLimit(formType === 'contact' ? 'contact' : 'express', clientIp)
+    return { success: result.success, resetAt: result.resetAt }
   } catch (error) {
     logContactDiagnostic('error', 'upstash_rate_limit_failed', getSafeErrorDetails(error, [
       config.upstashRestUrl,
@@ -169,65 +156,34 @@ export async function verifyTurnstile(
 
   if (mode !== 'live' || !config) return { success: false }
 
-  const body = new URLSearchParams({
-    secret: config.turnstileSecretKey,
-    response: token,
-  })
   const sensitiveValues = [config.turnstileSecretKey, token, ...(clientIp ? [clientIp] : [])]
-  if (clientIp) body.set('remoteip', clientIp)
 
   try {
-    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body,
-      cache: 'no-store',
-      signal: AbortSignal.timeout(5000),
-    })
-    let result: unknown
-    try {
-      result = await response.json()
-    } catch (error) {
-      logSiteverifyFailure(formType, allowedOrigins, {
-        httpStatus: response.status,
-        error,
-        sensitiveValues,
-      })
-      return { success: false }
-    }
-    if (typeof result !== 'object' || result === null || Array.isArray(result)) {
-      logSiteverifyFailure(formType, allowedOrigins, { httpStatus: response.status })
-      return { success: false }
-    }
+    const result = await verifyTurnstileToken(token, config.turnstileSecretKey, clientIp)
+    const hostname = safeTurnstileHostname(result.hostname)
+    const action = safeTurnstileAction(result.action)
+    const errorCodes = safeTurnstileErrorCodes(result.errorCodes)
 
-    const record = result as Record<string, unknown>
-    const returnedHostname = typeof record.hostname === 'string' ? record.hostname.toLowerCase() : undefined
-    const returnedAction = typeof record.action === 'string' ? record.action : undefined
-    const hostname = safeTurnstileHostname(returnedHostname)
-    const action = safeTurnstileAction(returnedAction)
-    const errorCodes = safeTurnstileErrorCodes(record['error-codes'])
-    const success = record.success === true
-
-    if (!response.ok || !success) {
+    if (!result.success) {
       logSiteverifyFailure(formType, allowedOrigins, {
-        httpStatus: response.status,
+        httpStatus: result.httpStatus,
         errorCodes,
         hostname,
         action,
       })
-      if (!response.ok) return { success: false }
+      if (!result.httpStatus || result.httpStatus < 200 || result.httpStatus >= 300) return { success: false }
       return {
         success: false,
-        ...(returnedHostname === undefined ? {} : { hostname: returnedHostname }),
-        ...(returnedAction === undefined ? {} : { action: returnedAction }),
+        ...(result.hostname === undefined ? {} : { hostname: result.hostname }),
+        ...(result.action === undefined ? {} : { action: result.action }),
         ...(errorCodes.length ? { errorCodes } : {}),
       }
     }
 
     return {
       success: true,
-      ...(returnedHostname === undefined ? {} : { hostname: returnedHostname }),
-      ...(returnedAction === undefined ? {} : { action: returnedAction }),
+      ...(result.hostname === undefined ? {} : { hostname: result.hostname }),
+      ...(result.action === undefined ? {} : { action: result.action }),
     }
   } catch (error) {
     logSiteverifyFailure(formType, allowedOrigins, { error, sensitiveValues })

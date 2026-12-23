@@ -10,6 +10,11 @@ const wwwHostname = `www.${canonicalHostname}${canonicalPort}`
 
 const nextConfig = {
   output: 'standalone',
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '32kb',
+    },
+  },
   async redirects() {
     return [
       {

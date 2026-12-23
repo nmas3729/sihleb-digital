@@ -1,13 +1,16 @@
 'use client'
 
 import { useCallback, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent } from 'react'
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile'
 import { ArrowUpRight } from 'lucide-react'
 import { getPackageName, getServiceCategory, trackAnalyticsEvent, trackWhatsAppClick } from '@/lib/analytics'
-import { TurnstileWidget } from '@/components/turnstile-widget'
+import { submitContactEnquiry } from '@/app/actions/forms'
 import { EnquirySuccessDialog } from '@/components/enquiry-success-dialog'
 import { getContactFormApiError } from '@/lib/contact-form-errors'
 import { isGenuineEmailDelivery } from '@/lib/enquiry-success'
 import { createWhatsAppUrl } from '@/lib/whatsapp'
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
 
 const services = [
   'Website design or redesign',
@@ -30,10 +33,10 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [successDialogOpen, setSuccessDialogOpen] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState('')
-  const [turnstileResetVersion, setTurnstileResetVersion] = useState(0)
   const hasTrackedStart = useRef(false)
   const submittingRef = useRef(false)
   const sendButtonRef = useRef<HTMLButtonElement>(null)
+  const turnstileRef = useRef<TurnstileInstance | null>(null)
   const selectedService = services.find((service) => service === initialService) ?? ''
   const selectedPackage = packages.find((packageName) => packageName === initialPackage) ?? ''
 
@@ -81,28 +84,9 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
     setStatus('Sending your enquiry…')
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          formType: 'contact',
-          turnstileToken,
-          name: values.get('name'),
-          business: values.get('business'),
-          email: values.get('email'),
-          phone: values.get('phone'),
-          service: values.get('service'),
-          package: values.get('package'),
-          budget: values.get('budget'),
-          details: values.get('details'),
-          consent: values.get('consent') === 'on',
-        }),
-      })
-      const result: unknown = await response.json()
-      const apiError = getContactFormApiError(result, contactFieldNames)
-      const responseStatus = typeof result === 'object' && result !== null && 'status' in result
-        ? result.status
-        : undefined
+      const result = await submitContactEnquiry(values)
+      const apiError = getContactFormApiError(result.status === 'error' ? { error: result } : {}, contactFieldNames)
+      const responseStatus = result.status
       const firstInvalidFieldName = Object.keys(apiError.fields)[0]
 
       if (firstInvalidFieldName) {
@@ -110,7 +94,7 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
         setStatus(apiError.message ?? 'Please correct the highlighted fields.')
         const firstInvalidField = form.elements.namedItem(firstInvalidFieldName)
         if (firstInvalidField instanceof HTMLElement) firstInvalidField.focus()
-      } else if (isGenuineEmailDelivery(response.ok, responseStatus)) {
+      } else if (isGenuineEmailDelivery(result.status === 'sent', responseStatus)) {
         trackAnalyticsEvent('generate_lead', {
           form_type: 'contact',
           service_category: serviceCategory,
@@ -120,8 +104,6 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
         form.reset()
         setStatus('Your enquiry has been sent. We’ll be in touch within one business day.')
         setSuccessDialogOpen(true)
-      } else if (responseStatus === 'mocked') {
-        setStatus('Test mode: no email has been sent, and this enquiry has not been delivered.')
       } else if (apiError.code === 'turnstile_failed' || apiError.code === 'turnstile_reused') {
         setStatus('The security check expired or could not be verified. Please complete it again and retry.')
       } else if (apiError.code === 'validation_error') {
@@ -130,7 +112,7 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
         setStatus('Please check the enquiry details and try again.')
       } else if (apiError.code === 'rate_limited') {
         setStatus('Too many enquiries have been sent. Please wait a little while and try again.')
-      } else if (response.status === 503) {
+      } else if (result.status === 'error' && result.httpStatus === 503) {
         setStatus('Email enquiries are temporarily unavailable. You can use the separate WhatsApp option or try again later.')
       } else {
         setStatus('Your enquiry could not be sent. Please try again later.')
@@ -141,7 +123,7 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
       submittingRef.current = false
       setSubmitting(false)
       setTurnstileToken('')
-      setTurnstileResetVersion((version) => version + 1)
+      turnstileRef.current?.reset()
     }
   }
 
@@ -161,12 +143,17 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
         <label className="field full-field">Tell us a little about your project<textarea name="details" rows={5} maxLength={2000} placeholder="What does your business do, and what would you like your website to achieve?" aria-invalid={Boolean(fieldErrors.details)} aria-describedby={fieldErrors.details ? 'contact-details-error' : undefined} />{fieldErrors.details && <span className="field-error" id="contact-details-error">{fieldErrors.details}</span>}</label>
         <label className="consent-field full-field"><input type="checkbox" name="consent" required aria-invalid={Boolean(fieldErrors.consent)} aria-describedby={fieldErrors.consent ? 'contact-consent-error' : undefined} /><span>I agree to send these enquiry details to SihleB by email.</span>{fieldErrors.consent && <span className="field-error" id="contact-consent-error">{fieldErrors.consent}</span>}</label>
       </div>
-      <TurnstileWidget
-        action="contact"
-        resetVersion={turnstileResetVersion}
-        onToken={setTurnstileToken}
-        onError={handleTurnstileError}
-      />
+      {turnstileSiteKey
+        ? <Turnstile
+          ref={turnstileRef}
+          siteKey={turnstileSiteKey}
+          aria-label="Spam protection security check"
+          options={{ action: 'contact' }}
+          onSuccess={setTurnstileToken}
+          onExpire={() => setTurnstileToken('')}
+          onError={handleTurnstileError}
+        />
+        : <p className="form-note">The security check is not configured. Please try again later.</p>}
       <button ref={sendButtonRef} type="submit" className="btn" disabled={submitting}>{submitting ? 'Sending…' : 'Send project enquiry'} <ArrowUpRight size={15} aria-hidden="true" /></button>
       <p className="form-note" role="status" aria-live="polite">{status || 'Your enquiry is sent securely by email. We do not store enquiry submissions in a database.'}</p>
       <a className="line-link" href={createWhatsAppUrl()} target="_blank" rel="noopener noreferrer" data-button-location="contact" onClick={() => trackWhatsAppClick({ button_location: 'contact', cta_type: 'direct_link' })}>Prefer WhatsApp? Chat with SihleB</a>

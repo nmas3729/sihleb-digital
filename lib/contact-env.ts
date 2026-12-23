@@ -25,6 +25,13 @@ export function getEmailMode(): EmailMode {
   return mode === 'test' || mode === 'live' ? mode : 'disabled'
 }
 
+export function shouldTrustCloudflareProxy(): boolean {
+  const configuredValue = process.env.TRUST_CLOUDFLARE_PROXY
+  if (configuredValue === undefined || configuredValue === 'false') return false
+  if (configuredValue === 'true') return true
+  throw new ContactConfigurationError(['trustCloudflareProxy'])
+}
+
 function parseOrigin(value: string): string {
   let url: URL
   try {
@@ -61,13 +68,6 @@ export function getAllowedOrigins(): string[] {
     throw new ContactConfigurationError(['allowedOrigins'])
   }
   return [...new Set(origins.map(parseOrigin))]
-}
-
-export function shouldTrustCloudflareProxy(): boolean {
-  const configuredValue = process.env.TRUST_CLOUDFLARE_PROXY
-  if (configuredValue === undefined || configuredValue === 'false') return false
-  if (configuredValue === 'true') return true
-  throw new ContactConfigurationError(['trustCloudflareProxy'])
 }
 
 function requiredValue(name: string, configKey: string, failedKeys: string[], maximum = 4096): string {

@@ -1,26 +1,33 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { HomepageBento, HomepageExperience } from '@/components/homepage-experience'
 import { ProjectShowcase } from '@/components/project-showcase'
 import { JsonLd } from '@/components/json-ld'
+import styles from '@/components/homepage-experience.module.css'
 import { createPageMetadata, SITE_URL } from '@/lib/seo'
 
 const challenges = [
-  ['01', 'Your website does not feel trustworthy.', 'A clear, professional first impression helps visitors understand what your business does.'],
-  ['02', 'Nobody maintains or looks after it.', 'Hosting, Website Care and support matter after the website goes live.'],
-  ['03', 'Your previous developer disappeared.', 'A direct relationship with the team looking after your website gives you a clear contact point.'],
+  ['01', 'The website does not feel trustworthy.'],
+  ['02', 'Nobody maintains or looks after it.'],
+  ['03', 'The previous developer is no longer available.'],
+] as const
+
+const studioResponses = [
+  ['01', 'A professional, custom-built presentation of the business.'],
+  ['02', 'Managed hosting, Website Care and ongoing support.'],
+  ['03', 'Clear communication with the people looking after the website.'],
 ] as const
 
 const processSteps = [
-  ['01', 'Enquire', 'Tell us about your business and what you need from your website.'],
-  ['02', 'Agree on scope and plan', 'We confirm the agreed plan, scope and deliverables before work begins.'],
-  ['03', 'You supply your website content', 'Your text, logo and other required content are supplied by you.'],
-  ['04', 'SihleB designs and builds', 'We design and develop the website to the agreed scope.'],
-  ['05', 'SihleB looks after your website', 'We host, maintain and support it while your managed plan is active.'],
+  ['01', 'Enquire and agree', 'Choose an appropriate plan and confirm the project scope and deliverables.'],
+  ['02', 'Supply content and build', 'You provide the content, logo and business information. SihleB designs and builds to the agreed plan.'],
+  ['03', 'Launch and manage', 'The website goes live. Hosting, Website Care and support continue while the managed plan is active.'],
 ] as const
 
 export const metadata = createPageMetadata({
   title: 'Managed Website Plans in South Africa',
-  description: 'Managed website plans for South African service businesses, with professional design, hosting, Website Care and ongoing support.',
+  description: 'Managed website plans for established South African service businesses, with custom website design, hosting, Website Care and ongoing support.',
   path: '/',
 })
 
@@ -40,38 +47,148 @@ export default function HomePage() {
     <>
       <JsonLd data={homeServiceStructuredData} />
       <main>
-      <section className="dark-section hero-section"><div className="wrap hero-layout">
-        <div><span className="eyebrow brand-accent">Managed website plans · South Africa</span><h1 className="display text-balance font-serif">Your Website Should Make You Money—Not Just Look Pretty.</h1><p className="hero-copy">For established South African service businesses already trading, SihleB designs, hosts and looks after professional websites through managed plans.</p><p className="hero-detail">Essential is the recommended starting point for businesses that want monthly improvements and a designer on call.</p><div className="hero-actions"><Link href="/express" className="btn">Explore Managed Website Plans <ArrowUpRight size={16} aria-hidden="true" /></Link><Link href="/work" className="btn btn-outline">See client work <ArrowRight size={16} aria-hidden="true" /></Link></div></div>
-        <div className="hero-note"><span className="eyebrow brand-accent">Design / develop / host / support</span><p>One team. One point of contact.</p><span>Website Care while your managed plan is active</span></div>
-      </div><div className="wrap hero-bottom"><span>For established service businesses</span><span>Based in Gauteng · Serving South Africa remotely</span></div></section>
+        <section className={`dark-section hero-section ${styles.heroAtmosphere}`}>
+          <div className="wrap hero-layout">
+            <div className={styles.heroCopy}>
+              <span className="eyebrow brand-accent">Custom-built websites. Professionally managed.</span>
+              <h1 className="display text-balance font-serif">Your Website Should Make You Money—Not Just Look Pretty.</h1>
+              <p className="hero-copy">We design and custom-build professional websites, then provide managed hosting, Website Care and ongoing support for established South African service businesses. Help your customers trust your business, understand your services and get in touch.</p>
+              <div className={styles.heroActions}>
+                <Link href="/express" className="btn">Explore Managed Website Plans <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                <p className={styles.heroRecommendation}><strong>Essential — R950/month</strong><span>· Recommended starting point</span></p>
+                <a className={styles.googleTrust} href="https://www.google.com/maps/contrib/112822725102216966942/reviews?hl=en-GB" target="_blank" rel="noreferrer" aria-label="Google rating: 5.0 out of 5 based on 2 reviews. Read Google reviews (opens in a new tab)">
+                  <Image src="/images/google-reviews-mark.png" alt="" width={270} height={144} sizes="76px" />
+                  <span className={styles.googleTrustDetails}>
+                    <span><strong>5.0/5</strong> · 2 Google reviews</span>
+                  </span>
+                </a>
+                <Link href="/work" className={`line-link brand-accent ${styles.heroWorkLink}`}>See Client Work <ArrowRight size={16} aria-hidden="true" /></Link>
+              </div>
+            </div>
+            <HomepageExperience />
+          </div>
+          <div className="wrap hero-bottom"><span>For established service businesses</span><span>Based in Gauteng · Serving South Africa remotely</span></div>
+        </section>
 
-      <section className="dark-section section-pad"><div className="wrap about-grid"><div><span className="eyebrow brand-accent">The challenges</span><h2 className="section-title font-serif">A website should build trust and stay looked after.</h2></div><div className="process-list">{challenges.map(([number, title, description]) => <article key={number}><span className="font-mono">{number}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></div></section>
+        <section className="section-pad section-muted" aria-labelledby="managed-plans-title">
+          <div className="wrap">
+            <div className="section-heading">
+              <div><span className="eyebrow">Managed website plans</span><h2 id="managed-plans-title" className="section-title font-serif">A professional website, looked after over time.</h2></div>
+            </div>
+            <div className={`managed-plan-cards ${styles.homePlanCards}`}>
+              <article className={`pricing-card managed-plan-card managed-plan-featured ${styles.essentialCard}`}>
+                <span className={`eyebrow ${styles.recommendedLabel}`}>Recommended</span>
+                <h3 className="eyebrow">Essential</h3>
+                <p className="pricing-price">R950<span className="price-unit">/month</span></p>
+                <p className="service-copy">Custom designed and built for your business, then hosted and looked after.</p>
+                <p className="service-copy">Monthly website improvements and designer access, subject to the plan’s defined allowances.</p>
+                <Link href="/express" className={`line-link ${styles.planLink}`}>Explore Essential <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              </article>
+              <article className={`pricing-card managed-plan-card ${styles.expressCard}`}>
+                <span className="eyebrow">Entry-level fixed scope</span>
+                <h3 className="eyebrow">Express</h3>
+                <p className="pricing-price">R450<span className="price-unit">/month</span></p>
+                <p className="service-copy">A fixed-scope, single-page website, custom built on SihleB’s in-house layout. Personalised with your logo, colours, copy and photos—not a bought template.</p>
+                <Link href="/express" className={`line-link ${styles.planLink}`}>See the plan details <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              </article>
+            </div>
+            <p className={styles.planAvailability}>Launch and Growth are available monthly with scope agreed; Signature is custom. <Link href="/express" className="line-link">Compare managed plans</Link></p>
+            <p className={styles.onceOffLink}><Link href="/pricing" className="line-link">Prefer a conventional once-off project? See website packages.</Link></p>
+          </div>
+        </section>
 
-      <section className="section-pad"><div className="wrap about-grid"><div><span className="eyebrow">One connected service</span><h2 className="section-title font-serif">Design, development, hosting and care—together.</h2></div><div><p className="body-copy">For South African service businesses, SihleB connects website design and development with managed hosting, Website Care and ongoing support. SEO foundations help the right customers find your business, without promises of rankings.</p><Link href="/services" className="line-link">Explore the connected service <ArrowUpRight size={15} aria-hidden="true" /></Link></div></div></section>
+        <section className={`section-pad ${styles.challengeSection}`} aria-labelledby="challenge-title">
+          <div className="wrap">
+            <header className={styles.challengeHeader}>
+              <span className="eyebrow">A better-supported website</span>
+              <h2 id="challenge-title" className="section-title font-serif">Common website frustrations—and a practical way forward.</h2>
+            </header>
+            <div className={styles.challengeGrid}>
+              <article className={styles.challengeCard}>
+                <span className="eyebrow">What businesses run into</span>
+                <h3>It should be easier to trust and manage your website.</h3>
+                <ol>{challenges.map(([number, text]) => <li key={number}><span>{number}</span><strong>{text}</strong></li>)}</ol>
+              </article>
+              <article className={`${styles.challengeCard} ${styles.challengeResponse}`}>
+                <span className="eyebrow brand-accent">The SihleB approach</span>
+                <h3>A considered build, with a team behind it.</h3>
+                <ol>{studioResponses.map(([number, text]) => <li key={number}><span>{number}</span><strong>{text}</strong></li>)}</ol>
+              </article>
+            </div>
+          </div>
+        </section>
 
-      <section className="section-pad section-muted"><div className="wrap"><div className="section-heading"><div><span className="eyebrow">Managed website plans</span><h2 className="section-title font-serif">A professional website, looked after over time.</h2></div></div><div className="managed-plan-cards">
-        <article className="pricing-card managed-plan-card managed-plan-featured"><span className="eyebrow brand-accent">Recommended</span><h3 className="eyebrow">Essential</h3><p className="pricing-price">R950<span className="price-unit">/month</span></p><p className="service-copy">Express keeps a simple site online. If you want monthly improvements and a designer on call, that&apos;s Essential.</p></article>
-        <article className="pricing-card managed-plan-card"><span className="eyebrow">Entry plan</span><h3 className="eyebrow">Express</h3><p className="pricing-price">R450<span className="price-unit">/month</span></p><p className="service-copy">A fixed-scope, single-page website using a predefined in-house layout.</p></article>
-      </div><div className="section-heading"><Link href="/express" className="btn">Explore Managed Website Plans <ArrowUpRight size={16} aria-hidden="true" /></Link></div><p className="fine-print"><Link href="/express" className="line-link">Launch, Growth and Signature managed plans are also available. <ArrowUpRight size={15} aria-hidden="true" /></Link></p></div></section>
+        <HomepageBento />
 
-      <section className="dark-section section-pad"><div className="wrap about-grid"><div><span className="eyebrow brand-accent">How it works</span><h2 className="section-title font-serif">A clear route from enquiry to ongoing care.</h2></div><div className="process-list">{processSteps.map(([number, title, description]) => <article key={number}><span className="font-mono">{number}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></div></section>
+        <section className={`section-pad ${styles.processSection}`} aria-labelledby="process-title">
+          <div className="wrap">
+            <div className={styles.processIntro}>
+              <div><span className="eyebrow brand-accent">A clear process</span><h2 id="process-title" className="section-title font-serif">From an agreed plan to a website that’s looked after.</h2></div>
+              <p>Content, scope and responsibilities are confirmed before the build begins.</p>
+            </div>
+            <ol className={styles.processSteps}>
+              {processSteps.map(([number, title, description]) => <li key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></li>)}
+            </ol>
+          </div>
+        </section>
 
-      <section className="section-pad"><div className="wrap about-grid"><div><span className="eyebrow">Why SihleB</span><h2 className="section-title font-serif">A direct relationship, with clear scope and expectations.</h2></div><div className="body-copy"><p>SihleB Digital Studio is a division of NMAS Innovations (Pty) Ltd. Based in Gauteng, SihleB works remotely with businesses throughout South Africa.</p><p>Plan scope, pages, features, design requirements and deliverables are agreed before development begins. Monthly website changes and support have defined, limited allowances for the selected plan; they are not unlimited.</p></div></div></section>
+        <section className={`section-pad ${styles.industrySection}`} aria-labelledby="industry-title">
+          <div className="wrap">
+            <div className={styles.industryIntro}>
+              <div><span className="eyebrow">Who we work with</span><h2 id="industry-title" className="section-title font-serif">Websites for service businesses across South Africa.</h2></div>
+              <div>
+                <p className={styles.industryCopy}>SihleB works with established businesses that need a professional website, a clear scope and support after launch—from local services to specialist teams.</p>
+                <ul className={styles.industryTags}>
+                  <li>Trades</li>
+                  <li>Health &amp; Wellness</li>
+                  <li>Professional Services</li>
+                  <li>Local Services</li>
+                  <li>Simple Hospitality</li>
+                </ul>
+                <div className={styles.industryLinks}>
+                  <Link href="/industries/beauty-wellness" className="line-link">Beauty and wellness planning <ArrowUpRight size={14} aria-hidden="true" /></Link>
+                  <Link href="/industries/travel-tourism" className="line-link">Travel and tourism planning <ArrowUpRight size={14} aria-hidden="true" /></Link>
+                  <Link href="/industries" className="line-link">All selected industries <ArrowUpRight size={14} aria-hidden="true" /></Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <section className="section-pad section-muted"><div className="wrap about-grid"><div><span className="eyebrow">Industries and local businesses</span><h2 className="section-title font-serif">Websites for service businesses across South Africa.</h2></div><div><ul className="plain-list"><li>Trades and field services</li><li>Health and wellness, including <Link href="/industries/beauty-wellness" className="line-link">beauty and wellness businesses</Link></li><li>Professional services</li><li>Local services</li><li>Simple hospitality websites, including <Link href="/industries/travel-tourism" className="line-link">travel and tourism</Link></li></ul><Link href="/industries" className="line-link">Explore selected industry website planning <ArrowUpRight size={15} aria-hidden="true" /></Link></div></div></section>
+        <section className="dark-section work-preview-section" aria-labelledby="work-title">
+          <div className="wrap section-heading">
+            <div><span className="eyebrow brand-accent">Selected client work</span><h2 id="work-title" className="section-title font-serif">Built for real businesses.</h2></div>
+            <Link href="/work" className="line-link brand-accent">See Client Work <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          </div>
+          <ProjectShowcase limit={5} />
+        </section>
 
-      <section className="dark-section work-preview-section"><div className="wrap section-heading"><div><span className="eyebrow brand-accent">Selected client work</span><h2 className="section-title font-serif">Built for real businesses.</h2></div><Link href="/work" className="line-link brand-accent">View All Projects <ArrowUpRight size={15} aria-hidden="true" /></Link></div><ProjectShowcase limit={5} /></section>
+        <section className={`section-pad ${styles.faqSection}`} aria-labelledby="faq-title">
+          <div className="wrap about-grid">
+            <div><span className="eyebrow">Good to know</span><h2 id="faq-title" className="section-title font-serif">Clear answers, before we start.</h2><Link href="/faq" className="line-link">All frequently asked questions <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
+            <div className="faq-list compact-faq">
+              <details><summary>What is the difference between Essential and Express?</summary><p>Essential is custom designed and built for your business, then hosted and looked after, with defined monthly improvements and designer access. Express is a fixed-scope, one-page website custom built on SihleB’s in-house layout.</p></details>
+              <details><summary>Are SihleB websites custom built?</summary><p>Yes. Every SihleB website is custom built by us. Express follows a predefined in-house layout that is personalised with your logo, colours, copy and photos.</p></details>
+              <details><summary>Who supplies website content?</summary><p>You supply the website text, logo, photos and other required business information. Copywriting can be arranged at an additional cost.</p></details>
+              <details><summary>Are hosting and business email included?</summary><p>Hosting and business email are included while your managed plan is active.</p></details>
+              <details><summary>When does website delivery take place?</summary><p>Express is typically delivered in 1–2 days once payment and all required content, logo and contact details are received. Essential is typically 3–5 days after the required content and initial payment are received. Scope and readiness affect timing.</p></details>
+              <details><summary>Are monthly changes and support unlimited?</summary><p>No. Monthly website improvements and support have defined allowances for the selected plan; they are not unlimited.</p></details>
+            </div>
+          </div>
+        </section>
 
-      <section className="section-pad faq-home"><div className="wrap about-grid"><div><span className="eyebrow">Good to know</span><h2 className="section-title font-serif">Clear answers, before we start.</h2><Link href="/faq" className="line-link">All frequently asked questions <ArrowUpRight size={15} aria-hidden="true" /></Link></div><div className="faq-list compact-faq">
-        <details><summary>What is the difference between Essential and Express?</summary><p>Express keeps a simple site online. If you want monthly improvements and a designer on call, that&apos;s Essential.</p></details>
-        <details><summary>Who supplies website content?</summary><p>Website content and copywriting are supplied by the client. If you need SihleB to develop or write your website content, this can be arranged at an additional cost.</p></details>
-        <details><summary>Is hosting and business email included?</summary><p>Hosting and business email are included while your managed plan is active.</p></details>
-        <details><summary>When does website delivery take place?</summary><p><strong>Express:</strong> 1–2 days after payment and all required content, logo and contact details are received. <strong>Essential:</strong> 3–5 days after required content and initial payment are received.</p></details>
-        <details><summary>Are monthly changes and support unlimited?</summary><p>No. Monthly website changes and customer support are included within defined, limited allowances for the selected plan.</p></details>
-      </div></div></section>
-
-      <section className="section-pad"><div className="wrap cta-panel"><div><span className="eyebrow">Recommended starting point</span><h2>Essential — R950/month</h2><p className="body-copy">A managed website for businesses that want monthly improvements and ongoing support.</p></div><Link href="/express" className="btn">Explore Managed Website Plans <ArrowUpRight size={16} aria-hidden="true" /></Link></div><div className="wrap"><p className="fine-print"><Link href="/pricing" className="line-link">Prefer a conventional project? See our website packages.</Link></p></div></section>
-    </main>
+        <section className={`section-pad ${styles.finalConversion}`} aria-labelledby="final-conversion-title">
+          <div className={`wrap ${styles.finalConversionInner}`}>
+            <div>
+              <span className="eyebrow">Essential is the recommended starting point · R950/month</span>
+              <h2 id="final-conversion-title">Ready to give your business a more professional online presence?</h2>
+              <p>Explore managed website plans for a custom-built website, hosting and ongoing care—with scope and responsibilities agreed before work begins.</p>
+            </div>
+            <Link href="/express" className="btn">Explore Managed Website Plans <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <div className={`wrap ${styles.finalLinks}`}><Link href="/pricing" className="line-link">Prefer a conventional project? See our once-off packages.</Link></div>
+        </section>
+      </main>
     </>
   )
 }

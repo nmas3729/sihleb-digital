@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { createWhatsAppUrl } from '@/lib/whatsapp'
+import { AnalyticsConsent } from '@/components/analytics-consent'
 
 export function SiteFooter() {
   return (
@@ -21,6 +22,7 @@ export function SiteFooter() {
           <nav className="footer-links" aria-label="Legal and contact"><span className="footer-label">Legal & contact</span><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms">Terms of service</Link><Link href="/cookie-policy">Cookie policy</Link><a href={createWhatsAppUrl()} target="_blank" rel="noreferrer" data-button-location="footer">Chat on WhatsApp <ArrowUpRight size={12} aria-hidden="true" /></a></nav>
         </div>
       </div>
+      <AnalyticsConsent />
       <div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SihleB Digital Studio</span><span>Based in Gauteng · Serving businesses throughout South Africa remotely</span></div>
     </footer>
   )

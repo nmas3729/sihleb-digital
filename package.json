@@ -9,10 +9,12 @@
     "dev:mock-resend": "node scripts/dev-mock-resend.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:contact": "node --import ./scripts/register-typescript-loader.mjs --test lib/*.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
+    "@marsidev/react-turnstile": "^1.7.0",
     "@next/third-parties": "16.5.3",
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",

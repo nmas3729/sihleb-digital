@@ -95,7 +95,9 @@ export function AnalyticsConsent() {
           </div>
         </section>
       ) : consent ? (
-        <button type="button" className="cookie-settings-button" onClick={() => setIsPreferencesOpen(true)}>Cookie settings</button>
+        <div className="cookie-settings-row">
+          <button type="button" className="cookie-settings-button" aria-label="Open cookie settings" onClick={() => setIsPreferencesOpen(true)}>Cookie settings</button>
+        </div>
       ) : null}
       <span className="sr-only" aria-live="polite">
         {consent === 'accepted' ? 'Analytics preference saved: accepted.' : consent === 'rejected' ? 'Analytics preference saved: rejected.' : ''}

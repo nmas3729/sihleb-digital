@@ -1,4 +1,4 @@
-import { ContactConfigurationError, getAllowedOrigins, getEmailMode, getLiveContactConfig, shouldTrustCloudflareProxy, type EmailMode, type LiveContactConfig } from './contact-env.ts'
+import { ContactConfigurationError, getAllowedOrigins, getEmailMode, getLiveContactConfig, type EmailMode, type LiveContactConfig } from './contact-env.ts'
 import { getSafeErrorDetails, logContactDiagnostic } from './contact-diagnostics.ts'
 import { deliverEnquiry, EnquiryDeliveryError } from './contact-delivery.ts'
 import { claimTurnstileToken, getClientIp, RateLimitUnavailableError, takeEnquiryRateLimit, verifyTurnstile } from './contact-security.ts'
@@ -36,9 +36,8 @@ class ContactRequestError extends Error implements HandlerError {
 type ContactHandlerDependencies = {
   getEmailMode: () => EmailMode
   getAllowedOrigins: () => string[]
-  getTrustCloudflareProxy: () => boolean
   getLiveContactConfig: () => LiveContactConfig
-  getClientIp: (request: Request, trustCloudflareProxy: boolean) => string | null
+  getClientIp: (request: Request) => string | null
   takeRateLimit: (
     formType: ContactFormType,
     clientIp: string | null,
@@ -60,7 +59,6 @@ type ContactHandlerDependencies = {
 const defaultDependencies: ContactHandlerDependencies = {
   getEmailMode,
   getAllowedOrigins,
-  getTrustCloudflareProxy: shouldTrustCloudflareProxy,
   getLiveContactConfig,
   getClientIp,
   takeRateLimit: takeEnquiryRateLimit,
@@ -214,7 +212,6 @@ function logContactConfiguration(mode: EmailMode) {
       UPSTASH_REDIS_REST_TOKEN: Boolean(process.env.UPSTASH_REDIS_REST_TOKEN?.trim()),
     },
     allowedHostnames,
-    trustCloudflareProxy: process.env.TRUST_CLOUDFLARE_PROXY === 'true',
     devSecurityBypass: process.env.NODE_ENV !== 'production'
       && process.env.CONTACT_DEV_BYPASS_SECURITY === 'true',
   })
@@ -257,7 +254,7 @@ export function createContactPostHandler(dependencies: ContactHandlerDependencie
         ...Object.values(enquiry).filter((value): value is string => typeof value === 'string'),
         turnstileToken,
       ]
-      const clientIp = dependencies.getClientIp(request, dependencies.getTrustCloudflareProxy())
+      const clientIp = dependencies.getClientIp(request)
       const config = mode === 'live' ? dependencies.getLiveContactConfig() : undefined
       const rateLimit = await dependencies.takeRateLimit(enquiry.formType, clientIp, mode, config)
       if (!rateLimit.success) {
