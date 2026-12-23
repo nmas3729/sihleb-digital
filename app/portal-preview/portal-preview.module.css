@@ -1,10 +1,10 @@
 .previewPage {
-  --support-ink: #061830;
-  --support-surface: #FFFFFF;
-  --support-muted: #FFFFFF;
-  --support-border: rgb(6 24 48 / 18%);
-  --support-accent: #0088FF;
-  --support-secondary: #2C3A4B;
+  --support-ink: #071A23;
+  --support-surface: #F2F7FA;
+  --support-muted: #C6DADB;
+  --support-border: rgb(7 26 35 / 18%);
+  --support-accent: #74DBCC;
+  --support-secondary: #152C32;
   min-height: 60vh;
   background: var(--support-surface);
   color: var(--support-ink);
