@@ -382,9 +382,9 @@ button, input, select, textarea { font: inherit; }
 .service-summary { margin-top: 10px; }
 .service-detail .line-link { margin-top: 16px; font-size: 12px; }
 .brand-logo { display: flex; width: 72px; height: 72px; flex: 0 0 72px; align-items: center; justify-content: center; overflow: hidden; }
-.brand-logo img { display: block; width: 72px; height: 72px; object-fit: contain; }
+.brand-logo img { display: block; width: 72px; height: 72px; border-radius: 12px; object-fit: contain; }
 .footer-brand { display: inline-flex; width: 156px; height: 105px; align-items: center; justify-content: start; overflow: hidden; }
-.footer-brand img { display: block; width: 105px; height: 105px; border-radius: 12px; object-fit: contain; object-position: left center; }
+.footer-brand img { display: block; width: 105px; height: 105px; border-radius: 12px; object-fit: contain; object-position: left center; mix-blend-mode: multiply; }
 .about-brand-image { border-radius: 12px; }
 .footer-brand-block { max-width: 330px; min-width: 0; }
 .footer-brand-block > p { max-width: 290px; margin-top: 16px; color: var(--color-secondary); font-size: 14px; line-height: 1.65; }
