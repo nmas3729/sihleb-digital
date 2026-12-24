@@ -10,7 +10,8 @@ const mainNavLinks = [
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/about', label: 'About Us' },
+  { href: '/insights', label: 'Insights' },
 ]
 
 const supportLinks = [
@@ -90,6 +91,16 @@ export function SiteHeader() {
           onKeyDown={handleNavigationKeyDown}
         >
           <ul className="main-nav-list">
+            <li className="mobile-nav-estimate">
+              <Link
+                href="/project-estimator"
+                className="mobile-nav-estimate-link"
+                aria-current={pathname === '/project-estimator' ? 'page' : undefined}
+                onClick={closeNavigation}
+              >
+                Get an Instant Estimate <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </li>
             {mainNavLinks.map((link) => (
               <li key={link.href} className="main-nav-item">
                 <Link
@@ -136,11 +147,29 @@ export function SiteHeader() {
                 ))}
               </div>
             </li>
+            <li className="main-nav-item">
+              <Link
+                href="/contact"
+                className="main-nav-link"
+                aria-current={pathname === '/contact' ? 'page' : undefined}
+                onClick={closeNavigation}
+              >
+                Contact
+              </Link>
+            </li>
           </ul>
         </nav>
 
         <Link href="/express" className="nav-cta" onClick={closeNavigation}>
           Managed Plans <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
+        <Link
+          href="/project-estimator"
+          className="nav-cta nav-estimate-cta"
+          aria-current={pathname === '/project-estimator' ? 'page' : undefined}
+          onClick={closeNavigation}
+        >
+          Get an Instant Estimate <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
 
         <button

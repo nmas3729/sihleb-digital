@@ -98,7 +98,7 @@ export function ExpressEnquiryForm() {
 
   return (
     <>
-    <form className="enquiry-form" onSubmit={handleSubmit} onChange={handleFieldChange} aria-label="SihleB Managed Website Plans enquiry">
+    <form className="enquiry-form managed-plan-enquiry" onSubmit={handleSubmit} onChange={handleFieldChange} aria-label="SihleB Managed Website Plans enquiry">
       <div className="form-fields">
         <label className="field">Name<input name="name" autoComplete="name" required minLength={2} maxLength={100} aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? 'managed-plan-name-error' : undefined} />{fieldErrors.name && <span className="field-error" id="managed-plan-name-error">{fieldErrors.name}</span>}</label>
         <label className="field">Business name<input name="business" autoComplete="organization" required maxLength={120} aria-invalid={Boolean(fieldErrors.business)} aria-describedby={fieldErrors.business ? 'managed-plan-business-error' : undefined} />{fieldErrors.business && <span className="field-error" id="managed-plan-business-error">{fieldErrors.business}</span>}</label>

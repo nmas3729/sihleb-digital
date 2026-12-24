@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: canonicalUrl('/') },
     { url: canonicalUrl('/industries') },
     { url: canonicalUrl('/website-check') },
+    { url: canonicalUrl('/project-estimator') },
     ...Object.keys(staticPageMetadata).map((slug) => ({ url: canonicalUrl(`/${slug}`) })),
   ]
   const articleUrls: MetadataRoute.Sitemap = localInsights.map((article) => ({ url: canonicalUrl(`/insights/${article.slug}`) }))

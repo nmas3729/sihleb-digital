@@ -52,7 +52,7 @@ Configure preview with `EMAIL_MODE=disabled` unless the owner has deliberately s
 
 ## Privacy and security
 
-- Resend sends the validated name, business, email, phone and relevant enquiry fields to the configured recipient. Reply-To is the validated visitor email; To and From are server-controlled.
+- Resend sends the validated name, business, email, phone, consent acknowledgement and relevant enquiry fields to the configured recipient. Reply-To is the validated visitor email; To and From are server-controlled.
 - Email subject is fixed by form type; email HTML escapes submitted values.
 - No database or Redis message-body persistence is used. Redis stores rate-limit counters and hashed Turnstile token-use markers only.
 - Turnstile is required in live mode. Missing, invalid, expired, reused, wrong-host or wrong-action challenges are rejected.

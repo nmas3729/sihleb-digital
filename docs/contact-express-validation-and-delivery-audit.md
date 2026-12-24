@@ -51,7 +51,7 @@ Browser constraints are in `components/enquiry-form.tsx`; authoritative parsing 
 | `package` | Hidden value from an allowed query-derived package, or empty. | Optional exact match to empty or the four approved package names; max 120 characters. Arbitrary client values are rejected. | Included as Package; empty becomes `Not specified`. |
 | `budget` | Optional select; blank option is allowed. | Optional exact match to the approved values, including blank; max 120 characters. | Included as Budget; blank becomes `Not specified`. |
 | `details` | Optional textarea with `maxLength=2000`. | Optional, trimmed, up to 2,000 characters; line breaks allowed, other disallowed controls rejected. | Included as Project details; empty becomes `Not provided`. HTML-escaped before formatting. |
-| `consent` | Required checkbox. | Must be the boolean `true`; missing, false, or another type is rejected. | Not included in the email body. |
+| `consent` | Required checkbox. | Must be the boolean `true`; missing, false, or another type is rejected. | Included as `Consent to contact: Yes`. |
 | Turnstile token | Supplied by the security widget; submit handler blocks when no token exists. | Required string, trimmed, maximum 4,096 characters, then verified and single-use claimed. | Never included in the email. |
 | `formType` | Fixed by the Contact component as `contact`. | Must be the recognized discriminant; allowed-key checks reject unrelated or client-controlled fields. | Selects Contact fields and Contact template. |
 
@@ -68,7 +68,7 @@ The active form submits through `submitExpressEnquiry` with canonical form type 
 | `phone` | Required; 7–15 digits, supported formatting, up to 40 characters. | Included as Phone. |
 | `email` | Required; valid, trimmed, up to 254 characters. | Included as Email and used as Reply-To. |
 | `plan` | Required exact managed-plan option. | Included as Selected plan. |
-| `consent` | Required checkbox; server requires `true`. | Not included. |
+| `consent` | Required checkbox; server requires `true`. | Included as `Consent to contact: Yes`. |
 | `cf-turnstile-response` | Required; canonical action is `managed-plan`; verified for success/hostname/action and claimed once. | Not included. |
 
 The action adapter does not accept a client `formType`, payment/layout/readiness fields, duplicate keys, files, or other unexpected fields. The parser applies the same validation and approved-choice rules as the legacy route.

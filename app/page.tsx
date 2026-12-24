@@ -10,25 +10,31 @@ import styles from '@/components/homepage-experience.module.css'
 import { createPageMetadata, SITE_URL } from '@/lib/seo'
 
 const challenges = [
-  ['01', 'The website does not feel trustworthy.'],
-  ['02', 'Nobody maintains or looks after it.'],
-  ['03', 'The previous developer is no longer available.'],
+  ['01', 'Customers find it difficult to understand the business offering.'],
+  ['02', 'Enquiries arrive through different channels but are not managed centrally.'],
+  ['03', 'Quotations and customer follow-ups take too long.'],
+  ['04', 'Bookings, availability and scheduling rely on manual coordination.'],
+  ['05', 'Staff copy information between disconnected tools and spreadsheets.'],
+  ['06', 'Jobs and customer activity are difficult to see or track.'],
+  ['07', 'The business depends too heavily on the owner for everyday coordination.'],
+  ['08', 'Nobody dependable maintains or supports the digital systems.'],
 ] as const
 
 const studioResponses = [
-  ['01', 'A professional, custom-built presentation of the business.'],
-  ['02', 'Managed hosting, Website Care and ongoing support.'],
-  ['03', 'Clear communication with the people looking after the website.'],
+  ['01', 'A clear customer-facing presence that explains the offer and builds trust.'],
+  ['02', 'Systems for capturing, managing and following up enquiries.'],
+  ['03', 'Automation and integrations that reduce repetitive manual work.'],
+  ['04', 'Booking, scheduling, managed hosting and ongoing support around the agreed solution.'],
 ] as const
 
 const processSteps = [
-  ['01', 'Enquire and agree', 'Choose an appropriate plan and confirm the project scope and deliverables.'],
-  ['02', 'Supply content and build', 'You provide the content, logo and business information. SihleB designs and builds to the agreed plan.'],
-  ['03', 'Launch and manage', 'The website goes live. Hosting, Website Care and support continue while the managed plan is active.'],
+  ['01', 'Understand and agree', 'Define the business challenge, desired outcome and appropriate solution.'],
+  ['02', 'Design and implement', 'Plan and build the agreed presence, workflow or integrated digital system.'],
+  ['03', 'Launch and support', 'Complete implementation and provide the agreed management or ongoing support.'],
 ] as const
 
 export const metadata = createPageMetadata({
-  title: 'Managed Website Plans in South Africa',
+  title: 'Digital Solutions for Established South African Businesses',
   description: 'Managed website plans for established South African service businesses, with custom website design, hosting, Website Care and ongoing support.',
   path: '/',
 })
@@ -52,18 +58,24 @@ export default function HomePage() {
         <section className={`dark-section hero-section ${styles.heroAtmosphere}`}>
           <div className="wrap hero-layout">
             <div className={styles.heroCopy}>
-              <span className="eyebrow brand-accent">Custom-built websites. Professionally managed.</span>
+              <span className="eyebrow brand-accent">Custom digital solutions. Practical business support.</span>
               <h1 className="display text-balance font-serif">Your Website Should Make You Money—Not Just Look Pretty.</h1>
-              <p className="hero-copy">We design and custom-build professional websites, then provide managed hosting, Website Care and ongoing support for established South African service businesses. Help your customers trust your business, understand your services and get in touch.</p>
+              <p className="hero-copy">Your business needs more than an attractive online presence. Customers need to trust you, understand what you offer and know what to do next. SihleB combines strategy, custom development, business process automation and ongoing digital support to help established businesses solve practical digital challenges.</p>
               <div className={styles.heroActions}>
-                <Link href="/express" className="btn">Explore Managed Website Plans <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                <div className={styles.heroCtaGroup}>
+                  <div className={styles.heroCtaOption}>
+                    <Link href="/express" className="btn">Explore Managed Website Plans <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                    <p className={styles.heroCtaDescription}>For a managed website with hosting and ongoing care.</p>
+                  </div>
+                  <div className={styles.heroCtaOption}>
+                    <Link href="/project-estimator" className={`btn btn-outline ${styles.heroEstimateCta}`}>Get an Instant Estimate <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                    <p className={styles.heroCtaDescription}>Explore website, custom system and automation costs.</p>
+                  </div>
+                </div>
                 <p className={styles.heroRecommendation}><strong>Essential — R950/month</strong><span>· Recommended starting point</span></p>
-                <a className={styles.googleTrust} href="https://www.google.com/maps/contrib/112822725102216966942/reviews?hl=en-GB" target="_blank" rel="noreferrer" aria-label="Google rating: 5.0 out of 5 based on 2 reviews. Read Google reviews (opens in a new tab)">
-                  <Image src="/images/google-reviews-mark.png" alt="" width={270} height={144} sizes="76px" />
-                  <span className={styles.googleTrustDetails}>
-                    <span><strong>5.0/5</strong> · 2 Google reviews</span>
-                  </span>
-                </a>
+                <div className={styles.googleTrust} role="img" aria-label="Five stars rating on Google">
+                  <Image src="/images/google-reviews-mark.png" alt="Five stars rating on Google" width={363} height={72} sizes="220px" />
+                </div>
                 <Link href="/work" className={`line-link brand-accent ${styles.heroWorkLink}`}>See Client Work <ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
             </div>
@@ -75,18 +87,18 @@ export default function HomePage() {
         <section className={`section-pad ${styles.challengeSection}`} aria-labelledby="challenge-title">
           <div className="wrap">
             <header className={styles.challengeHeader}>
-              <span className="eyebrow">A better-supported website</span>
-              <h2 id="challenge-title" className="section-title font-serif">Common website frustrations—and a practical way forward.</h2>
+              <span className="eyebrow">Practical business challenges</span>
+              <h2 id="challenge-title" className="section-title font-serif">When your digital tools make work harder instead of easier.</h2>
             </header>
             <div className={styles.challengeGrid}>
               <article className={styles.challengeCard}>
                 <span className="eyebrow">What businesses run into</span>
-                <h3>It should be easier to trust and manage your website.</h3>
+                <h3>Your business should not have to work around its digital presence.</h3>
                 <ol>{challenges.map(([number, text]) => <li key={number}><span>{number}</span><strong>{text}</strong></li>)}</ol>
               </article>
               <article className={`${styles.challengeCard} ${styles.challengeResponse}`}>
                 <span className="eyebrow brand-accent">The SihleB approach</span>
-                <h3>A considered build, with a team behind it.</h3>
+                <h3>The right solution, implemented and supported.</h3>
                 <ol>{studioResponses.map(([number, text]) => <li key={number}><span>{number}</span><strong>{text}</strong></li>)}</ol>
               </article>
             </div>
@@ -98,15 +110,17 @@ export default function HomePage() {
         <section className={`section-pad ${styles.industrySection}`} aria-labelledby="industry-title">
           <div className="wrap">
             <div className={styles.industryIntro}>
-              <div><span className="eyebrow">Who we work with</span><h2 id="industry-title" className="section-title font-serif">Websites for service businesses across South Africa.</h2></div>
+              <div><span className="eyebrow">Who we work with</span><h2 id="industry-title" className="section-title font-serif">Digital support for established South African businesses.</h2></div>
               <div>
-                <p className={styles.industryCopy}>SihleB works with established businesses that need a professional website, a clear scope and support after launch—from local services to specialist teams.</p>
+                <p className={styles.industryCopy}>SihleB works with owner-run businesses that need a professional, dependable presence and practical help as their customer communication and operations evolve.</p>
                 <ul className={styles.industryTags}>
-                  <li>Trades</li>
+                  <li>Trades &amp; Technical Services</li>
                   <li>Health &amp; Wellness</li>
+                  <li>Travel &amp; Tourism</li>
                   <li>Professional Services</li>
-                  <li>Local Services</li>
-                  <li>Simple Hospitality</li>
+                  <li>Local &amp; Business Services</li>
+                  <li>Hospitality</li>
+                  <li>Manufacturing &amp; Industrial</li>
                 </ul>
                 <div className={styles.industryLinks}>
                   <Link href="/industries/beauty-wellness" className="line-link">Beauty and wellness planning <ArrowUpRight size={14} aria-hidden="true" /></Link>
@@ -133,7 +147,7 @@ export default function HomePage() {
                 What Our Clients Say
               </h2>
               <p>
-                Real feedback from customers who have worked with SihleB Digital Studio.
+                Real feedback from businesses that have experienced working with SihleB Digital Studio.
               </p>
             </div>
             <TrustindexWidget />
@@ -144,6 +158,10 @@ export default function HomePage() {
           <div className="wrap">
             <div className="section-heading">
               <div><span className="eyebrow">Managed website plans</span><h2 id="managed-plans-title" className="section-title font-serif">A professional website, looked after over time.</h2></div>
+            </div>
+            <div className={styles.managedPlanReassurance}>
+              <strong>No contracts. No commitments.</strong>
+              <p>{"Cancel anytime — you stay because you love your site, not because you're locked in."}</p>
             </div>
             <div className={`managed-plan-cards ${styles.homePlanCards}`}>
               <article className={`pricing-card managed-plan-card managed-plan-featured ${styles.essentialCard}`}>
@@ -163,6 +181,7 @@ export default function HomePage() {
               </article>
             </div>
             <p className={styles.planAvailability}>Launch and Growth are available monthly with scope agreed; Signature is custom. <Link href="/express" className="line-link">Compare managed plans</Link></p>
+            <p className={styles.onceOffLink}><Link href="/project-estimator" className="line-link">Get an Instant Estimate <ArrowUpRight size={13} aria-hidden="true" /></Link></p>
             <p className={styles.onceOffLink}><Link href="/pricing" className="line-link">Prefer a conventional once-off project? See website packages.</Link></p>
           </div>
         </section>
@@ -170,8 +189,8 @@ export default function HomePage() {
         <section className={`section-pad ${styles.processSection}`} aria-labelledby="process-title">
           <div className="wrap">
             <div className={styles.processIntro}>
-              <div><span className="eyebrow brand-accent">A clear process</span><h2 id="process-title" className="section-title font-serif">From an agreed plan to a website that’s looked after.</h2></div>
-              <p>Content, scope and responsibilities are confirmed before the build begins.</p>
+              <div><span className="eyebrow brand-accent">A clear process</span><h2 id="process-title" className="section-title font-serif">From a business challenge to an agreed, supported solution.</h2></div>
+              <p>Requirements, scope and responsibilities are confirmed before implementation begins.</p>
             </div>
             <ol className={styles.processSteps}>
               {processSteps.map(([number, title, description]) => <li key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></li>)}
@@ -198,7 +217,7 @@ export default function HomePage() {
             <div>
               <span className="eyebrow">Essential is the recommended starting point · R950/month</span>
               <h2 id="final-conversion-title">Ready to give your business a more professional online presence?</h2>
-              <p>Explore managed website plans for a custom-built website, hosting and ongoing care—with scope and responsibilities agreed before work begins.</p>
+              <p>Explore managed plans for a professional digital presence, hosting and ongoing care—or discuss a separately scoped solution for more substantial business requirements.</p>
             </div>
             <Link href="/express" className="btn">Explore Managed Website Plans <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>

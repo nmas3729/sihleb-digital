@@ -1,5 +1,15 @@
 # Google Indexing Readiness Audit
 
+## Current follow-up — 2026-12-24
+
+The audit below is a historical record of an earlier source/build state; its old route counts and environment observations are not current. A follow-up against the current local production build verified 50 unique, indexable sitemap URLs; unique titles and descriptions; route-specific canonicals; valid JSON-LD; and 46 discovered internal page paths without 4xx/5xx responses. The project estimator is now in the sitemap, and the excluded `/portal-preview` page has its own canonical plus `noindex, nofollow`.
+
+The production canonical origin is fixed to the repository's declared `https://sihleb.co.za` origin. Non-production HTML/page requests matched by the proxy receive `X-Robots-Tag: noindex, nofollow`; static Next.js assets, `robots.txt` and `sitemap.xml` remain available. Local Host-header checks confirmed this behavior without accessing the actual test or production domains. Organization structured data now describes SihleB Digital Studio as a division of NMAS Innovations (Pty) Ltd. The homepage title is unique, and the About image has a responsive `sizes` hint.
+
+Local checks passed: `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test:contact` (69 tests), `pnpm build`, and `git diff --check`. No `.env` file or staging/production infrastructure was inspected. Outbound destinations were not directly probed; the homepage's client-loaded Trustindex widget made browser-generated requests to its provider and Google profile-image hosts, and some profile images were blocked by the local browser. The deployment redirect target still depends on `NEXT_PUBLIC_SITE_URL`; the local forwarded-HTTP response pointed to a local origin, so the owner must verify production/staging redirect values and ensure the ingress preserves the original `Host` header before live acceptance.
+
+The prior content-quality recommendations remain open: `/free-website-audit` and `/web-development-johannesburg` are short indexable pages with potentially overlapping intent. They were not rewritten, removed, or redirected without owner approval and search/backlink data.
+
 ## Executive verdict: PASS WITH CONDITIONS
 
 The local production build has a sound technical indexing baseline: its 49 sitemap entries resolve successfully, use the expected HTTPS canonical origin, and have unique titles and descriptions, a single H1, and standard social metadata. The robots and sitemap endpoints are valid, internal links tested in the local build resolve, and structured-data JSON parses.

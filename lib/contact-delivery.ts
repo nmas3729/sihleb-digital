@@ -25,6 +25,7 @@ function getEnquiryFields(enquiry: Enquiry): Array<[string, string]> {
     ['Business', enquiry.business || 'Not provided'],
     ['Email', enquiry.email],
     ['Phone', enquiry.phone || 'Not provided'],
+    ['Consent to contact', enquiry.consent ? 'Yes' : 'No'],
   ]
 
   if (enquiry.formType === 'contact') {
@@ -53,9 +54,9 @@ function formatEmail(enquiry: Enquiry) {
       heading: 'New website project enquiry',
     }
     : {
-      prefix: '🔵 [MANAGED WEBSITE PLAN ENQUIRY]',
+      prefix: '🟢 [MANAGED WEBSITE PLAN ENQUIRY]',
       badge: 'MANAGED WEBSITE PLAN ENQUIRY',
-      accent: '#0088FF',
+      accent: '#166534',
       heading: 'New SihleB Managed Website Plan enquiry',
     }
 

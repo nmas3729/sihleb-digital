@@ -210,8 +210,8 @@ export function IndustryIndexPage() {
       <JsonLd data={createBreadcrumbStructuredData(industryIndexBreadcrumbs)} />
       <PageIntro
         eyebrow="Website design / selected industries"
-        title="Website planning for businesses in selected industries."
-        description="Explore practical website considerations alongside relevant SihleB project previews. Portfolio links are not performance case studies, and the NMAS Innovations project is labelled as internal."
+        title="Digital planning for established South African businesses."
+        description="Explore practical customer, operational and technical challenges across the approved target industries. Relevant project previews are clearly labelled; the NMAS Innovations project is an internal example, not an external client case study."
         breadcrumbs={industryIndexBreadcrumbs}
       />
       <section className="section-pad">
@@ -237,7 +237,7 @@ export function IndustryIndexPage() {
           </div>
         </div>
       </section>
-      <CTA title="Have a website brief for your industry?" label="Discuss your project" />
+      <CTA title="Have a digital challenge in your industry?" label="Discuss the solution" />
     </main>
   )
 }
@@ -266,7 +266,7 @@ export function IndustryPage({ slug }: { slug: string }) {
     description: industry.description,
   })
   const audienceLabel = industry.slug === 'technology-ict'
-    ? 'technology or ICT'
+    ? 'technology or professional services'
     : industry.name.toLowerCase()
 
   return (
@@ -330,9 +330,9 @@ export function IndustryPage({ slug }: { slug: string }) {
         </div>
       </section>
       <CTA
-        title={`Planning a website for a ${audienceLabel} business?`}
-        label="Discuss your project"
-        href={`/contact?service=${encodeURIComponent('Website design or redesign')}`}
+        title={`Have a digital or operational challenge in ${audienceLabel}?`}
+        label="Discuss the problem"
+        href={`/contact?service=${encodeURIComponent('Not sure yet')}`}
       />
     </main>
   )

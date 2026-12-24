@@ -1,5 +1,6 @@
 import { domainToASCII } from 'node:url'
 import { managedPlanOptions } from './managed-plans.ts'
+import { customBudgetOptions, onceOffBudgetOptions } from './project-estimator.ts'
 
 export type ContactFormType = 'contact' | 'managed-plan'
 
@@ -9,6 +10,7 @@ type ContactEnquiry = {
   business: string
   email: string
   phone: string
+  consent: true
   service: string
   package: string
   budget: string
@@ -21,6 +23,7 @@ type ManagedPlanEnquiry = {
   business: string
   email: string
   phone: string
+  consent: true
   plan: string
 }
 
@@ -55,7 +58,15 @@ const contactServices = [
 ]
 
 const packages = ['Essential', 'Launch', 'Growth', 'Signature']
-const budgets = ['', 'Under R8,000', 'R8,000–R15,000', 'R15,000–R25,000', 'R25,000+', 'Not sure yet']
+const budgets = [
+  '',
+  'Under R8,000',
+  'R8,000–R15,000',
+  'R15,000–R25,000',
+  'R25,000+',
+  ...onceOffBudgetOptions,
+  ...customBudgetOptions,
+]
 const managedPlans = managedPlanOptions.map(({ value }) => value)
 const emailLocalPattern = /^[A-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Z0-9!#$%&'*+/=?^_`{|}~-]+)*$/i
 const emailDomainLabelPattern = /^[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?$/i
@@ -234,7 +245,7 @@ export function parseEnquiry(value: unknown): ParsedEnquiry {
     if (Object.keys(errors).length > 0) throw new ContactValidationError(errors)
 
     return {
-      enquiry: { formType, ...shared, service, package: packageName, budget, details },
+      enquiry: { formType, ...shared, consent: true, service, package: packageName, budget, details },
       turnstileToken,
     }
   }
@@ -255,7 +266,7 @@ export function parseEnquiry(value: unknown): ParsedEnquiry {
     if (Object.keys(errors).length > 0) throw new ContactValidationError(errors)
 
     return {
-      enquiry: { formType, ...shared, plan },
+      enquiry: { formType, ...shared, consent: true, plan },
       turnstileToken,
     }
   }

@@ -50,6 +50,44 @@
   margin-top: 24px;
 }
 
+.heroCtaGroup {
+  display: grid;
+  width: 100%;
+  max-width: 680px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.heroCtaOption {
+  min-width: 0;
+}
+
+.heroCtaOption :global(.btn) {
+  width: 100%;
+  min-height: 56px;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 14px;
+  text-align: left;
+}
+
+.heroEstimateCta:global(.btn) {
+  border-color: var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.heroEstimateCta:global(.btn):hover {
+  background: rgb(var(--color-accent-rgb) / 10%);
+}
+
+.heroCtaDescription {
+  margin: 8px 0 0;
+  color: rgb(var(--color-text-light-rgb) / 76%);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .heroRecommendation {
   display: flex;
   flex-wrap: wrap;
@@ -77,24 +115,10 @@
 
 .googleTrust img {
   display: block;
-  width: 76px;
+  width: 220px;
+  max-width: 100%;
   height: auto;
-}
-
-.googleTrustDetails {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.googleTrust strong {
-  color: var(--color-text-light);
-  font-weight: 700;
-}
-
-.googleTrust:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 5px;
+  border-radius: 8px;
 }
 
 .heroWorkLink {
@@ -103,8 +127,33 @@
   font-size: 13px;
 }
 
+.managedPlanReassurance {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  border-top: 1px solid rgb(var(--color-primary-rgb) / 15%);
+  border-bottom: 1px solid rgb(var(--color-primary-rgb) / 15%);
+  padding: 14px 0;
+}
+
+.managedPlanReassurance strong {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+  font-size: 14px;
+}
+
+.managedPlanReassurance p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: right;
+}
+
 .homePlanCards {
-  margin-top: 30px;
+  margin-top: 16px;
 }
 
 .essentialCard {
@@ -157,6 +206,7 @@
 
 .experience {
   width: 100%;
+  height: 526px;
   max-width: 570px;
   justify-self: end;
   border: 1px solid rgb(var(--color-text-light-rgb) / 20%);
@@ -224,7 +274,7 @@
   transition: background-color .18s ease, color .18s ease;
 }
 
-.viewControls button[aria-pressed='true'] {
+.viewControls button[aria-selected='true'] {
   background: var(--color-accent);
   color: var(--color-primary);
 }
@@ -236,6 +286,8 @@
 
 .experiencePanel {
   min-height: 300px;
+  height: 400px;
+  overflow: hidden;
   padding: 22px 18px 16px;
 }
 
@@ -283,11 +335,11 @@
 .journeySteps li {
   position: relative;
   display: flex;
-  min-height: 114px;
+  min-height: 110px;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 7px;
   border: 1px solid rgb(var(--color-text-light-rgb) / 15%);
   background: rgb(var(--color-text-light-rgb) / 4%);
   padding: 12px 10px;
@@ -320,10 +372,22 @@
   line-height: 1.35;
 }
 
-.journeySteps li > span:last-child {
+.stepContent {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.stepContent > span {
   color: rgb(var(--color-text-light-rgb) / 64%);
   font-size: 9px;
   line-height: 1.45;
+}
+
+.stepContent small {
+  color: rgb(var(--color-text-light-rgb) / 72%);
+  font-size: 8px;
+  line-height: 1.4;
 }
 
 .journeyNote {
@@ -344,6 +408,7 @@
 
 .engineeringFeatures li {
   display: flex;
+  min-height: 86px;
   align-items: flex-start;
   gap: 9px;
   min-width: 0;
@@ -411,6 +476,26 @@
   font-weight: 600;
   line-height: 1.55;
   letter-spacing: -.025em;
+}
+
+.outcomeGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outcomeGrid li {
+  border: 1px solid rgb(var(--color-primary-rgb) / 12%);
+  background: rgb(var(--color-text-light-rgb) / 48%);
+  padding: 12px 10px;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .serviceFlow {
@@ -972,13 +1057,20 @@
 
 .finalLinks a:hover { color: var(--color-accent); }
 
+@media (min-width: 1101px) and (max-width: 1440px) {
+  .experience { height: 604px; }
+  .experiencePanel { height: 478px; }
+}
+
 @media (max-width: 1440px) {
   .journeySteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journeySteps li:not(:last-child)::after { display: none; }
 }
 
 @media (max-width: 1100px) {
+  .outcomeGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .heroCopy h1 { font-size: clamp(3rem, 7.5vw, 5.2rem); }
+  .experience { height: 526px; }
   .experiencePanel { min-height: 330px; }
   .journeySteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journeySteps li:not(:last-child)::after { display: none; }
@@ -989,16 +1081,18 @@
 }
 
 @media (max-width: 760px) {
+  .outcomeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .heroCopy { padding-block: 10px 0; }
   .heroCopy h1 { font-size: clamp(2.75rem, 12vw, 4.2rem); }
-  .experience { justify-self: stretch; }
+  .heroCtaGroup { grid-template-columns: minmax(0, 1fr); }
+  .experience { height: 620px; justify-self: stretch; }
   .experienceTop { align-items: flex-start; flex-direction: column; }
   .viewControls { width: 100%; justify-content: stretch; }
   .viewControls button { flex: 1; padding-inline: 8px; }
-  .experiencePanel { min-height: 0; }
+  .experiencePanel { min-height: 0; height: auto; }
   .journeySteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journeySteps li:not(:last-child)::after { display: none; }
-  .engineeringFeatures { grid-template-columns: 1fr; }
+  .engineeringFeatures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .systemIntro,
   .industryIntro { grid-template-columns: 1fr; gap: 22px; }
   .serviceFlow { grid-template-columns: 1fr; margin-top: 22px; }

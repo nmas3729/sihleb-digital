@@ -428,20 +428,20 @@ export const industryPages: IndustryPageContent[] = [
   {
     slug: 'solar-energy',
     name: 'Solar and energy',
-    h1: 'Website design for solar and energy businesses',
-    description: 'Website design for solar, inverter, repair and energy businesses, with selected SihleB client website previews.',
-    serviceType: 'Website design and development for solar and energy businesses',
-    intro: 'Solar, inverter and energy businesses often need to explain products, services, installation or repair arrangements and the areas they cover. SihleB plans websites around the verified offer and agreed project scope; the linked portfolio entries are previews, not performance case studies.',
+    h1: 'Digital solutions for solar and technical service businesses',
+    description: 'Improve service presentation, enquiries, quotations, scheduling and customer follow-up for solar, inverter, repair and energy businesses.',
+    serviceType: 'Digital solutions for solar and technical service businesses',
+    intro: 'Solar, inverter and technical service businesses often manage inspections, quotations, site visits, repairs and customer follow-up across several channels. SihleB can improve the customer-facing explanation and the operational process around it, without assuming every business needs the same system.',
     projectSlugs: ['spot-inverter-repairs', 'eclipse-power-energy'],
     sections: [
       {
-        heading: 'Make technical services easier to understand',
-        paragraphs: ['Visitors should be able to distinguish what a business supplies from the work it performs and what happens after an enquiry. Use clear service descriptions, practical questions and accurate coverage details rather than assuming every visitor understands technical terminology.'],
-        list: ['Separate product, installation, maintenance and repair information where applicable.', 'Explain how customers can request an assessment or quote.', 'State service coverage and any important eligibility or availability details.'],
+        heading: 'Make service information and enquiry handling clearer',
+        paragraphs: ['Customers need to understand whether they need a product, assessment, repair or installation, and what information helps the business respond. A clear online presence can establish trust while structured enquiry, quotation and follow-up workflows reduce manual coordination.'],
+        list: ['Separate product, installation, maintenance and repair information.', 'Capture site location, equipment details and the preferred next step.', 'Connect accepted quotations to scheduling and job-management processes where required.'],
       },
       {
-        heading: 'Keep claims tied to the business',
-        paragraphs: ['Equipment, warranties, certifications, savings estimates and installation outcomes should be included only when the business can verify and maintain them. The project pages linked below identify the existing client website destinations; they do not publish unverified results or imply that every capability is included in a SihleB build.'],
+        heading: 'Choose the right solution for the operation',
+        paragraphs: ['SihleB can scope a professional website, a structured quotation workflow, scheduling and notification integrations or a custom job-management process. Advanced functionality is considered separately and should match the work the business actually performs.'],
       },
     ],
     faqs: [
@@ -452,16 +452,16 @@ export const industryPages: IndustryPageContent[] = [
   {
     slug: 'travel-tourism',
     name: 'Travel and tourism',
-    h1: 'Website design for travel and tourism businesses',
-    description: 'Website design for travel and tourism businesses, with a link to the existing Travel Class SA client website.',
-    serviceType: 'Website design and development for travel and tourism businesses',
-    intro: 'Travel businesses can use a website to help people understand destinations, trip options, inclusions and how to ask about availability. SihleB can plan and build the agreed pages around that information; the related portfolio entry is a website preview, not a claim about bookings or business results.',
+    h1: 'Digital solutions for travel and tourism businesses',
+    description: 'Improve travel enquiries, quotations, bookings, availability, reservations and customer communication.',
+    serviceType: 'Digital solutions for travel and tourism businesses',
+    intro: 'Travel businesses need customers to understand destinations, trip options and enquiry requirements before availability or reservations can be managed. SihleB can improve the customer-facing journey and the operational process behind it, including quotations, bookings and supplier or payment integrations where agreed. The related portfolio entry is a website preview, not a claim about booking or sales results.',
     projectSlugs: ['travel-class-sa'],
     sections: [
       {
-        heading: 'Give visitors enough detail to make an informed enquiry',
-        paragraphs: ['Useful trip information can include the destination, dates or duration, inclusions, exclusions and what happens after a traveller submits an enquiry. The exact content depends on the business and should be checked by its team before launch.'],
-        list: ['Organise trips or services so visitors can compare relevant options.', 'Make enquiry or booking steps clear without implying live availability if none is connected.', 'Keep travel terms, contact details and supplied imagery accurate.'],
+        heading: 'Give customers enough detail to make an informed enquiry',
+        paragraphs: ['Useful travel information can include the destination, dates or duration, inclusions, exclusions and the details needed for a quotation. It should lead into a clear customer process rather than pretend that every booking or availability rule is connected.'],
+        list: ['Organise trips and enquiries around real customer choices.', 'Scope booking, availability or reservation functionality according to the operation.', 'Keep travel terms, contact details and customer communication accurate.'],
       },
       {
         heading: 'Plan the journey before choosing features',
@@ -476,16 +476,16 @@ export const industryPages: IndustryPageContent[] = [
   {
     slug: 'manufacturing',
     name: 'Manufacturing',
-    h1: 'Website design for manufacturing businesses',
-    description: 'Website design for manufacturing businesses, with a link to the existing Armstrong SVT client website.',
-    serviceType: 'Website design and development for manufacturing businesses',
-    intro: 'Manufacturers and industrial suppliers can use a website to explain product ranges, capabilities, sectors served and how to request specifications or a quotation. SihleB structures this information to the approved brief. Armstrong SVT is linked as an existing client website preview; no unverified project features or outcomes are claimed.',
+    h1: 'Digital solutions for manufacturing and industrial businesses',
+    description: 'Present products and capabilities while improving quotations, technical enquiries and operational integrations.',
+    serviceType: 'Digital solutions for manufacturing and industrial businesses',
+    intro: 'Manufacturers and industrial suppliers need customers to understand products, capabilities and technical requirements before a quotation or project discussion. SihleB can improve this customer-facing information and scope operational workflows or integrations behind it. Armstrong SVT is linked as an existing client website preview; no unverified project features or outcomes are claimed.',
     projectSlugs: ['armstrong-svt'],
     sections: [
       {
-        heading: 'Organise product and capability information',
-        paragraphs: ['Customers may need to understand what is made or supplied, how products differ and what information to provide before a discussion. Clear navigation and accurate product descriptions can make that research easier.'],
-        list: ['Group products or capabilities in a way that reflects the real catalogue.', 'Provide current specifications or downloadable documents only when approved.', 'Use a clear route for technical questions and quote requests.'],
+        heading: 'Organise product, capability and quotation information',
+        paragraphs: ['Customers may need to compare products, supply technical requirements and prepare for a quotation. Clear information and structured enquiry handling can reduce repeated questions and incomplete requests.'],
+        list: ['Group products or capabilities around real customer needs.', 'Capture specifications, quantities and relevant project information.', 'Scope quotation, job or system integrations separately when required.'],
       },
       {
         heading: 'Treat technical and compliance claims carefully',
@@ -500,10 +500,10 @@ export const industryPages: IndustryPageContent[] = [
   {
     slug: 'mining-services',
     name: 'Mining services',
-    h1: 'Website design for mining services businesses',
-    description: 'Website design for mining services businesses, with a link to the existing Siko Mining Services client website.',
-    serviceType: 'Website design and development for mining services businesses',
-    intro: 'Mining suppliers and service businesses may need to present their capabilities, operating scope, sectors served and a practical route for procurement or project enquiries. SihleB can shape the website around confirmed information and agreed requirements. Siko Mining Services is linked as a client website preview, not as a performance case study.',
+    h1: 'Digital solutions for mining and industrial service businesses',
+    description: 'Present capabilities and coverage while improving quotations, procurement enquiries and operational coordination.',
+    serviceType: 'Digital solutions for mining and industrial service businesses',
+    intro: 'Mining suppliers and service businesses may need to present capabilities, operating scope, sectors served and practical procurement information. SihleB can improve customer understanding and scope quotations, enquiry management or operational integrations behind the website. Siko Mining Services is linked as a client website preview, not as a performance case study.',
     projectSlugs: ['siko-mining-services'],
     sections: [
       {
@@ -524,16 +524,16 @@ export const industryPages: IndustryPageContent[] = [
   {
     slug: 'beauty-wellness',
     name: 'Beauty and wellness',
-    h1: 'Website design for beauty and wellness businesses',
-    description: 'Website design for beauty and wellness businesses, with a link to the existing Lolly Beauty Bar client website.',
-    serviceType: 'Website design and development for beauty and wellness businesses',
-    intro: 'Beauty and wellness businesses can use a website to explain their services, help clients choose an appointment and make practical details easy to find. SihleB can design and build the agreed structure; Lolly Beauty Bar is linked as an existing client website preview, not as a results claim.',
+    h1: 'Digital solutions for health and wellness businesses',
+    description: 'Present professional services clearly and improve enquiries, appointment enquiries and booking workflows.',
+    serviceType: 'Digital solutions for health and wellness businesses',
+    intro: 'Health and wellness businesses need customers to understand services, availability and the appropriate next step. SihleB can improve professional presentation and scope enquiry or appointment workflows around the actual operation. This does not provide medical or healthcare compliance services. Lolly Beauty Bar is linked as an existing client website preview, not as a results claim.',
     projectSlugs: ['lolly-beauty-bar'],
     sections: [
       {
-        heading: 'Make services and appointment details easy to compare',
-        paragraphs: ['A clear service menu can help prospective clients understand what is offered and which option may fit their needs. Appointment availability, booking methods, prices and preparation instructions should be supplied and confirmed by the business.'],
-        list: ['Group treatments or services into a readable menu.', 'Explain how to enquire or book, including whether appointments are confirmed manually.', 'Keep location, hours and customer policies current.'],
+        heading: 'Make services and appointment information easy to compare',
+        paragraphs: ['A clear service menu can help prospective clients understand what is offered and which option may fit their needs. Appointment availability and booking methods should match the actual process, whether handled manually or through a scoped booking system.'],
+        list: ['Group treatments or services into a readable menu.', 'Capture the right enquiry or appointment information.', 'Keep availability, location, hours and customer policies accurate.'],
       },
       {
         heading: 'Use images and customer information responsibly',
@@ -548,10 +548,10 @@ export const industryPages: IndustryPageContent[] = [
   {
     slug: 'technology-ict',
     name: 'Technology and ICT',
-    h1: 'Website design for technology and ICT businesses',
-    description: 'Website design for technology businesses, with a clearly labelled NMAS Innovations internal project preview.',
-    serviceType: 'Website design and development for technology and ICT businesses',
-    intro: 'Technology businesses often need to explain a product or service that is not immediately familiar to customers. A useful site can introduce the problem, show how the offer works and make the next step clear. NMAS Innovations is an internal project preview, not an external client case study.',
+    h1: 'Digital solutions for technology and professional services',
+    description: 'Improve technical service presentation, enquiries, consultation workflows and operational integrations, with a clearly labelled NMAS Innovations internal project preview.',
+    serviceType: 'Digital solutions for technology and professional services',
+    intro: 'Technology and professional service businesses often need to explain unfamiliar capabilities, consultation requirements and suitable customer workflows. SihleB can improve clarity for prospective clients and scope systems for enquiries, scheduling or process integration. NMAS Innovations is an internal project preview, not an external client case study.',
     projectSlugs: ['nmas-innovations'],
     sections: [
       {

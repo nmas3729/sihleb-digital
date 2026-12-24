@@ -10,7 +10,7 @@ export function SiteFooter() {
           <Link href="/" className="footer-brand" aria-label="SihleB Digital Studio home">
             <Image src="/images/sihleb-about-logo.jpeg" alt="SihleB Digital Studio — Web Design + Hosting" width={200} height={200} loading="lazy" sizes="156px" />
           </Link>
-          <p>Professionally designed, custom-built and managed websites for South African businesses.</p>
+          <p>Custom digital solutions, dependable management and ongoing support for established South African businesses.</p>
           <p className="footer-identity">SihleB Digital Studio, a division of NMAS Innovations (Pty) Ltd (Reg. No. 2023/727067/07)</p>
         </div>
         <div className="footer-grid">

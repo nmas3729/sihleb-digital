@@ -1,35 +1,36 @@
 import type { Metadata } from 'next'
 
-import { SITE_URL } from './env'
-export { SITE_URL } from './env'
+import { DEFAULT_SITE_URL } from './env'
+
+export const SITE_URL = DEFAULT_SITE_URL
 
 export const SITE_NAME = 'SihleB Digital Studio'
-export const DEFAULT_DESCRIPTION = 'SihleB Digital Studio designs business websites, online stores and web applications, with hosting and support. Based in Gauteng, serving South Africa remotely.'
+export const DEFAULT_DESCRIPTION = 'SihleB Digital Studio helps established businesses solve practical digital and operational problems through custom solutions, automation, managed hosting and ongoing support.'
 export const SOCIAL_IMAGE_PATH = '/opengraph-image'
 
 export const staticPageMetadata = {
   about: {
-    title: 'About the Web Design Studio',
+    title: 'About the Digital Solutions Partner',
     description: 'Meet SihleB Digital Studio, a Gauteng-based web design and development studio working remotely with businesses throughout South Africa.',
   },
   services: {
-    title: 'Website Services in South Africa',
-    description: 'Explore website design, development, e-commerce, hosting, maintenance and business email services for South African businesses.',
+    title: 'Digital Solutions and Support in South Africa',
+    description: 'Explore custom development, automation, customer interaction, e-commerce, hosting and ongoing support for South African businesses.',
   },
   work: {
     title: 'Website Portfolio and Projects',
     description: 'See selected SihleB client projects and clearly labelled concept work across website design, development and e-commerce.',
   },
   pricing: {
-    title: 'Website Pricing in South Africa',
-    description: 'Compare SihleB website packages, starting prices and included scope for South African business website projects.',
+    title: 'Digital Solutions and Pricing in South Africa',
+    description: 'Compare managed website plans, once-off website packages and separately scoped custom business systems and automation.',
   },
   express: {
     title: 'Managed Website Plans in South Africa',
     description: 'SihleB managed website plans include hosting, Website Care and ongoing support for South African businesses.',
   },
   contact: {
-    title: 'Contact the Studio',
+    title: 'Tell Us What Is Slowing Your Business Down',
     description: 'Start a website project conversation with SihleB Digital Studio. Share your requirements and receive a reply within one business day.',
   },
   faq: {
@@ -348,14 +349,21 @@ export const globalStructuredData = {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
-      legalName: 'NMAS INNOVATIONS (Pty) Ltd',
+      description: `${SITE_NAME} is a division of NMAS Innovations (Pty) Ltd. ${DEFAULT_DESCRIPTION}`,
+      parentOrganization: { '@id': `${SITE_URL}/#nmas-innovations` },
+      url: SITE_URL,
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#nmas-innovations`,
+      name: 'NMAS Innovations (Pty) Ltd',
+      legalName: 'NMAS Innovations (Pty) Ltd',
       identifier: {
         '@type': 'PropertyValue',
         propertyID: 'South African company registration number',
         value: '2023/727067/07',
       },
-      url: SITE_URL,
-      description: DEFAULT_DESCRIPTION,
+      url: 'https://nmas.co.za/',
       foundingDate: '2023',
     },
     {

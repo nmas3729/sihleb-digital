@@ -129,7 +129,7 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
 
   return (
     <>
-    <form className="enquiry-form" onSubmit={handleSubmit} onChange={handleFieldChange} onFocusCapture={handleFormFocus} aria-label="Project enquiry form">
+    <form className="enquiry-form contact-enquiry-form" onSubmit={handleSubmit} onChange={handleFieldChange} onFocusCapture={handleFormFocus} aria-label="Project enquiry form">
       <div className="form-fields">
         <label className="field">Full name<input name="name" autoComplete="name" required minLength={2} maxLength={100} placeholder="Your name" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined} />{fieldErrors.name && <span className="field-error" id="contact-name-error">{fieldErrors.name}</span>}</label>
         <label className="field">Business name<input name="business" autoComplete="organization" maxLength={120} placeholder="Your business" aria-invalid={Boolean(fieldErrors.business)} aria-describedby={fieldErrors.business ? 'contact-business-error' : undefined} />{fieldErrors.business && <span className="field-error" id="contact-business-error">{fieldErrors.business}</span>}</label>

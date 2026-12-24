@@ -1,0 +1,351 @@
+.estimatorSection {
+  --estimator-accent: #B45309;
+  --estimator-accent-rgb: 180 83 9;
+}
+
+.estimatorSection :global(.btn) {
+  border-color: var(--estimator-accent);
+  background: var(--estimator-accent);
+  color: #FFFFFF;
+}
+
+.estimatorSection :global(.btn:hover) {
+  transform: translateY(-2px);
+  border-color: #92400E;
+  background: #92400E;
+}
+
+.estimatorSection :global(.btn:active:not(:disabled)) {
+  transform: translateY(0);
+}
+
+.estimatorSection :global(.btn:focus-visible),
+.estimatorSection :global(.line-link:focus-visible) {
+  outline: 3px solid var(--estimator-accent);
+  outline-offset: 4px;
+}
+
+.estimatorSection :global(.btn:disabled) {
+  transform: none;
+  border-color: #D6A27D;
+  background: #FBF1E8;
+  color: #68401F;
+  cursor: not-allowed;
+}
+
+.estimatorSection :global(.field input:hover:not([aria-invalid="true"])),
+.estimatorSection :global(.field select:hover:not([aria-invalid="true"])),
+.estimatorSection :global(.field textarea:hover:not([aria-invalid="true"])) {
+  border-color: var(--estimator-accent);
+}
+
+.estimatorSection :global(.field input:focus:not([aria-invalid="true"])),
+.estimatorSection :global(.field select:focus:not([aria-invalid="true"])),
+.estimatorSection :global(.field textarea:focus:not([aria-invalid="true"])) {
+  border-color: var(--estimator-accent);
+  box-shadow: 0 0 0 2px rgb(var(--estimator-accent-rgb) / 24%);
+}
+
+.estimatorLayout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 760px);
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.progressRail {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+  border-left: 2px solid var(--estimator-accent);
+  padding: 4px 0 4px 18px;
+}
+
+.progressRail strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.progressRail progress {
+  width: 100%;
+  height: 7px;
+  margin-top: 18px;
+  accent-color: var(--estimator-accent);
+}
+
+.progressRail p {
+  margin-top: 14px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.estimatorCard {
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: clamp(22px, 4vw, 36px);
+}
+
+.stepPanel {
+  min-height: 430px;
+}
+
+.stepPanel h2 {
+  margin: 10px 0 22px;
+  color: var(--primary);
+  font-size: clamp(26px, 4vw, 38px);
+  letter-spacing: -.04em;
+  line-height: 1.08;
+}
+
+.optionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.optionCard,
+.problemOption,
+.budgetOption,
+.checkOption {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--background);
+  cursor: pointer;
+}
+
+.optionCard {
+  min-height: 145px;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px;
+}
+
+.optionCard input,
+.problemOption input,
+.budgetOption input,
+.checkOption input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  accent-color: var(--estimator-accent);
+}
+
+.optionCard strong {
+  color: var(--primary);
+  font-size: 15px;
+}
+
+.optionCard span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.optionSelected {
+  border-color: var(--estimator-accent);
+  box-shadow: inset 0 0 0 1px var(--estimator-accent);
+  background: rgb(var(--estimator-accent-rgb) / 12%);
+}
+
+.optionCard:active,
+.problemOption:active,
+.budgetOption:active,
+.checkOption:active {
+  border-color: var(--estimator-accent);
+  background: rgb(var(--estimator-accent-rgb) / 20%);
+}
+
+.optionCard input:focus-visible,
+.problemOption input:focus-visible,
+.budgetOption input:focus-visible,
+.checkOption input:focus-visible {
+  outline: 3px solid var(--estimator-accent);
+  outline-offset: 3px;
+}
+
+.problemGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.problemOption {
+  min-height: 54px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: var(--foreground);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.compactChoices,
+.requirementGrid,
+.budgetGrid,
+.timingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.compactChoices .optionCard {
+  min-height: 82px;
+}
+
+.requirementGrid,
+.budgetGrid,
+.timingGrid {
+  align-items: stretch;
+}
+
+.checkOption {
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: var(--foreground);
+  font-size: 12px;
+}
+
+.budgetOption {
+  min-height: 58px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: var(--foreground);
+  font-size: 12px;
+}
+
+.managedBudget {
+  display: grid;
+  gap: 16px;
+}
+
+.managedBudget > p {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.priceBreakdown,
+.resultBreakdown {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.priceBreakdown div,
+.resultBreakdown div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.priceBreakdown strong,
+.resultBreakdown strong {
+  color: var(--primary);
+  font-size: 18px;
+  text-align: right;
+}
+
+.disclaimerText {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.noLockIn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-left: 3px solid var(--estimator-accent);
+  padding: 10px 14px;
+  background: rgb(var(--estimator-accent-rgb) / 10%);
+}
+
+.noLockIn strong {
+  color: var(--primary);
+}
+
+.noLockIn span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+.controls button {
+  min-height: 44px;
+}
+
+.resultCard {
+  max-width: 760px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: clamp(24px, 5vw, 48px);
+  text-align: center;
+}
+
+.resultCard h2 {
+  margin: 10px 0;
+  color: var(--primary);
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.resultCard p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: var(--muted-foreground);
+  line-height: 1.7;
+}
+
+.resultIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--estimator-accent);
+  color: #FFFFFF;
+}
+
+@media (max-width: 760px) {
+  .estimatorLayout { grid-template-columns: 1fr; gap: 16px; }
+  .progressRail { position: static; }
+  .optionGrid,
+  .problemGrid,
+  .compactChoices,
+  .requirementGrid,
+  .budgetGrid,
+  .timingGrid { grid-template-columns: 1fr; }
+  .optionCard { min-height: 112px; }
+  .stepPanel { min-height: 0; }
+  .priceBreakdown div,
+  .resultBreakdown div { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .priceBreakdown strong,
+  .resultBreakdown strong { text-align: left; }
+  .controls { align-items: stretch; flex-direction: column-reverse; }
+  .controls button { width: 100%; justify-content: center; }
+}
