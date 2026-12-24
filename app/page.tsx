@@ -50,7 +50,7 @@ export default function HomePage() {
       <JsonLd data={homeServiceStructuredData} />
       <Script
         id="trustindex-loader"
-        src="https://cdn.trustindex.io/loader.js"
+        src="https://cdn.trustindex.io/loader.js?1d2fb2088b7237216c76218701b"
         strategy="afterInteractive"
       />
       <main>
