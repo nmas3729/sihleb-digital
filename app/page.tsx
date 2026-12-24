@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import Script from 'next/script'
 import { HomepageBento, HomepageExperience } from '@/components/homepage-experience'
 import { ProjectShowcase } from '@/components/project-showcase'
+import TrustindexWidget from '@/components/trustindex-widget'
 import { JsonLd } from '@/components/json-ld'
 import { homepageProjects } from '@/lib/site-content'
 import styles from '@/components/homepage-experience.module.css'
@@ -48,11 +48,6 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeServiceStructuredData} />
-      <Script
-        id="trustindex-loader"
-        src="https://cdn.trustindex.io/loader.js?1d2fb2088b7237216c76218701b"
-        strategy="afterInteractive"
-      />
       <main>
         <section className={`dark-section hero-section ${styles.heroAtmosphere}`}>
           <div className="wrap hero-layout">
@@ -141,9 +136,7 @@ export default function HomePage() {
                 Real feedback from customers who have worked with SihleB Digital Studio.
               </p>
             </div>
-            <div className="trustindex-widget"
-              data-src="https://cdn.trustindex.io/loader.js?1d2fb2088b7237216c76218701b"
-            />
+            <TrustindexWidget />
           </div>
         </section>
 
