@@ -365,7 +365,7 @@ export function ProjectEstimator() {
             {effectivePath === 'custom' && budget !== 'Below R20,000' && <p className={styles.disclaimerText}>{estimatorDisclaimers.custom}</p>}
             <p className={styles.disclaimerText}>{estimatorDisclaimers.general}</p>
             {effectivePath === 'managed' && <p className={styles.disclaimerText}>{estimatorDisclaimers.managed}</p>}
-            {turnstileSiteKey ? <Turnstile ref={turnstileRef} siteKey={turnstileSiteKey} aria-label="Spam protection security check" options={{ action: 'project-estimator' }} onSuccess={setTurnstileToken} onExpire={() => setTurnstileToken('')} onError={handleTurnstileError} /> : <p className="form-note">The security check is not configured. Submission will be unavailable until it is configured.</p>}
+            {turnstileSiteKey ? <Turnstile ref={turnstileRef} siteKey={turnstileSiteKey} aria-label="Spam protection security check" options={{ action: 'contact' }} onSuccess={setTurnstileToken} onExpire={() => setTurnstileToken('')} onError={handleTurnstileError} /> : <p className="form-note">The security check is not configured. Submission will be unavailable until it is configured.</p>}
             {error && <p className="field-error" role="alert">{error}</p>}
             <button className="btn" type="submit" disabled={submitting || !turnstileSiteKey}><Send size={15} aria-hidden="true" />{submitting ? 'Sending…' : 'Request My Detailed Quotation'}</button>
             <p className="form-note">Submitting an estimate request does not commit you to purchasing or require payment.</p>
