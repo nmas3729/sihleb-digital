@@ -14,7 +14,7 @@ export default function TrustindexWidget() {
     container.innerHTML = ''
 
     const script = document.createElement('script')
-    script.src = 'https://cdn.trustindex.io/loader.js?27d8039888094902a4564f96a7e'
+    script.src = 'https://cdn.trustindex.io/loader.js?46e82478833b610a2706eaa480e'
     script.async = true
     script.defer = true
 

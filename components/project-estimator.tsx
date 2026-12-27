@@ -269,8 +269,8 @@ export function ProjectEstimator() {
       <aside className={styles.progressRail} aria-label="Estimator progress">
         <span className="eyebrow">Indicative investment</span>
         <strong>{step <= 7 ? `Step ${step} of 7` : 'Your estimate'}</strong>
-        <progress value={progress} max="100" aria-label="Estimator progress" />
         <p>This tool provides an initial indication, not a final quotation.</p>
+        <progress value={progress} max="100" aria-label="Estimator progress" />
       </aside>
 
       <div className={styles.estimatorCard}>
