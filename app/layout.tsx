@@ -10,6 +10,20 @@ import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_IMAGE_PATH, globalStru
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
+const openingHoursSpecification = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((day) => ({
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: `https://schema.org/${day}`,
+  opens: '09:00',
+  closes: '17:00',
+}))
+const layoutStructuredData = {
+  ...globalStructuredData,
+  '@graph': globalStructuredData['@graph'].map((item) =>
+    item['@type'] === 'Organization' && item.name === SITE_NAME
+      ? { ...item, openingHoursSpecification }
+      : item,
+  ),
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,5 +51,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#071A23' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-ZA" className="bg-background" data-scroll-behavior="smooth"><body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}><a className="skip-link" href="#main-content">Skip to main content</a><JsonLd data={globalStructuredData} /><SiteHeader /><div id="main-content" tabIndex={-1}>{children}</div><AnalyticsConsent /><SiteFooter /><FloatingWhatsApp /></body></html>
+  return <html lang="en-ZA" className="bg-background" data-scroll-behavior="smooth"><body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}><a className="skip-link" href="#main-content">Skip to main content</a><JsonLd data={layoutStructuredData} /><SiteHeader /><div id="main-content" tabIndex={-1}>{children}</div><AnalyticsConsent /><SiteFooter /><FloatingWhatsApp /></body></html>
 }

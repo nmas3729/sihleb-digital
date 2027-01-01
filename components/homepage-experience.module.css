@@ -157,6 +157,9 @@
 }
 
 .essentialCard {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   border-color: var(--color-accent);
   background: linear-gradient(145deg, rgb(var(--color-accent-rgb) / 9%), var(--color-background) 48%);
 }
@@ -180,6 +183,9 @@
 }
 
 .expressCard {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   border-color: rgb(var(--color-primary-rgb) / 18%);
   background: rgb(var(--color-text-light-rgb) / 48%);
 }

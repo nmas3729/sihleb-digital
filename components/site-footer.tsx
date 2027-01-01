@@ -24,6 +24,7 @@ export function SiteFooter() {
         <div className="footer-meta">
           <span className="copyright">© {new Date().getFullYear()} SihleB Digital Studio</span>
           <span className="location">Based in Gauteng · Serving businesses across South Africa</span>
+          <span className="location">Hours: Monday to Friday, 09:00–17:00 (SAST)</span>
         </div>
         <div className="cookie-wrapper">
           <CookieSettingsButton />
