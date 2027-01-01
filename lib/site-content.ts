@@ -66,7 +66,7 @@ export const localProjects: LocalProject[] = [
     category: 'Client website',
     desktopPreview: '/images/work/siko-mining-services-desktop.webp',
     mobilePreview: '/images/work/siko-mining-services-mobile.webp',
-    description: 'Website preview for Siko Mining Services.',
+    description: 'Presents mining services and sector credentials in a clear, mobile-ready route to enquiries.',
     projectType: 'client',
     destination: 'https://sikomining.co.za/',
   },
@@ -76,7 +76,7 @@ export const localProjects: LocalProject[] = [
     category: 'Internal project',
     desktopPreview: '/images/work/nmas-innovations-desktop.webp',
     mobilePreview: '/images/work/nmas-innovations-mobile.webp',
-    description: 'Internal website preview for NMAS Innovations.',
+    description: 'Presents ICT hardware, software licensing and procurement services with clear quote routes.',
     projectType: 'internal',
     destination: 'https://nmas.co.za/',
   },
@@ -293,7 +293,7 @@ export const localInsights: LocalInsight[] = [
         paragraphs: [
           'A custom build can suit a business with several services, different audiences or specific requirements for how visitors find information and enquire. Pages and layouts are planned around the content and business priorities rather than a fixed structure.',
           'It can also suit projects that need custom enquiry handling, analytics and lead tracking, e-commerce or third-party API integrations. These features need to be included in the agreed scope; “custom” does not mean every idea is included without limit.',
-          'SihleB’s studio packages are designed and built from scratch. Their starting prices range from R7,700 for Essential to R32,000+ for Signature, with Launch at R13,700 and Growth at R18,500. The right tier depends on the agreed page count, layouts, functionality and strategic work.',
+          'SihleB’s studio packages are designed and built from scratch. Their starting prices range from R8,890 for Essential to R32,000+ for Signature, with Launch at R14,780 and Growth at R18,500. The right tier depends on the agreed outcomes, customer actions, functionality and strategic work.',
         ],
       },
       {
@@ -315,7 +315,7 @@ export const localInsights: LocalInsight[] = [
       {
         paragraphs: [
           'Website prices are difficult to compare when the scope is unclear. One quote may cover a few pages and a simple enquiry form. Another may include more content, custom integrations or e-commerce. Page count matters, but it does not describe the whole project.',
-          'At SihleB Digital Studio, the published starting points are R7,700 for Essential, R13,700 for Launch, R18,500 for Growth, and R32,000+ for Signature. They are different levels of scope, not four names for the same deliverable.',
+          'At SihleB Digital Studio, the published starting points are R8,890 for Essential, R14,780 for Launch, R18,500 for Growth, and R32,000+ for Signature. They are different levels of scope, not four names for the same deliverable.',
         ],
       },
       {
@@ -333,9 +333,9 @@ export const localInsights: LocalInsight[] = [
           'These packages have different page limits, functionality and levels of strategic work:',
         ],
         list: [
-          'Essential — R7,700: up to three pages, custom design, a mobile-ready layout and WhatsApp plus direct email links.',
-          'Launch — R13,700: up to five pages, custom page layouts, foundational SEO and a custom API-connected enquiry form with WhatsApp.',
-          'Growth — R18,500: up to ten pages, conversion-focused structure, analytics and lead tracking, speed tuning, and custom API enquiry forms.',
+          'Essential — R8,890: a clear custom-built online presence for a core offer, trust-building content and phone, email or WhatsApp enquiry capture.',
+          'Launch — R14,780: dedicated service positioning and structured quote or enquiry capture across a multi-service offer.',
+          'Growth — R18,500: expanded service architecture, lead qualification flows and connected enquiry handling for multi-service teams.',
           'Signature — R32,000+: project-specific UX planning, a custom design system, e-commerce or third-party API integrations and priority technical support. The final scope is agreed for the project.',
         ],
       },

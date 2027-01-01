@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { localProjects, type LocalProject } from '@/lib/site-content'
 
-export function ProjectShowcase({ limit, projects: selectedProjects }: { limit?: number; projects?: readonly LocalProject[] }) {
+export function ProjectShowcase({ limit, projects: selectedProjects, workLabels = false }: { limit?: number; projects?: readonly LocalProject[]; workLabels?: boolean }) {
   const projects = selectedProjects ?? (typeof limit === 'number' ? localProjects.slice(0, limit) : localProjects)
 
   return (
@@ -24,7 +24,7 @@ export function ProjectShowcase({ limit, projects: selectedProjects }: { limit?:
                     ? 'Parent company of SihleB Digital Studio'
                     : project.projectType === 'internal'
                       ? 'Internal project'
-                      : 'Client project'}
+                      : workLabels ? 'Live client' : 'Client project'}
                 </span>
                 <h2>{project.title}</h2>
                 <p className="project-category">{project.category}</p>

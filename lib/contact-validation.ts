@@ -60,10 +60,12 @@ const contactServices = [
 const packages = ['Essential', 'Launch', 'Growth', 'Signature']
 const budgets = [
   '',
-  'Under R8,000',
-  'R8,000–R15,000',
-  'R15,000–R25,000',
-  'R25,000+',
+  'Managed plan (R450–R950/month)',
+  'R8,890–R14,779',
+  'R14,780–R18,499',
+  'R18,500–R31,999',
+  'R32,000+',
+  'Not sure yet',
   ...onceOffBudgetOptions,
   ...customBudgetOptions,
 ]

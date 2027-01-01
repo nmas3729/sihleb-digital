@@ -9,17 +9,18 @@ export const estimatorManagedPlans = {
 } as const
 
 export const onceOffWebsitePackages = [
-  { name: 'Essential', price: 'R7,700', numericPrice: 7700, pages: 'Up to 3 pages', maxPages: 3 },
-  { name: 'Launch', price: 'R13,700', numericPrice: 13700, pages: 'Up to 5 pages', maxPages: 5 },
-  { name: 'Growth', price: 'R18,500', numericPrice: 18500, pages: 'Up to 10 pages', maxPages: 10 },
-  { name: 'Signature', price: 'R32,000+', numericPrice: 32000, pages: 'Scoped per project', maxPages: null },
+  { name: 'Essential', price: 'R8,890', numericPrice: 8890, scope: 'Core offer & enquiry capture', summary: 'A clear, custom-built online presence that explains your core offer, builds trust, and routes enquiries straight to phone, email, or WhatsApp.' },
+  { name: 'Launch', price: 'R14,780', numericPrice: 14780, scope: 'Dedicated multi-service structure', summary: 'Dedicated service positioning and structured quote or enquiry capture so buyers understand every offering and take action faster.' },
+  { name: 'Growth', price: 'R18,500', numericPrice: 18500, scope: 'Structured quote/booking intake', summary: 'Expanded service architecture, lead qualification flows, and connected enquiry handling built for multi-service teams.' },
+  { name: 'Signature', price: 'R32,000+', numericPrice: 32000, scope: 'Connected CRM/quoting/invoicing automation', summary: 'Bespoke web presence paired with connected CRM, quoting, invoicing, booking, or workflow automation scoped around your operations.' },
 ] as const
 
-export const onceOffBudgetOptions = ['Below R7,700', 'R7,700–R13,699', 'R13,700–R18,499', 'R18,500–R31,999', 'R32,000+', 'Not sure yet'] as const
+export const onceOffBudgetOptions = ['Below R8,890', 'R8,890–R14,779', 'R14,780–R18,499', 'R18,500–R31,999', 'R32,000+', 'Not sure yet'] as const
 export const customBudgetOptions = ['Below R20,000', 'R20,000–R34,999', 'R35,000–R59,999', 'R60,000–R99,999', 'R100,000 or more', 'Not sure yet'] as const
 
 export const estimatorDisclaimers = {
   general: 'This is an initial estimate, not a final quotation or contractual offer. Final pricing, inclusions, delivery requirements, third-party costs and any additional charges will be confirmed by SihleB after reviewing your requirements and agreeing on the project scope.',
   managed: 'Your monthly amount is based on the selected managed plan. Final plan suitability and any additional requirements will be confirmed by SihleB before activation.',
   custom: 'Your project meets our minimum custom-systems investment threshold. The estimated project range will be established after reviewing your requirements.',
+  onceOff: 'Once-off payment schedule: 30% deposit to confirm scope and start design and development; 40% milestone payment on review of the working staging build; 30% final balance prior to live launch and handover.',
 } as const

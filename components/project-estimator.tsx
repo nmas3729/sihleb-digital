@@ -6,13 +6,14 @@ import { ArrowLeft, ArrowRight, Check, Send } from 'lucide-react'
 import { submitContactEnquiry } from '@/app/actions/forms'
 import { isGenuineEmailDelivery } from '@/lib/enquiry-success'
 import { customBudgetOptions, estimatorDisclaimers, estimatorManagedPlans, onceOffBudgetOptions, onceOffWebsitePackages, type EstimatorPath } from '@/lib/project-estimator'
+import { createWhatsAppUrl } from '@/lib/whatsapp'
 import styles from './project-estimator.module.css'
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
 
 const pathOptions: Array<{ value: EstimatorPath; title: string; description: string }> = [
   { value: 'managed', title: 'Managed Website Plan', description: 'An ongoing professional presence with hosting, Website Care and support.' },
-  { value: 'once-off', title: 'Once-Off Website Project', description: 'A separately purchased website project with a confirmed page and feature scope.' },
+  { value: 'once-off', title: 'Once-Off Website Project', description: 'A separately purchased website project scoped around your business outcomes and customer actions.' },
   { value: 'custom', title: 'Business Systems & Automation', description: 'Custom applications, integrations and operational workflows for more substantial requirements.' },
   { value: 'unsure', title: 'I’m not sure', description: 'Help me identify the right route based on the problem and requirements.' },
 ]
@@ -49,11 +50,7 @@ export function ProjectEstimator() {
   const [teamSize, setTeamSize] = useState('')
   const [problem, setProblem] = useState('')
   const [problemDescription, setProblemDescription] = useState('')
-  const [pageCount, setPageCount] = useState('Up to 3 pages')
-  const [needsEcommerce, setNeedsEcommerce] = useState(false)
-  const [needsForms, setNeedsForms] = useState(false)
-  const [needsIntegrations, setNeedsIntegrations] = useState(false)
-  const [needsAdvanced, setNeedsAdvanced] = useState(false)
+  const [outcomeScope, setOutcomeScope] = useState('Core offer & enquiry capture')
   const [needsHosting, setNeedsHosting] = useState(false)
   const [currentProcess, setCurrentProcess] = useState('')
   const [tools, setTools] = useState('')
@@ -118,9 +115,9 @@ export function ProjectEstimator() {
   }
 
   function getOnceOffPackage() {
-    if (pageCount === '11–20 pages' || pageCount === 'More than 20 pages' || needsAdvanced) return onceOffWebsitePackages[3]
-    if (needsEcommerce || needsIntegrations || pageCount === '6–10 pages') return onceOffWebsitePackages[2]
-    if (pageCount === '4–5 pages' || needsForms) return onceOffWebsitePackages[1]
+    if (outcomeScope === 'Connected CRM/quoting/invoicing automation') return onceOffWebsitePackages[3]
+    if (outcomeScope === 'Structured quote/booking intake') return onceOffWebsitePackages[2]
+    if (outcomeScope === 'Dedicated multi-service structure') return onceOffWebsitePackages[1]
     return onceOffWebsitePackages[0]
   }
 
@@ -131,7 +128,7 @@ export function ProjectEstimator() {
     const informed = informationAvailable === 'Yes' && discussedInternally !== 'Not yet'
     if (effectivePath === 'managed') return ready && decisionMaker === 'Yes' ? 'Priority' : 'Potential'
     if (effectivePath === 'once-off') {
-      if (budget === 'Below R7,700') return 'Potential'
+      if (budget === 'Below R8,890') return 'Potential'
       if (ready && decisionMaker === 'Yes' && informed) return 'Priority'
       return 'Potential'
     }
@@ -152,8 +149,8 @@ export function ProjectEstimator() {
       return { title: `${plan.label}`, subtitle: 'Monthly subscription', price: `R${plan.monthly}/month`, deposit: plan.deposit }
     }
     if (effectivePath === 'once-off') {
-      if (budget === 'Below R7,700') return { title: 'Below the R7,700 once-off minimum', subtitle: 'An alternative may be more suitable', price: 'Consider Express or Essential Managed Website Plans, or discuss a smaller defined requirement.' }
-      return { title: onceOffPackage.name, subtitle: onceOffPackage.pages, price: onceOffPackage.price }
+      if (budget === 'Below R8,890') return { title: 'Below the R8,890 once-off minimum', subtitle: 'An alternative may be more suitable', price: 'Consider Express or Essential Managed Website Plans, or discuss a smaller defined requirement.' }
+      return { title: onceOffPackage.name, subtitle: onceOffPackage.scope, price: onceOffPackage.price }
     }
     if (budget === 'Below R20,000') {
       return { title: 'Below the R20,000 custom-systems threshold', subtitle: 'An alternative may be more suitable', price: 'Discuss a smaller scoped requirement or an alternative SihleB service.' }
@@ -190,7 +187,7 @@ export function ProjectEstimator() {
       `Trading: ${trading}`,
       `Problem: ${problem}`,
       `Problem description: ${problemDescription || 'Not provided'}`,
-      effectivePath === 'once-off' ? `Page requirement: ${pageCount}; e-commerce: ${needsEcommerce ? 'Yes' : 'No'}; forms: ${needsForms ? 'Yes' : 'No'}; integrations: ${needsIntegrations ? 'Yes' : 'No'}; advanced: ${needsAdvanced ? 'Yes' : 'No'}; hosting: ${needsHosting ? 'Yes' : 'No'}` : '',
+      effectivePath === 'once-off' ? `Outcome/workflow scope: ${outcomeScope}; hosting: ${needsHosting ? 'Yes' : 'No'}` : '',
       effectivePath === 'managed' ? `Managed plan selected: ${managedPlan}; hosting: ${needsHosting ? 'Yes' : 'No'}` : '',
       effectivePath === 'custom' ? `Current process: ${currentProcess}; tools: ${tools || 'Not specified'}; workflows: ${workflowCount}; software need: ${needsNewSoftware}; success need: ${successNeed}` : '',
       `Budget band: ${budget || 'Not sure yet'}`,
@@ -257,6 +254,15 @@ export function ProjectEstimator() {
   }
 
   const progress = (step / totalSteps) * 100
+  const chosenRouteLabel = effectivePath === 'managed' ? 'Managed Website Plan' : effectivePath === 'once-off' ? 'Once-Off Website Project' : effectivePath === 'custom' ? 'Business Systems & Automation' : 'Not sure yet'
+  const outcomeScopeLabel = effectivePath === 'managed'
+    ? `${managedPlan} managed plan`
+    : effectivePath === 'once-off'
+      ? outcomeScope
+      : effectivePath === 'custom'
+        ? successNeed || currentProcess || 'Custom workflow scope'
+        : problem || 'Requirements assessment'
+  const whatsappMessage = `Hi SihleB, my estimator route is ${chosenRouteLabel}. My outcome/workflow scope is ${outcomeScopeLabel}. The indicative range is ${estimate.price}.`
 
   if (submitted) {
     return (
@@ -318,7 +324,7 @@ export function ProjectEstimator() {
           <div className={styles.stepPanel}>
             <span className="eyebrow">Step 4</span><h2>Requirements</h2>
             {effectivePath === 'managed' && <div className={styles.compactChoices}>{(['Express', 'Essential', 'Launch', 'Growth', 'Signature'] as const).map((plan) => <label className={`${styles.optionCard}${managedPlan === plan ? ` ${styles.optionSelected}` : ''}`} key={plan}><input type="radio" name="managed-plan" checked={managedPlan === plan} onChange={() => setManagedPlan(plan)} /><strong>{estimatorManagedPlans[plan].label}</strong></label>)}</div>}
-            {effectivePath === 'once-off' && <div className={styles.requirementGrid}><label className="field">Approximate page count<select value={pageCount} onChange={(event) => setPageCount(event.target.value)}><option>Up to 3 pages</option><option>4–5 pages</option><option>6–10 pages</option><option>11–20 pages</option><option>More than 20 pages</option></select></label><label className={styles.checkOption}><input type="checkbox" checked={needsEcommerce} onChange={(event) => setNeedsEcommerce(event.target.checked)} />E-commerce</label><label className={styles.checkOption}><input type="checkbox" checked={needsForms} onChange={(event) => setNeedsForms(event.target.checked)} />Enquiry or quotation forms</label><label className={styles.checkOption}><input type="checkbox" checked={needsIntegrations} onChange={(event) => setNeedsIntegrations(event.target.checked)} />Third-party integrations</label><label className={styles.checkOption}><input type="checkbox" checked={needsAdvanced} onChange={(event) => setNeedsAdvanced(event.target.checked)} />Advanced functionality</label><label className={styles.checkOption}><input type="checkbox" checked={needsHosting} onChange={(event) => setNeedsHosting(event.target.checked)} />Ongoing managed hosting and support</label></div>}
+            {effectivePath === 'once-off' && <div className={styles.requirementGrid}><div className="field full-field"><strong>Which outcome or workflow scope fits best?</strong>{['Core offer & enquiry capture', 'Dedicated multi-service structure', 'Structured quote/booking intake', 'Connected CRM/quoting/invoicing automation'].map((option) => <label className={styles.checkOption} key={option}><input type="radio" name="outcome-scope" checked={outcomeScope === option} onChange={() => setOutcomeScope(option)} />{option}</label>)}</div><label className={styles.checkOption}><input type="checkbox" checked={needsHosting} onChange={(event) => setNeedsHosting(event.target.checked)} />Ongoing managed hosting and support</label></div>}
             {effectivePath === 'custom' && <div className={styles.requirementGrid}><label className="field full-field">How is the process handled today?<textarea value={currentProcess} onChange={(event) => setCurrentProcess(event.target.value)} rows={4} placeholder="Describe the manual process or existing workflow." /></label><label className="field">Which tools or systems are involved?<input value={tools} onChange={(event) => setTools(event.target.value)} placeholder="Email, spreadsheets, accounting, CRM, etc." /></label><label className="field">How many workflows need improvement?<select value={workflowCount} onChange={(event) => setWorkflowCount(event.target.value)}><option>1</option><option>2–3</option><option>4–6</option><option>More than 6</option></select></label><label className="field">Do you need new software or existing-system integration?<select value={needsNewSoftware} onChange={(event) => setNeedsNewSoftware(event.target.value)}><option>Yes — new software</option><option>Yes — integrate existing systems</option><option>Both</option><option>Not sure yet</option></select></label><label className="field full-field">What does a successful solution need to accomplish?<textarea value={successNeed} onChange={(event) => setSuccessNeed(event.target.value)} rows={4} /></label></div>}
           </div>
         )}
@@ -326,7 +332,7 @@ export function ProjectEstimator() {
         {step === 5 && (
           <div className={styles.stepPanel}>
             <span className="eyebrow">Step 5</span><h2>Investment indication</h2>
-            {effectivePath === 'managed' ? <div className={styles.managedBudget}><p>Selecting <strong>{managedPlan}</strong> uses the published managed-plan amount where applicable.</p>{estimatorManagedPlans[managedPlan as keyof typeof estimatorManagedPlans].monthly === null ? <p>Requirements assessment needed for an accurate estimate.</p> : <><div className={styles.priceBreakdown}><div><span>Monthly subscription</span><strong>R{estimatorManagedPlans[managedPlan as keyof typeof estimatorManagedPlans].monthly}/month</strong></div><div><span>Refundable commitment deposit</span><strong>R{estimatorManagedPlans[managedPlan as keyof typeof estimatorManagedPlans].deposit}</strong></div></div><p className={styles.disclaimerText}>{estimatorDisclaimers.managed}</p></>}</div> : <div className={styles.budgetGrid}>{(effectivePath === 'custom' ? customBudgetOptions : onceOffBudgetOptions).map((option) => <label className={`${styles.budgetOption}${budget === option ? ` ${styles.optionSelected}` : ''}`} key={option}><input type="radio" name="budget" checked={budget === option} onChange={() => setBudget(option)} /><span>{option}</span></label>)}</div>}
+            {effectivePath === 'managed' ? <div className={styles.managedBudget}><p>Selecting <strong>{managedPlan}</strong> uses the published managed-plan amount where applicable.</p>{estimatorManagedPlans[managedPlan as keyof typeof estimatorManagedPlans].monthly === null ? <p>Requirements assessment needed for an accurate estimate.</p> : <><div className={styles.priceBreakdown}><div><span>Monthly subscription</span><strong>R{estimatorManagedPlans[managedPlan as keyof typeof estimatorManagedPlans].monthly}/month</strong></div><div><span>Refundable commitment deposit</span><strong>R{estimatorManagedPlans[managedPlan as keyof typeof estimatorManagedPlans].deposit}</strong></div></div><p className={styles.disclaimerText}>{estimatorDisclaimers.managed}</p></>}</div> : <><div className={styles.budgetGrid}>{(effectivePath === 'custom' ? customBudgetOptions : onceOffBudgetOptions).map((option) => <label className={`${styles.budgetOption}${budget === option ? ` ${styles.optionSelected}` : ''}`} key={option}><input type="radio" name="budget" checked={budget === option} onChange={() => setBudget(option)} /><span>{option}</span></label>)}</div>{effectivePath === 'once-off' && <p className={styles.disclaimerText}>{estimatorDisclaimers.onceOff}</p>}</>}
           </div>
         )}
 
@@ -363,11 +369,13 @@ export function ProjectEstimator() {
             <div className={styles.resultBreakdown}><div><span>{estimate.subtitle}</span><strong>{estimate.price}</strong></div>{estimate.deposit && <div><span>Refundable commitment deposit</span><strong>R{estimate.deposit}</strong></div>}</div>
             {effectivePath === 'managed' && <p className={styles.noLockIn}><strong>No contracts. No commitments.</strong><span>{"Cancel anytime — you stay because you love your site, not because you're locked in."}</span></p>}
             {effectivePath === 'custom' && budget !== 'Below R20,000' && <p className={styles.disclaimerText}>{estimatorDisclaimers.custom}</p>}
+            {effectivePath === 'once-off' && <p className={styles.disclaimerText}>{estimatorDisclaimers.onceOff}</p>}
             <p className={styles.disclaimerText}>{estimatorDisclaimers.general}</p>
             {effectivePath === 'managed' && <p className={styles.disclaimerText}>{estimatorDisclaimers.managed}</p>}
             {turnstileSiteKey ? <Turnstile ref={turnstileRef} siteKey={turnstileSiteKey} aria-label="Spam protection security check" options={{ action: 'contact' }} onSuccess={setTurnstileToken} onExpire={() => setTurnstileToken('')} onError={handleTurnstileError} /> : <p className="form-note">The security check is not configured. Submission will be unavailable until it is configured.</p>}
             {error && <p className="field-error" role="alert">{error}</p>}
             <button className="btn" type="submit" disabled={submitting || !turnstileSiteKey}><Send size={15} aria-hidden="true" />{submitting ? 'Sending…' : 'Request My Detailed Quotation'}</button>
+            <a className="line-link" href={createWhatsAppUrl(whatsappMessage)} target="_blank" rel="noopener noreferrer">Continue on WhatsApp with this estimate</a>
             <p className="form-note">Submitting an estimate request does not commit you to purchasing or require payment.</p>
           </form>
         )}
