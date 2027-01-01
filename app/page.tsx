@@ -176,7 +176,7 @@ export default function HomePage() {
           <div className="wrap about-grid">
             <div><span className="eyebrow">Good to know</span><h2 id="faq-title" className="section-title font-serif">Clear answers, before we start.</h2><Link href="/faq" className="line-link">All frequently asked questions <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
             <div className="faq-list compact-faq">
-              <details><summary>What is the difference between Essential and Express?</summary><p>Essential is custom designed and built for your business, then hosted and looked after, with defined monthly improvements and designer access. Express is a fixed-scope, one-page website custom built on SihleB’s in-house layout.</p></details>
+              <details><summary>What is the difference between Essential and Express?</summary><p>Essential gives your business dedicated custom pages for your services, hosted and looked after with defined monthly improvements and designer access. Express is a fixed-scope, single-page website custom built on SihleB&apos;s in-house layout.</p></details>
               <details><summary>Are SihleB websites custom built?</summary><p>Yes. Every SihleB website is custom built by us. Express follows a predefined in-house layout that is personalised with your logo, colours, copy and photos.</p></details>
               <details><summary>Who supplies website content?</summary><p>You supply the website text, logo, photos and other required business information. Copywriting can be arranged at an additional cost.</p></details>
               <details><summary>Are hosting and business email included?</summary><p>Hosting and business email are included while your managed plan is active.</p></details>

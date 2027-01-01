@@ -26,8 +26,8 @@ export const staticPageMetadata = {
     description: 'Compare managed website plans, once-off website packages and separately scoped custom business systems and automation.',
   },
   express: {
-    title: 'Managed Website Plans in South Africa',
-    description: 'SihleB managed website plans include hosting, Website Care and ongoing support for South African businesses.',
+    title: 'Express and Essential Managed Plans',
+    description: 'Compare Express R450/month and Essential R950/month managed website plans, including hosting, Website Care and ongoing support.',
   },
   contact: {
     title: 'Tell Us What Is Slowing Your Business Down',
@@ -352,6 +352,11 @@ export const globalStructuredData = {
       description: `${SITE_NAME} is a division of NMAS Innovations (Pty) Ltd. ${DEFAULT_DESCRIPTION}`,
       parentOrganization: { '@id': `${SITE_URL}/#nmas-innovations` },
       url: SITE_URL,
+      telephone: '+27 71 466 4935',
+      areaServed: [
+        { '@type': 'State', name: 'Gauteng' },
+        { '@type': 'Country', name: 'South Africa' },
+      ],
     },
     {
       '@type': 'Organization',
