@@ -10,6 +10,7 @@ const wwwHostname = `www.${canonicalHostname}${canonicalPort}`
 
 const nextConfig = {
   output: 'standalone',
+  devIndicators: false,
   experimental: {
     serverActions: {
       bodySizeLimit: '32kb',

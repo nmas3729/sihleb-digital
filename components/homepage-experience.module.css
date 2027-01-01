@@ -204,6 +204,51 @@
   margin-top: 9px;
 }
 
+.closingActionStrip {
+  background: var(--color-primary);
+  color: var(--color-text-light);
+}
+
+.reviewsSectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.reviewsSectionHeader p {
+  margin: 0;
+}
+
+.closingActionInner {
+  display: flex;
+  min-height: 112px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 20px;
+}
+
+.closingActionInner p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.closingActionButtons {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.closingActionButtons .btn {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
 .experience {
   width: 100%;
   height: 526px;
@@ -1112,6 +1157,9 @@
   .processSteps { grid-template-columns: 1fr; gap: 0; }
   .processSteps li { min-height: 0; padding: 17px 0 21px; }
   .processSteps h3 { margin-top: 17px; }
+  .closingActionInner { align-items: stretch; flex-direction: column; gap: 16px; padding-block: 24px; }
+  .closingActionButtons { display: grid; grid-template-columns: 1fr; width: 100%; }
+  .closingActionButtons .btn { width: 100%; min-height: 44px; white-space: normal; }
   .finalConversionInner { grid-template-columns: 1fr; align-items: start; gap: 25px; }
   .finalConversion .btn { justify-self: start; white-space: normal; }
 }

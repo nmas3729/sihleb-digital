@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { HomepageBento, HomepageExperience } from '@/components/homepage-experience'
+import { ClosingActionStrip, HomepageBento, HomepageExperience } from '@/components/homepage-experience'
 import { ProjectShowcase } from '@/components/project-showcase'
-import TrustindexWidget from '@/components/trustindex-widget'
+import { TrustindexReviews } from '@/components/TrustindexReviews'
 import { JsonLd } from '@/components/json-ld'
 import { homepageProjects } from '@/lib/site-content'
 import styles from '@/components/homepage-experience.module.css'
@@ -107,31 +107,6 @@ export default function HomePage() {
 
         <HomepageBento />
 
-        <section className={`section-pad ${styles.industrySection}`} aria-labelledby="industry-title">
-          <div className="wrap">
-            <div className={styles.industryIntro}>
-              <div><span className="eyebrow">Who we work with</span><h2 id="industry-title" className="section-title font-serif">Digital support for established South African businesses.</h2></div>
-              <div>
-                <p className={styles.industryCopy}>SihleB works with owner-run businesses that need a professional, dependable presence and practical help as their customer communication and operations evolve.</p>
-                <ul className={styles.industryTags}>
-                  <li>Trades &amp; Technical Services</li>
-                  <li>Health &amp; Wellness</li>
-                  <li>Travel &amp; Tourism</li>
-                  <li>Professional Services</li>
-                  <li>Local &amp; Business Services</li>
-                  <li>Hospitality</li>
-                  <li>Manufacturing &amp; Industrial</li>
-                </ul>
-                <div className={styles.industryLinks}>
-                  <Link href="/industries/beauty-wellness" className="line-link">Beauty and wellness planning <ArrowUpRight size={14} aria-hidden="true" /></Link>
-                  <Link href="/industries/travel-tourism" className="line-link">Travel and tourism planning <ArrowUpRight size={14} aria-hidden="true" /></Link>
-                  <Link href="/industries" className="line-link">All selected industries <ArrowUpRight size={14} aria-hidden="true" /></Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="dark-section work-preview-section" aria-labelledby="work-title">
           <div className="wrap section-heading">
             <div><span className="eyebrow brand-accent">Selected client work and related company</span><h2 id="work-title" className="section-title font-serif">Built for real businesses.</h2></div>
@@ -142,7 +117,7 @@ export default function HomePage() {
 
         <section className="section-pad" aria-labelledby="clients-say-title">
           <div className="wrap">
-            <div className="section-heading">
+            <div className={`section-heading ${styles.reviewsSectionHeader}`}>
               <h2 id="clients-say-title" className="section-title font-serif">
                 What Our Clients Say
               </h2>
@@ -150,11 +125,11 @@ export default function HomePage() {
                 Real feedback from businesses that have experienced working with SihleB Digital Studio.
               </p>
             </div>
-            <TrustindexWidget />
+            <TrustindexReviews />
           </div>
         </section>
 
-        <section className="section-pad section-muted" aria-labelledby="managed-plans-title">
+        <section id="managed-plans" className="section-pad section-muted" aria-labelledby="managed-plans-title">
           <div className="wrap">
             <div className="section-heading">
               <div><span className="eyebrow">Managed website plans</span><h2 id="managed-plans-title" className="section-title font-serif">A professional website, looked after over time.</h2></div>
@@ -168,7 +143,7 @@ export default function HomePage() {
                 <span className={`eyebrow ${styles.recommendedLabel}`}>Recommended</span>
                 <h3 className="eyebrow">Essential</h3>
                 <p className="pricing-price">R950<span className="price-unit">/month</span></p>
-                <p className="service-copy">Custom designed and built for your business, then hosted and looked after.</p>
+                <p className="service-copy">Dedicated custom pages for your services, hosted and looked after with ongoing updates as your business grows.</p>
                 <p className="service-copy">Monthly website improvements and designer access, subject to the plan’s defined allowances.</p>
                 <Link href="/express#essential" className={`line-link ${styles.planLink}`}>Explore Essential <ArrowUpRight size={15} aria-hidden="true" /></Link>
               </article>
@@ -180,7 +155,6 @@ export default function HomePage() {
                 <Link href="/express" className={`line-link ${styles.planLink}`}>See the plan details <ArrowUpRight size={15} aria-hidden="true" /></Link>
               </article>
             </div>
-            <p className={styles.planAvailability}>Launch and Growth are available monthly with scope agreed; Signature is custom. <Link href="/express" className="line-link">Compare managed plans</Link></p>
             <p className={styles.onceOffLink}><Link href="/project-estimator" className="line-link">Get an Instant Estimate <ArrowUpRight size={13} aria-hidden="true" /></Link></p>
             <p className={styles.onceOffLink}><Link href="/pricing" className="line-link">Prefer a conventional once-off project? See website packages.</Link></p>
           </div>
@@ -212,17 +186,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className={`section-pad ${styles.finalConversion}`} aria-labelledby="final-conversion-title">
-          <div className={`wrap ${styles.finalConversionInner}`}>
-            <div>
-              <span className="eyebrow">Essential is the recommended starting point · R950/month</span>
-              <h2 id="final-conversion-title">Ready to give your business a more professional online presence?</h2>
-              <p>Explore managed plans for a professional digital presence, hosting and ongoing care—or discuss a separately scoped solution for more substantial business requirements.</p>
-            </div>
-            <Link href="/express" className="btn">Explore Managed Website Plans <ArrowUpRight size={16} aria-hidden="true" /></Link>
-          </div>
-          <div className={`wrap ${styles.finalLinks}`}><Link href="/pricing" className="line-link">Prefer a conventional project? See our once-off packages.</Link></div>
-        </section>
+        <ClosingActionStrip />
       </main>
     </>
   )

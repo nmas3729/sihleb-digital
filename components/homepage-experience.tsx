@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState, type KeyboardEvent } from 'react'
+import Link from 'next/link'
 import { ArrowRight, Code2, MonitorSmartphone, ShieldCheck, Sparkles } from 'lucide-react'
 import styles from './homepage-experience.module.css'
 
@@ -182,9 +183,6 @@ export function HomepageBento() {
             <div className={styles.bentoTitle}><span className={styles.bentoIcon}><Code2 size={17} aria-hidden="true" /></span><span>01 / ARCHITECTURE</span></div>
             <h3>Custom website architecture</h3>
             <p>Arrange services and information around the questions real customers need answered.</p>
-            <ol className={styles.miniJourney} aria-label="Website structure example">
-              {journeySteps.map((step, index) => <li key={step.title}><span>0{index + 1}</span><strong>{step.title}</strong></li>)}
-            </ol>
           </article>
 
           <article className={`${styles.bentoCard} ${styles.reliabilityCard}`}>
@@ -226,6 +224,27 @@ export function HomepageBento() {
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function ClosingActionStrip() {
+  return (
+    <section className={styles.closingActionStrip} aria-label="Next steps">
+      <div className={`wrap ${styles.closingActionInner}`}>
+        <p>Ready to sort out your website or enquiry workflow?</p>
+        <div className={styles.closingActionButtons}>
+          <Link href="/#managed-plans" className="btn">Explore Managed Plans</Link>
+          <a
+            href="https://wa.me/27714664935"
+            className="btn btn-outline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat on WhatsApp
+          </a>
         </div>
       </div>
     </section>

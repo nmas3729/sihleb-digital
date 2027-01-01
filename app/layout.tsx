@@ -37,5 +37,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#071A23' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-ZA" className="bg-background" data-scroll-behavior="smooth"><body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}><a className="skip-link" href="#main-content">Skip to main content</a><JsonLd data={globalStructuredData} /><SiteHeader /><div id="main-content" tabIndex={-1}>{children}</div><AnalyticsConsent /><SiteFooter /><FloatingWhatsApp /><script defer async src="https://cdn.trustindex.io/loader.js?82e7f08882998265e6062e0ed84"></script></body></html>
+  return <html lang="en-ZA" className="bg-background" data-scroll-behavior="smooth"><body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}><a className="skip-link" href="#main-content">Skip to main content</a><JsonLd data={globalStructuredData} /><SiteHeader /><div id="main-content" tabIndex={-1}>{children}</div><AnalyticsConsent /><SiteFooter /><FloatingWhatsApp /></body></html>
 }
