@@ -49,7 +49,7 @@ export function ProjectEstimator() {
   const [teamSize, setTeamSize] = useState('')
   const [problem, setProblem] = useState('')
   const [problemDescription, setProblemDescription] = useState('')
-  const [pageCount, setPageCount] = useState('Up to 5 pages')
+  const [pageCount, setPageCount] = useState('Up to 3 pages')
   const [needsEcommerce, setNeedsEcommerce] = useState(false)
   const [needsForms, setNeedsForms] = useState(false)
   const [needsIntegrations, setNeedsIntegrations] = useState(false)
@@ -118,9 +118,9 @@ export function ProjectEstimator() {
   }
 
   function getOnceOffPackage() {
-    if (pageCount === 'More than 20 pages' || needsAdvanced) return onceOffWebsitePackages[3]
-    if (needsEcommerce || needsIntegrations || pageCount === '11–20 pages') return onceOffWebsitePackages[2]
-    if (pageCount === '6–10 pages' || needsForms) return onceOffWebsitePackages[1]
+    if (pageCount === '11–20 pages' || pageCount === 'More than 20 pages' || needsAdvanced) return onceOffWebsitePackages[3]
+    if (needsEcommerce || needsIntegrations || pageCount === '6–10 pages') return onceOffWebsitePackages[2]
+    if (pageCount === '4–5 pages' || needsForms) return onceOffWebsitePackages[1]
     return onceOffWebsitePackages[0]
   }
 
@@ -318,7 +318,7 @@ export function ProjectEstimator() {
           <div className={styles.stepPanel}>
             <span className="eyebrow">Step 4</span><h2>Requirements</h2>
             {effectivePath === 'managed' && <div className={styles.compactChoices}>{(['Express', 'Essential', 'Launch', 'Growth', 'Signature'] as const).map((plan) => <label className={`${styles.optionCard}${managedPlan === plan ? ` ${styles.optionSelected}` : ''}`} key={plan}><input type="radio" name="managed-plan" checked={managedPlan === plan} onChange={() => setManagedPlan(plan)} /><strong>{estimatorManagedPlans[plan].label}</strong></label>)}</div>}
-            {effectivePath === 'once-off' && <div className={styles.requirementGrid}><label className="field">Approximate page count<select value={pageCount} onChange={(event) => setPageCount(event.target.value)}><option>Up to 5 pages</option><option>6–10 pages</option><option>11–20 pages</option><option>More than 20 pages</option></select></label><label className={styles.checkOption}><input type="checkbox" checked={needsEcommerce} onChange={(event) => setNeedsEcommerce(event.target.checked)} />E-commerce</label><label className={styles.checkOption}><input type="checkbox" checked={needsForms} onChange={(event) => setNeedsForms(event.target.checked)} />Enquiry or quotation forms</label><label className={styles.checkOption}><input type="checkbox" checked={needsIntegrations} onChange={(event) => setNeedsIntegrations(event.target.checked)} />Third-party integrations</label><label className={styles.checkOption}><input type="checkbox" checked={needsAdvanced} onChange={(event) => setNeedsAdvanced(event.target.checked)} />Advanced functionality</label><label className={styles.checkOption}><input type="checkbox" checked={needsHosting} onChange={(event) => setNeedsHosting(event.target.checked)} />Ongoing managed hosting and support</label></div>}
+            {effectivePath === 'once-off' && <div className={styles.requirementGrid}><label className="field">Approximate page count<select value={pageCount} onChange={(event) => setPageCount(event.target.value)}><option>Up to 3 pages</option><option>4–5 pages</option><option>6–10 pages</option><option>11–20 pages</option><option>More than 20 pages</option></select></label><label className={styles.checkOption}><input type="checkbox" checked={needsEcommerce} onChange={(event) => setNeedsEcommerce(event.target.checked)} />E-commerce</label><label className={styles.checkOption}><input type="checkbox" checked={needsForms} onChange={(event) => setNeedsForms(event.target.checked)} />Enquiry or quotation forms</label><label className={styles.checkOption}><input type="checkbox" checked={needsIntegrations} onChange={(event) => setNeedsIntegrations(event.target.checked)} />Third-party integrations</label><label className={styles.checkOption}><input type="checkbox" checked={needsAdvanced} onChange={(event) => setNeedsAdvanced(event.target.checked)} />Advanced functionality</label><label className={styles.checkOption}><input type="checkbox" checked={needsHosting} onChange={(event) => setNeedsHosting(event.target.checked)} />Ongoing managed hosting and support</label></div>}
             {effectivePath === 'custom' && <div className={styles.requirementGrid}><label className="field full-field">How is the process handled today?<textarea value={currentProcess} onChange={(event) => setCurrentProcess(event.target.value)} rows={4} placeholder="Describe the manual process or existing workflow." /></label><label className="field">Which tools or systems are involved?<input value={tools} onChange={(event) => setTools(event.target.value)} placeholder="Email, spreadsheets, accounting, CRM, etc." /></label><label className="field">How many workflows need improvement?<select value={workflowCount} onChange={(event) => setWorkflowCount(event.target.value)}><option>1</option><option>2–3</option><option>4–6</option><option>More than 6</option></select></label><label className="field">Do you need new software or existing-system integration?<select value={needsNewSoftware} onChange={(event) => setNeedsNewSoftware(event.target.value)}><option>Yes — new software</option><option>Yes — integrate existing systems</option><option>Both</option><option>Not sure yet</option></select></label><label className="field full-field">What does a successful solution need to accomplish?<textarea value={successNeed} onChange={(event) => setSuccessNeed(event.target.value)} rows={4} /></label></div>}
           </div>
         )}

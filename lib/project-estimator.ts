@@ -9,9 +9,9 @@ export const estimatorManagedPlans = {
 } as const
 
 export const onceOffWebsitePackages = [
-  { name: 'Essential', price: 'R7,700', numericPrice: 7700, pages: 'Up to 5 pages', maxPages: 5 },
-  { name: 'Launch', price: 'R13,700', numericPrice: 13700, pages: 'Up to 10 pages', maxPages: 10 },
-  { name: 'Growth', price: 'R18,500', numericPrice: 18500, pages: 'Up to 20 pages', maxPages: 20 },
+  { name: 'Essential', price: 'R7,700', numericPrice: 7700, pages: 'Up to 3 pages', maxPages: 3 },
+  { name: 'Launch', price: 'R13,700', numericPrice: 13700, pages: 'Up to 5 pages', maxPages: 5 },
+  { name: 'Growth', price: 'R18,500', numericPrice: 18500, pages: 'Up to 10 pages', maxPages: 10 },
   { name: 'Signature', price: 'R32,000+', numericPrice: 32000, pages: 'Scoped per project', maxPages: null },
 ] as const
 

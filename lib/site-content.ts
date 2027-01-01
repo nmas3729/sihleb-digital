@@ -321,8 +321,8 @@ export const localInsights: LocalInsight[] = [
       {
         heading: 'What changes the scope',
         paragraphs: [
-          'Page count and content structure matter. A five-page site and a twenty-page site require different planning, design and content population. A page with a clear purpose and supplied copy is also different from a page that needs a new information structure or a complex interactive journey.',
-          'Design and page structure also affect scope. Essential includes a custom design and a mobile-ready layout for up to five pages. Launch adds custom page layouts for up to ten pages. Growth supports up to twenty pages with conversion-focused structure. Signature includes project-specific UX planning and a custom design system.',
+          'Page count and content structure matter. A three-page site and a ten-page site require different planning, design and content population. A page with a clear purpose and supplied copy is also different from a page that needs a new information structure or a complex interactive journey.',
+          'Design and page structure also affect scope. Essential includes a custom design and a mobile-ready layout for up to three pages. Launch adds custom page layouts for up to five pages. Growth supports up to ten pages with conversion-focused structure. Signature includes project-specific UX planning and a custom design system.',
           'Functionality influences the work. WhatsApp and direct email links let visitors contact you. An API-connected enquiry form, analytics and lead tracking, e-commerce or a third-party API integration require additional development and testing. For Essential, a custom API contact form is an optional add-on rather than part of the base scope.',
           'Readiness and coordination affect how efficiently a project can move. Final copy, images, brand assets, decision-makers and access to required services all matter. Delayed inputs can extend the calendar even when the technical scope is unchanged.',
         ],
@@ -333,9 +333,9 @@ export const localInsights: LocalInsight[] = [
           'These packages have different page limits, functionality and levels of strategic work:',
         ],
         list: [
-          'Essential — R7,700: up to five pages, custom design, a mobile-ready layout and WhatsApp plus direct email links.',
-          'Launch — R13,700: up to ten pages, custom page layouts, foundational SEO and a custom API-connected enquiry form with WhatsApp.',
-          'Growth — R18,500: up to twenty pages, conversion-focused structure, analytics and lead tracking, speed tuning, and custom API enquiry forms.',
+          'Essential — R7,700: up to three pages, custom design, a mobile-ready layout and WhatsApp plus direct email links.',
+          'Launch — R13,700: up to five pages, custom page layouts, foundational SEO and a custom API-connected enquiry form with WhatsApp.',
+          'Growth — R18,500: up to ten pages, conversion-focused structure, analytics and lead tracking, speed tuning, and custom API enquiry forms.',
           'Signature — R32,000+: project-specific UX planning, a custom design system, e-commerce or third-party API integrations and priority technical support. The final scope is agreed for the project.',
         ],
       },
