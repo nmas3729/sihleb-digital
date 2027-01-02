@@ -217,6 +217,42 @@ export function createPageMetadata({
   }
 }
 
+export function createRegionalPageMetadata({
+  slug,
+  countryCode,
+  locale,
+  title,
+  description,
+}: {
+  slug: string
+  countryCode: string
+  locale: 'en' | 'ar'
+  title: string
+  description: string
+}): Metadata {
+  const canonical = canonicalUrl(locale === 'ar' ? `/${slug}/ar` : `/${slug}`)
+  const metadata = createPageMetadata({
+    title,
+    description,
+    path: locale === 'ar' ? `/${slug}/ar` : `/${slug}`,
+  })
+
+  return {
+    ...metadata,
+    alternates: {
+      canonical,
+      languages: {
+        [`en-${countryCode}`]: canonicalUrl(`/${slug}`),
+        [`ar-${countryCode}`]: canonicalUrl(`/${slug}/ar`),
+      },
+    },
+    openGraph: {
+      ...metadata.openGraph,
+      locale: `${locale}_${countryCode}`,
+    },
+  }
+}
+
 export const serviceAreasBySlug: Record<string, string[]> = {
   'web-design-south-africa': ['South Africa'],
   'web-design-gauteng': ['Gauteng', 'South Africa'],

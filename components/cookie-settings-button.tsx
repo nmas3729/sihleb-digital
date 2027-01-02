@@ -2,16 +2,16 @@
 
 import { requestAnalyticsPreferences } from '@/lib/analytics'
 
-export function CookieSettingsButton() {
+export function CookieSettingsButton({ label = 'Cookie settings' }: { label?: string }) {
   return (
     <button
       id="cookie-settings-trigger"
       className="cookie-settings-button"
       type="button"
-      aria-label="Open cookie settings"
+      aria-label={label}
       onClick={requestAnalyticsPreferences}
     >
-      Cookie settings
+      {label}
     </button>
   )
 }

@@ -1,8 +1,16 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
+import { resolveRegionalPath } from '@/data/regional-offers'
+import { WHATSAPP_NUMBER } from '@/lib/whatsapp'
+
 export function FloatingWhatsApp() {
+  if (resolveRegionalPath(usePathname())) return null
+
   return (
     <a
       className="floating-whatsapp"
-      href="https://wa.me/27714664935"
+      href={`https://wa.me/${WHATSAPP_NUMBER}`}
       data-button-location="floating"
       data-cta-type="floating_button"
       target="_blank"

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Menu, X, ChevronDown } from 'lucide-react'
+import { resolveRegionalPath } from '@/data/regional-offers'
 
 const mainNavLinks = [
   { href: '/services', label: 'Services' },
@@ -23,6 +24,7 @@ export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isSupportOpen, setIsSupportOpen] = useState(false)
   const pathname = usePathname()
+  const regionalPath = resolveRegionalPath(pathname)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const supportButtonRef = useRef<HTMLButtonElement>(null)
   const supportMenuRef = useRef<HTMLDivElement>(null)
@@ -75,6 +77,51 @@ export function SiteHeader() {
           : (currentIndex + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
       items[nextIndex]?.focus()
     }
+  }
+
+  if (regionalPath) {
+    const { offer, locale } = regionalPath
+    const isArabic = locale === 'ar'
+    const labels = isArabic
+      ? ['ما نبنيه', 'الخطة الشهرية', 'الباقات لمرة واحدة', 'كيف نعمل', 'الأسئلة الشائعة']
+      : ['What we build', 'Monthly plan', 'Once-off packages', 'How it works', 'FAQ']
+
+    return (
+      <header className="site-header regional-site-header">
+        <div className="wrap regional-header-inner">
+          <span className="regional-brand">
+            <Image
+              src="/images/sihleb-about-logo.jpeg"
+              alt="SihleB Digital Studio"
+              width={200}
+              height={200}
+              priority
+              sizes="72px"
+            />
+          </span>
+          <nav className="regional-primary-nav" aria-label={isArabic ? 'التنقل في الصفحة' : 'Page navigation'}>
+            {[
+              ['what-we-build', labels[0]],
+              ['regional-plan', labels[1]],
+              ['once-off-packages', labels[2]],
+              ['how-it-works', labels[3]],
+              ['faq', labels[4]],
+            ].map(([id, label]) => (
+              <a href={`#${id}`} key={id}>{label}</a>
+            ))}
+          </nav>
+          <Link
+            className="regional-language-toggle"
+            href={isArabic ? `/${offer.slug}` : `/${offer.slug}/ar`}
+            aria-label={isArabic ? 'عرض الصفحة باللغة الإنجليزية' : 'Read this page in Arabic'}
+            dir={isArabic ? 'ltr' : 'rtl'}
+            lang={isArabic ? 'en' : 'ar'}
+          >
+            {isArabic ? 'English' : 'العربية'}
+          </Link>
+        </div>
+      </header>
+    )
   }
 
   return (

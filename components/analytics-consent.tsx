@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { usePathname } from 'next/navigation'
 import {
   canLoadAnalytics,
   ANALYTICS_PREFERENCES_EVENT,
@@ -20,6 +21,7 @@ import {
   trackWhatsAppClick,
   type AnalyticsConsentChoice,
 } from '@/lib/analytics'
+import { resolveRegionalPath } from '@/data/regional-offers'
 
 declare global {
   interface Window {
@@ -28,6 +30,8 @@ declare global {
 }
 
 export function AnalyticsConsent() {
+  const regionalPath = resolveRegionalPath(usePathname())
+  const isArabicRegional = regionalPath?.locale === 'ar'
   const storedConsent = useSyncExternalStore(
     subscribeToAnalyticsConsent,
     getAnalyticsConsentSnapshot,
@@ -97,24 +101,49 @@ export function AnalyticsConsent() {
   }
 
   const shouldLoadAnalytics = consent === 'accepted' && canLoadAnalytics()
+  const privacyTitle = regionalPath
+    ? isArabicRegional ? 'خيارات الخصوصية' : 'Your privacy choices'
+    : 'Your privacy choices'
+  const privacyDescription = regionalPath
+    ? isArabicRegional
+      ? 'تساعد التحليلات الاختيارية SihleB على فهم كيفية استخدام الزوار لهذا الموقع. لا تُفعّل إلا بعد موافقتك.'
+      : 'Optional analytics helps SihleB understand how visitors use this website. It is only enabled after you accept.'
+    : 'Optional analytics helps SihleB understand how visitors use this website. It is only enabled after you accept and runs on sihleb.co.za.'
+  const acceptLabel = isArabicRegional ? 'قبول التحليلات' : 'Accept analytics'
+  const rejectLabel = isArabicRegional ? 'رفض التحليلات' : 'Reject analytics'
 
   return (
     <>
       {shouldLoadAnalytics && <GoogleAnalytics gaId={GA_ID} />}
       {consent === null || isPreferencesOpen ? (
-        <section ref={consentSectionRef} className="cookie-consent" aria-labelledby="cookie-consent-title" tabIndex={-1}>
+        <section
+          ref={consentSectionRef}
+          className="cookie-consent"
+          aria-labelledby="cookie-consent-title"
+          tabIndex={-1}
+          dir={regionalPath ? (isArabicRegional ? 'rtl' : 'ltr') : undefined}
+          lang={regionalPath?.locale}
+        >
           <div>
-            <h2 id="cookie-consent-title">Your privacy choices</h2>
-            <p>Optional analytics helps SihleB understand how visitors use this website. It is only enabled after you accept and runs on sihleb.co.za.</p>
+            <h2 id="cookie-consent-title" dir={regionalPath ? (isArabicRegional ? 'rtl' : 'ltr') : undefined}>
+              {privacyTitle}
+            </h2>
+            <p dir={regionalPath ? (isArabicRegional ? 'rtl' : 'ltr') : undefined} lang={regionalPath?.locale}>
+              {privacyDescription}
+            </p>
           </div>
           <div className="cookie-consent-actions">
-            <button type="button" className="cookie-consent-accept" onClick={() => chooseAnalytics('accepted')}>Accept analytics</button>
-            <button type="button" className="cookie-consent-reject" onClick={() => chooseAnalytics('rejected')}>Reject analytics</button>
+            <button type="button" className="cookie-consent-accept" onClick={() => chooseAnalytics('accepted')}>{acceptLabel}</button>
+            <button type="button" className="cookie-consent-reject" onClick={() => chooseAnalytics('rejected')}>{rejectLabel}</button>
           </div>
         </section>
       ) : null}
-      <span className="sr-only" aria-live="polite">
-        {consent === 'accepted' ? 'Analytics preference saved: accepted.' : consent === 'rejected' ? 'Analytics preference saved: rejected.' : ''}
+      <span className="sr-only" aria-live="polite" lang={regionalPath?.locale}>
+        {consent === 'accepted'
+          ? isArabicRegional ? 'تم حفظ تفضيل التحليلات: موافق.' : 'Analytics preference saved: accepted.'
+          : consent === 'rejected'
+            ? isArabicRegional ? 'تم حفظ تفضيل التحليلات: مرفوض.' : 'Analytics preference saved: rejected.'
+            : ''}
       </span>
     </>
   )

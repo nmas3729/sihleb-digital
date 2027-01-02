@@ -15,15 +15,16 @@ import { RetellAssistant } from '@/components/retell-assistant'
 import { IndustryPricingSummary, ManagedPricingCards, OnceOffPricingCards, OnceOffPricingTerms } from '@/components/pricing-display'
 import { pricingData } from '@/data/pricing'
 
-type IntroProps = { eyebrow: string; title: string; description: string; breadcrumbs?: BreadcrumbItem[] }
+type IntroProps = { eyebrow: string; title: string; description: string; breadcrumbs?: BreadcrumbItem[]; secondaryText?: string }
 
-export function PageIntro({ eyebrow, title, description, breadcrumbs }: IntroProps) {
+export function PageIntro({ eyebrow, title, description, breadcrumbs, secondaryText }: IntroProps) {
   return (
     <section className="dark-section">
       <div className="wrap page-intro">
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
         <span className="eyebrow brand-accent">{eyebrow}</span>
         <h1 className="display text-balance font-serif">{title}</h1>
+        {secondaryText && <p className="!mt-3 !text-xs !text-muted-foreground">{secondaryText}</p>}
         <p>{description}</p>
       </div>
     </section>
@@ -150,7 +151,7 @@ export function RegionalPricingSummary() {
 export function PricingPage() {
   return (
     <main>
-      <PageIntro eyebrow="Digital investment" title="Choose the right way to engage SihleB." description="Start with the business problem and choose the engagement that fits. Some businesses need managed website care, others prefer a once-off project, and substantial operational requirements may need separately scoped custom work." />
+      <PageIntro eyebrow="Digital investment" title="Choose the right way to engage SihleB." secondaryText="Domestic South Africa plans (English-only, .co.za domain, local ZAR billing)." description="Start with the business problem and choose the engagement that fits. Some businesses need managed website care, others prefer a once-off project, and substantial operational requirements may need separately scoped custom work." />
       <section className="section-pad"><div className="wrap"><Link href="/project-estimator" className="btn">Get an Instant Estimate <ArrowUpRight size={15} aria-hidden="true" /></Link></div></section>
       <section className="section-pad"><div className="wrap about-grid"><div><span className="eyebrow">Three ways to engage</span><h2 className="section-title">Choose an arrangement that fits the problem.</h2></div><div className="body-copy"><p><strong>Managed Website Plans</strong> suit businesses that want an ongoing digital presence with hosting, Website Care and agreed support. {pricingData.managed.plans[0].priceLabel}; {pricingData.managed.plans[1].priceLabel} and recommended.</p><div className="managed-plan-reassurance"><strong>No contracts. No commitments.</strong><p>{"Cancel anytime — you stay because you love your site, not because you're locked in."}</p></div><p><strong>Once-off website packages</strong> suit customers who prefer to purchase a clearly scoped website project. The Essential once-off package is {pricingData.onceOff.packages[0].price} and is separate from the {pricingData.managed.plans[1].priceLabel} Managed Website Plan.</p><p><strong>Custom business systems &amp; automation</strong> suit operational requirements beyond standard website packages, such as workflow automation, integrations, enquiry and quotation systems, bookings, availability, reservations or operational dashboards. Scope and implementation are agreed separately.</p><Link href="/express" className="line-link">Compare Managed Website Plans <ArrowUpRight size={15} aria-hidden="true" /></Link></div></div></section>
       <section className="section-pad section-muted"><div className="wrap"><div className="section-heading"><div><span className="eyebrow">Managed website plans</span><h2 className="section-title font-serif">Ongoing website care and support.</h2></div></div><ManagedPricingCards /></div></section>
