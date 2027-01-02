@@ -9,73 +9,10 @@ const TRUSTINDEX_SCRIPT_SRC =
 const GOOGLE_REVIEWS_URL =
   'https://www.google.com/maps/contrib/112822725102216966942/reviews?hl=en-GB'
 
-const tiDateFormatter = new Intl.DateTimeFormat('en-ZA', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'Africa/Johannesburg',
-})
-
-export function applyRealTrustindexDates(root: ParentNode = document) {
-  root.querySelectorAll<HTMLElement>('.ti-review-item').forEach((item) => {
-    const dateEl = item.querySelector<HTMLElement>(
-      '.ti-date:not(.ti-date-comment)',
-    )
-    if (!dateEl) return
-
-    const timestamp = item.getAttribute('data-time')
-    const unixSeconds = Number(timestamp)
-    if (!timestamp || !Number.isFinite(unixSeconds) || unixSeconds <= 0) {
-      dateEl.classList.remove('ti-date-real')
-      if (dateEl.hasChildNodes()) dateEl.replaceChildren()
-      return
-    }
-
-    const posted = new Date(unixSeconds * 1000)
-    if (Number.isNaN(posted.getTime())) {
-      dateEl.classList.remove('ti-date-real')
-      if (dateEl.hasChildNodes()) dateEl.replaceChildren()
-      return
-    }
-
-    const dateTime = posted.toISOString().slice(0, 10)
-    const formattedDate = tiDateFormatter.format(posted)
-    const existingTime = dateEl.querySelector('time')
-    if (
-      existingTime?.dateTime === dateTime
-      && existingTime.textContent === formattedDate
-    ) {
-      dateEl.classList.add('ti-date-real')
-      return
-    }
-
-    const time = document.createElement('time')
-    time.dateTime = dateTime
-    time.textContent = formattedDate
-    dateEl.replaceChildren(time)
-    dateEl.classList.add('ti-date-real')
-  })
-}
-
-function formatReviewDate(value?: string) {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined
-
-  const date = new Date(`${value}T12:00:00.000Z`)
-  if (
-    Number.isNaN(date.getTime())
-    || date.toISOString().slice(0, 10) !== value
-  ) {
-    return undefined
-  }
-
-  return tiDateFormatter.format(date)
-}
-
 export type FallbackReview = {
   author: string
   rating: number
   quote: string
-  /** Source review date in YYYY-MM-DD format; omit it when unavailable. */
   date?: string
   source?: string
 }
@@ -125,11 +62,6 @@ export function TrustindexReviews({
       const widgetContainer = container.querySelector('.ti-widget-container')
       if (!widgetContainer) return
 
-      widgetContainer.querySelectorAll('.ti-review-item').forEach((item) => {
-        const name = item.querySelector('.ti-name')?.textContent?.trim() ?? ''
-        if (/^nmas\b/i.test(name)) item.remove()
-      })
-
       const groups = new Map<string, Element[]>()
       widgetContainer
         .querySelectorAll('.ti-review-item:not(.ti-cloned)')
@@ -169,18 +101,15 @@ export function TrustindexReviews({
       }
     }
 
-    const processWidget = () => {
-      applyRealTrustindexDates(container)
+    const observer = new MutationObserver(() => {
       markReadyIfMounted()
-    }
-
-    const observer = new MutationObserver(processWidget)
+    })
     observer.observe(container, {
       childList: true,
       subtree: true,
       attributes: true,
     })
-    window.addEventListener('widget-ready', processWidget)
+    window.addEventListener('widget-ready', markReadyIfMounted)
 
     const alreadyInitialized = Boolean(
       container.querySelector('[data-ti-widget-inited], .ti-widget'),
@@ -198,11 +127,11 @@ export function TrustindexReviews({
       }
     }
 
-    queueMicrotask(processWidget)
+    queueMicrotask(markReadyIfMounted)
 
     return () => {
       observer.disconnect()
-      window.removeEventListener('widget-ready', processWidget)
+      window.removeEventListener('widget-ready', markReadyIfMounted)
       container.innerHTML = ''
     }
   }, [])
@@ -219,34 +148,26 @@ export function TrustindexReviews({
         >
           {fallbackReviews.length > 0 ? (
             <div className="review-grid">
-              {fallbackReviews.map((review) => {
-                const formattedDate = formatReviewDate(review.date)
-                return (
-                  <article
-                    key={`${review.author}-${review.date ?? review.quote.slice(0, 24)}`}
-                    className="review-card"
+              {fallbackReviews.map((review) => (
+                <article
+                  key={`${review.author}-${review.date ?? review.quote.slice(0, 24)}`}
+                  className="review-card"
+                >
+                  <p
+                    className="review-rating"
+                    aria-label={`${review.rating} out of 5 stars`}
                   >
-                    <p
-                      className="review-rating"
-                      aria-label={`${review.rating} out of 5 stars`}
-                    >
-                      {'★'.repeat(Math.max(0, Math.min(5, Math.round(review.rating))))}
-                      {'☆'.repeat(5 - Math.max(0, Math.min(5, Math.round(review.rating))))}
-                      {review.source ? ` · ${review.source}` : ' · Google Review'}
-                    </p>
-                    <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
-                    <p>
-                      {review.author}
-                      {formattedDate && (
-                        <>
-                          {' · '}
-                          <time dateTime={review.date}>{formattedDate}</time>
-                        </>
-                      )}
-                    </p>
-                  </article>
-                )
-              })}
+                    {'★'.repeat(Math.max(0, Math.min(5, Math.round(review.rating))))}
+                    {'☆'.repeat(Math.max(0, 5 - Math.max(0, Math.min(5, Math.round(review.rating)))))}
+                    {review.source ? ` · ${review.source}` : ' · Google Review'}
+                  </p>
+                  <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
+                  <p>
+                    {review.author}
+                    {review.date ? ` · ${review.date}` : ''}
+                  </p>
+                </article>
+              ))}
             </div>
           ) : (
             <div className="review-card" style={{ minHeight: 'auto', marginTop: '24px' }}>

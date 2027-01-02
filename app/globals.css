@@ -82,6 +82,7 @@ button, input, select, textarea { font: inherit; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ''; }
 .display { font-size: clamp(3.2rem, 7.4vw, 6.6rem); line-height: .96; letter-spacing: -.075em; font-weight: 500; text-wrap: balance; }
+.hero-section h1, .page-intro h1 { text-wrap: balance; }
 .section-pad { padding-block: clamp(72px, 9vw, 130px); }
 .dark-section { color: var(--color-text-light); background: var(--color-primary); }
 .brand-accent { color: var(--color-primary); }
@@ -271,7 +272,7 @@ button, input, select, textarea { font: inherit; }
 .project-description { max-width: 410px; margin-top: 10px; color: var(--muted-foreground); font-size: 13px; line-height: 1.65; }
 .project-meta .line-link { flex: 0 0 auto; margin-top: 30px; font-size: 12px; }
 .project-meta .line-link { margin-top: auto; }
-.ti-widget .ti-date:not(.ti-date-real) { display: none !important; }
+.ti-widget .ti-date { display: none !important; }
 .concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .concept-card { min-height: 180px; padding: 24px; background: var(--secondary); color: var(--secondary-foreground); }
 .concept-card .eyebrow { color: var(--accent); font-size: 9px; }
@@ -665,7 +666,9 @@ button, input, select, textarea { font: inherit; }
   }
   .display,
   .hero-section h1,
-  .page-intro h1 {
+  .hero-section h1.display,
+  .page-intro h1,
+  .page-intro h1.display {
     font-size: clamp(1.85rem, 7.2vw, 2.5rem);
     line-height: 1.08;
     text-wrap: balance;
@@ -676,7 +679,8 @@ button, input, select, textarea { font: inherit; }
     align-items: center;
     padding-block: 8px;
   }
-  .hero-copy {
+  .hero-copy,
+  .page-intro > p {
     padding-right: 12px;
   }
   .faq-list summary {
@@ -700,7 +704,9 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 399px) {
   .display,
   .hero-section h1,
-  .page-intro h1 {
+  .hero-section h1.display,
+  .page-intro h1,
+  .page-intro h1.display {
     font-size: clamp(1.65rem, 7.5vw, 1.85rem);
     line-height: 1.08;
   }
