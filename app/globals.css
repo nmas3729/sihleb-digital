@@ -271,7 +271,7 @@ button, input, select, textarea { font: inherit; }
 .project-description { max-width: 410px; margin-top: 10px; color: var(--muted-foreground); font-size: 13px; line-height: 1.65; }
 .project-meta .line-link { flex: 0 0 auto; margin-top: 30px; font-size: 12px; }
 .project-meta .line-link { margin-top: auto; }
-.ti-widget .ti-date { display: none !important; }
+.ti-widget .ti-date:not(.ti-date-real) { display: none !important; }
 .concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .concept-card { min-height: 180px; padding: 24px; background: var(--secondary); color: var(--secondary-foreground); }
 .concept-card .eyebrow { color: var(--accent); font-size: 9px; }
