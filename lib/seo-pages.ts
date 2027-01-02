@@ -503,7 +503,7 @@ export const industryPages: IndustryPageContent[] = [
     h1: 'Digital solutions for mining and industrial service businesses',
     description: 'Present capabilities and coverage while improving quotations, procurement enquiries and operational coordination.',
     serviceType: 'Digital solutions for mining and industrial service businesses',
-    intro: 'Mining suppliers and service businesses may need to present capabilities, operating scope, sectors served and practical procurement information. SihleB can improve customer understanding and scope quotations, enquiry management or operational integrations behind the website. A labelled sample workflow is shown instead of linking to the Siko Mining Services website.',
+    intro: 'Mining suppliers and service businesses may need to present capabilities, operating scope, sectors served and practical procurement information. SihleB can improve customer understanding and scope quotations, enquiry management or operational integrations behind the website. Siko Mining Services is linked as a client website preview, not as a performance case study.',
     projectSlugs: ['siko-mining-services'],
     sections: [
       {

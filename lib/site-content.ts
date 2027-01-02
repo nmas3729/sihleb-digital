@@ -78,7 +78,7 @@ export const localProjects: LocalProject[] = [
     description: 'Presents mining services and sector credentials in a clear, mobile-ready route to enquiries.',
     projectType: 'client',
     destination: 'https://sikomining.co.za/',
-    liveLinkEnabled: false,
+    liveLinkEnabled: true,
   },
   {
     slug: 'nmas-innovations',
