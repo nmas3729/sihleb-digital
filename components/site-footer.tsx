@@ -14,7 +14,7 @@ export function SiteFooter() {
           <p className="footer-identity">SihleB Digital Studio, a division of NMAS Innovations (Pty) Ltd (Reg. No. 2023/727067/07)</p>
         </div>
         <div className="footer-grid">
-          <nav className="footer-links" aria-label="Explore"><h2 className="footer-label">Explore</h2><Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/pricing">Pricing</Link><Link href="/express">Managed Plans</Link></nav>
+          <nav className="footer-links" aria-label="Explore"><h2 className="footer-label">Explore</h2><Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/industries">Industries</Link><Link href="/pricing">Pricing</Link><Link href="/express">Managed Plans</Link></nav>
           <nav className="footer-links" aria-label="Company"><h2 className="footer-label">Company</h2><Link href="/about">About</Link><Link href="/insights">Insights</Link></nav>
           <nav className="footer-links" aria-label="Support"><h2 className="footer-label">Support</h2><Link href="/portal-preview">Client Support</Link><Link href="/website-check">Website Check</Link><Link href="/contact">Contact</Link></nav>
           <nav className="footer-links" aria-label="Legal"><h2 className="footer-label">Legal</h2><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms">Terms of service</Link><Link href="/cookie-policy">Cookie policy</Link></nav>

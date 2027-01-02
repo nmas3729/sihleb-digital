@@ -9,6 +9,8 @@ export type LocalProject = {
   description: string
   projectType: 'client' | 'internal' | 'parent-company'
   destination: string
+  industryHref?: string
+  liveLinkEnabled?: boolean
 }
 
 export const localProjects: LocalProject[] = [
@@ -21,6 +23,7 @@ export const localProjects: LocalProject[] = [
     description: 'Directs Gauteng and Mpumalanga repair enquiries straight to phone or WhatsApp instead of replacement guesswork.',
     projectType: 'client',
     destination: 'https://spotinverterrepairs.co.za/',
+    industryHref: '/industries/solar-energy',
   },
   {
     slug: 'travel-class-sa',
@@ -31,6 +34,7 @@ export const localProjects: LocalProject[] = [
     description: 'Organises leisure, group, and corporate travel options around fast consultant quote requests.',
     projectType: 'client',
     destination: 'https://travelclasssa.com/',
+    industryHref: '/industries/travel-tourism',
   },
   {
     slug: 'eclipse-power-energy',
@@ -41,6 +45,7 @@ export const localProjects: LocalProject[] = [
     description: 'Groups solar kits and hardware so home, commercial, and industrial buyers can request quotes quickly.',
     projectType: 'client',
     destination: 'https://eclipsepower.co.za/',
+    industryHref: '/industries/solar-energy',
   },
   {
     slug: 'lolly-beauty-bar',
@@ -51,6 +56,7 @@ export const localProjects: LocalProject[] = [
     description: 'Showcases nail treatments and funnels visitors straight into booking.',
     projectType: 'client',
     destination: 'https://lollybeautybar.co.za/',
+    industryHref: '/industries/beauty-wellness',
   },
   {
     slug: 'armstrong-svt',
@@ -61,6 +67,7 @@ export const localProjects: LocalProject[] = [
     description: 'Pairs company background and manufacturing range with clear contact paths.',
     projectType: 'client',
     destination: 'https://armstrongsvt.co.za/',
+    industryHref: '/industries/manufacturing',
   },
   {
     slug: 'siko-mining-services',
@@ -71,6 +78,7 @@ export const localProjects: LocalProject[] = [
     description: 'Presents mining services and sector credentials in a clear, mobile-ready route to enquiries.',
     projectType: 'client',
     destination: 'https://sikomining.co.za/',
+    liveLinkEnabled: false,
   },
   {
     slug: 'nmas-innovations',

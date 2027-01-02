@@ -90,7 +90,7 @@ export function IndustryEntrySections({ industry }: { industry: IndustryEntry })
               <h2 className="section-title">A relevant project or sample workflow.</h2>
             </div>
           </div>
-          {project ? (
+          {project && project.liveLinkEnabled !== false ? (
             <article className="insight-card">
               <span className="eyebrow">
                 {industry.clientProject?.internal ? 'Internal project preview' : 'Verified client website preview'}

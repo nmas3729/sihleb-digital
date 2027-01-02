@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { localProjects, type LocalProject } from '@/lib/site-content'
 
 export function ProjectShowcase({ limit, projects: selectedProjects, workLabels = false }: { limit?: number; projects?: readonly LocalProject[]; workLabels?: boolean }) {
@@ -26,12 +27,19 @@ export function ProjectShowcase({ limit, projects: selectedProjects, workLabels 
                       ? 'Internal project'
                       : workLabels ? 'Live client' : 'Client project'}
                 </span>
-                <h2>{project.title}</h2>
+                <h3>{project.title}</h3>
                 <p className="project-category">{project.category}</p>
                 <p className="project-description">{project.description}</p>
-                <a className="line-link" href={project.destination} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${project.title} website (opens in a new tab)`}>
-                  {project.projectType === 'parent-company' ? 'Visit NMAS website' : 'Visit website'}
-                </a>
+                {project.liveLinkEnabled !== false && (
+                  <a className="line-link" href={project.destination} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${project.title} website (opens in a new tab)`}>
+                    {project.projectType === 'parent-company' ? 'Visit NMAS website' : 'Visit website'}
+                  </a>
+                )}
+                {project.industryHref && (
+                  <Link className="line-link" href={project.industryHref}>
+                    Explore related industry
+                  </Link>
+                )}
               </div>
             </div>
           </article>
