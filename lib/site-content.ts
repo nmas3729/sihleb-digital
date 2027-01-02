@@ -272,7 +272,7 @@ export const localInsights: LocalInsight[] = [
     slug: 'custom-build-or-template',
     title: 'Custom Website or Template: When Each Makes Commercial Sense',
     category: 'Website planning',
-    description: 'A custom build allows more control over page structure. A fixed layout can suit a narrower brief with clear limits on pages and features.',
+    description: 'A custom build allows more control over page structure. A fixed layout can suit a narrower brief built around one clear offer and fast contact.',
     date: '2026-11-25',
     sections: [
       {
@@ -309,7 +309,7 @@ export const localInsights: LocalInsight[] = [
     slug: 'website-cost-south-africa',
     title: 'What Actually Drives Website Cost for South African Businesses?',
     category: 'Website pricing',
-    description: 'Page count matters, but scope, content, integrations and the decisions required to launch also affect a website quote.',
+    description: 'Business outcomes, content readiness, integrations, and the decisions required to launch shape a website quote.',
     date: '2026-11-18',
     sections: [
       {
@@ -323,7 +323,7 @@ export const localInsights: LocalInsight[] = [
         paragraphs: [
           'Page count and content structure matter. A three-page site and a ten-page site require different planning, design and content population. A page with a clear purpose and supplied copy is also different from a page that needs a new information structure or a complex interactive journey.',
           'Design and page structure also affect scope. Essential includes a custom design and a mobile-ready layout for up to three pages. Launch adds custom page layouts for up to five pages. Growth supports up to ten pages with conversion-focused structure. Signature includes project-specific UX planning and a custom design system.',
-          'Functionality influences the work. WhatsApp and direct email links let visitors contact you. An API-connected enquiry form, analytics and lead tracking, e-commerce or a third-party API integration require additional development and testing. For Essential, a custom API contact form is an optional add-on rather than part of the base scope.',
+          'Functionality influences the work. One-tap WhatsApp and email buttons let visitors contact you. An API-connected enquiry form, analytics and lead tracking, e-commerce or a third-party API integration require additional development and testing. For Essential, a custom API contact form is an optional add-on rather than part of the base scope.',
           'Readiness and coordination affect how efficiently a project can move. Final copy, images, brand assets, decision-makers and access to required services all matter. Delayed inputs can extend the calendar even when the technical scope is unchanged.',
         ],
       },

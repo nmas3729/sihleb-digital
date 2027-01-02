@@ -117,16 +117,7 @@ function ConceptWork() {
   return <section id="concept-directions" className="section-pad"><div className="wrap"><div className="section-heading"><div><span className="eyebrow">Exploration only</span><h2 className="section-title">Concept directions</h2></div><p className="body-copy">These are presentation concepts, not commissioned client projects or business outcomes.</p></div><div className="concept-grid">{concepts.map(([name, type]) => <article key={name} className="concept-card"><span className="eyebrow">Concept work</span><h3>{name}</h3><p>{type}</p></article>)}</div></div></section>
 }
 
-const packages = onceOffWebsitePackages.map((plan) => {
-  const features = plan.name === 'Essential'
-    ? ['Custom design for the agreed scope', 'Mobile-ready layout', 'WhatsApp and direct email links', 'Custom API contact form available as an optional add-on']
-    : plan.name === 'Launch'
-      ? ['Custom page layouts', 'Foundational SEO', 'Custom API-connected enquiry form', 'WhatsApp integration']
-      : plan.name === 'Growth'
-        ? ['Conversion-focused structure', 'Analytics and lead tracking', 'Speed tuning', 'Custom API enquiry forms']
-        : ['Project-specific UX planning', 'Custom design system', 'E-commerce or third-party API integrations', 'Priority technical support']
-  return { ...plan, features }
-})
+const packages = onceOffWebsitePackages
 
 export function RegionalPricingSummary() {
   return (
@@ -197,6 +188,8 @@ export function ContactPage({ service, packageName }: { service?: string; packag
 
 export function FAQPage() {
   const faqs = [
+    ['What is the difference between Essential and Express?', "Essential gives your business dedicated custom pages for your services, hosted and looked after with defined monthly improvements and designer access. Express is a fixed-scope, single-page website custom built on SihleB's in-house layout."],
+    ['What is the once-off payment schedule?', 'Once-off payment schedule: 30% deposit to confirm scope and start design and development; 40% milestone payment on review of the working staging build; 30% final balance prior to live launch and handover.'],
     ['How much does a website cost?', 'The Essential once-off website package starts at R8,890. Larger sites, e-commerce, integrations and strategy are quoted against the agreed scope.'],
     ['How long does a website take?', 'Eligible projects can take 3–5 days once scope, the initial payment and required content are confirmed. Larger projects, custom integrations, late content and delayed feedback can extend the timeline.'],
     ['Do you provide copywriting?', 'SihleB can help structure and refine supplied content. Full copywriting and photography can be added where needed and scoped separately.'],
