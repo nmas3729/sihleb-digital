@@ -48,7 +48,12 @@ export const metadata: Metadata = {
   },
 }
 
-export const viewport: Viewport = { colorScheme: 'light', themeColor: '#071A23' }
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  colorScheme: 'light',
+  themeColor: '#071A23',
+}
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en-ZA" className="bg-background" data-scroll-behavior="smooth"><body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}><a className="skip-link" href="#main-content">Skip to main content</a><JsonLd data={layoutStructuredData} /><SiteHeader /><div id="main-content" tabIndex={-1}>{children}</div><AnalyticsConsent /><SiteFooter /><FloatingWhatsApp /></body></html>

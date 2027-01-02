@@ -4,6 +4,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+html,
+body {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a,
+code,
+.footer-identity {
+  overflow-wrap: anywhere;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -621,6 +638,37 @@ button, input, select, textarea { font: inherit; }
   .managed-plan-reassurance { align-items: flex-start; flex-direction: column; gap: 5px; }
   .managed-plan-reassurance p { text-align: left; }
   .managed-plan-options p + p { border-top: 1px solid var(--border); border-left: 0; }
+}
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .ti-widget,
+  .ti-widget-container {
+    max-width: 100%;
+  }
+  .mobile-nav-toggle,
+  .support-dropdown-btn,
+  .support-dropdown-menu a,
+  .main-nav-link,
+  .nav-cta,
+  .faq-list summary,
+  .btn,
+  .optionCard,
+  .problemOption,
+  .budgetOption,
+  .checkOption,
+  .footer-links a {
+    min-height: 44px;
+  }
+  .faq-list summary {
+    padding-block: 10px;
+  }
+  .footer-links a {
+    align-items: center;
+  }
 }
 @media (max-width: 480px) {
   .form-fields { grid-template-columns: 1fr; }

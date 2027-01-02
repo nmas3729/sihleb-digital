@@ -349,3 +349,11 @@
   .controls { align-items: stretch; flex-direction: column-reverse; }
   .controls button { width: 100%; justify-content: center; }
 }
+@media (max-width: 767px) {
+  .optionCard,
+  .problemOption,
+  .budgetOption,
+  .checkOption {
+    min-height: 44px;
+  }
+}
