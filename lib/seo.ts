@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pricingData } from '@/data/pricing'
 
 import { DEFAULT_SITE_URL } from './env'
 
@@ -27,7 +28,7 @@ export const staticPageMetadata = {
   },
   express: {
     title: 'Express and Essential Managed Plans',
-    description: 'Compare Express R450/month and Essential R950/month managed website plans, including hosting, Website Care and ongoing support.',
+    description: `Compare ${pricingData.managed.plans[0].priceLabel} and ${pricingData.managed.plans[1].priceLabel} managed website plans, including hosting, Website Care and ongoing support.`,
   },
   contact: {
     title: 'Tell Us What Is Slowing Your Business Down',

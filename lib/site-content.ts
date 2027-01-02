@@ -1,3 +1,5 @@
+import { pricingData } from '@/data/pricing'
+
 export type LocalProject = {
   slug: string
   title: string
@@ -137,7 +139,7 @@ export const localResources: Record<string, LocalResource> = {
     category: 'Hosting and support',
     description: 'Managed website hosting, SSL, daily backups and practical support for South African businesses.',
     paragraphs: [
-      'Standalone managed hosting starts from R250 per month. Qualifying website packages include 12 months of managed hosting, with renewal at R149.99 per month after the included period.',
+      `Standalone managed hosting starts from ${pricingData.legacy.standaloneHosting}. Qualifying website packages include ${pricingData.disclosures.onceOffYearOne.toLowerCase()}, with renewal at ${pricingData.onceOff.hostingRenewal} after the included period.`,
       'Support scope, renewals and responsibilities are confirmed before hosting begins.',
     ],
   },
@@ -146,7 +148,7 @@ export const localResources: Record<string, LocalResource> = {
     category: 'Maintenance',
     description: 'Ongoing website maintenance and practical support with scope agreed before work begins.',
     paragraphs: [
-      'Maintenance is available from R450 per month, with the service scope agreed to the updates and support required.',
+      `Maintenance is available from ${pricingData.legacy.maintenance}, with the service scope agreed to the updates and support required.`,
       'Hosting, maintenance and support can remain separate or be included together in a written arrangement.',
     ],
   },
@@ -293,7 +295,7 @@ export const localInsights: LocalInsight[] = [
         paragraphs: [
           'A custom build can suit a business with several services, different audiences or specific requirements for how visitors find information and enquire. Pages and layouts are planned around the content and business priorities rather than a fixed structure.',
           'It can also suit projects that need custom enquiry handling, analytics and lead tracking, e-commerce or third-party API integrations. These features need to be included in the agreed scope; “custom” does not mean every idea is included without limit.',
-          'SihleB’s studio packages are designed and built from scratch. Their starting prices range from R8,890 for Essential to R32,000+ for Signature, with Launch at R14,780 and Growth at R18,500. The right tier depends on the agreed outcomes, customer actions, functionality and strategic work.',
+          `SihleB’s studio packages are designed and built from scratch. Their starting prices are ${pricingData.onceOff.packages.map((plan) => `${plan.price} for ${plan.name}`).join(', ')}. The right tier depends on the agreed outcomes, customer actions, functionality and strategic work.`,
         ],
       },
       {
@@ -315,7 +317,7 @@ export const localInsights: LocalInsight[] = [
       {
         paragraphs: [
           'Website prices are difficult to compare when the scope is unclear. One quote may cover a few pages and a simple enquiry form. Another may include more content, custom integrations or e-commerce. Page count matters, but it does not describe the whole project.',
-          'At SihleB Digital Studio, the published starting points are R8,890 for Essential, R14,780 for Launch, R18,500 for Growth, and R32,000+ for Signature. They are different levels of scope, not four names for the same deliverable.',
+          `At SihleB Digital Studio, the published starting points are ${pricingData.onceOff.packages.map((plan) => `${plan.price} for ${plan.name}`).join(', ')}. They are different levels of scope, not four names for the same deliverable.`,
         ],
       },
       {
@@ -333,17 +335,14 @@ export const localInsights: LocalInsight[] = [
           'These packages have different page limits, functionality and levels of strategic work:',
         ],
         list: [
-          'Essential — R8,890: a clear custom-built online presence for a core offer, trust-building content and phone, email or WhatsApp enquiry capture.',
-          'Launch — R14,780: dedicated service positioning and structured quote or enquiry capture across a multi-service offer.',
-          'Growth — R18,500: expanded service architecture, lead qualification flows and connected enquiry handling for multi-service teams.',
-          'Signature — R32,000+: project-specific UX planning, a custom design system, e-commerce or third-party API integrations and priority technical support. The final scope is agreed for the project.',
+          ...pricingData.onceOff.packages.map((plan) => `${plan.name} — ${plan.price}: ${plan.summary}`),
         ],
       },
       {
         heading: 'What to ask before comparing quotes',
         paragraphs: [
           'Ask what the build includes, what you need to supply, how custom features are scoped and what support is available after launch. Compare the work and responsibilities, not just the headline price. Choose a scope that meets the business’s needs now, and ask what it would take to add pages or features later.',
-          'Qualifying website packages include three business email accounts for the first 12 months. After the first year, business email renews at R35.99 per mailbox per month (three mailboxes: R107.97 per month).',
+          `Qualifying website packages include ${pricingData.onceOff.emailAccounts} business email accounts for the first 12 months. After the first year, business email renews at ${pricingData.onceOff.mailboxRenewal} (three mailboxes: ${pricingData.onceOff.threeMailboxRenewal}).`,
         ],
       },
     ],

@@ -12,8 +12,9 @@ import {
   type ServiceAreaPlace,
   type ServiceAreaPageContent,
 } from '@/lib/seo-pages'
-import { localProjects } from '@/lib/site-content'
 import { createBreadcrumbStructuredData, createServiceStructuredData } from '@/lib/seo'
+import { industryRegistry, industryHubsBySlug } from '@/data/industries'
+import { IndustryEntrySections } from '@/components/industry-entry-sections'
 import { notFound } from 'next/navigation'
 
 const serviceAreaIndexBreadcrumbs: BreadcrumbItem[] = [
@@ -216,14 +217,25 @@ export function IndustryIndexPage() {
       />
       <section className="section-pad">
         <div className="wrap insight-grid">
-          {industryPages.map((industry) => (
+          {industryPages.map((industry) => {
+            const hub = industryHubsBySlug[industry.slug]
+            const children = industryRegistry.filter((entry) => entry.hubSlug === industry.slug)
+            return (
             <article className="insight-card" key={industry.slug}>
-              <span className="eyebrow">Website planning / {industry.name}</span>
-              <h2>{industry.h1}</h2>
-              <p>{industry.description}</p>
-              <Link className="line-link" href={`/industries/${industry.slug}`}>Explore {industry.name} website planning <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              <span className="eyebrow">Website planning / {hub.name}</span>
+              <h2>{hub.h1}</h2>
+              <p>{hub.metaDescription}</p>
+              <Link className="line-link" href={`/industries/${hub.slug}`}>Explore {hub.name} website planning <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              <nav className="service-area-links" aria-label={`${hub.name} sub-industries`}>
+                {children.map((child) => (
+                  <Link href={`/industries/${child.hubSlug}/${child.slug}`} key={child.slug}>
+                    {child.name}<ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                ))}
+              </nav>
             </article>
-          ))}
+            )
+          })}
         </div>
       </section>
       <section className="section-pad section-muted">
@@ -252,19 +264,10 @@ function getIndustryBreadcrumbs(industry: IndustryPageContent): BreadcrumbItem[]
 
 export function IndustryPage({ slug }: { slug: string }) {
   const industry = industryPagesBySlug[slug]
-  if (!industry) notFound()
+  const industryEntry = industryHubsBySlug[slug]
+  if (!industry || !industryEntry) notFound()
 
   const breadcrumbs = getIndustryBreadcrumbs(industry)
-  const projects = industry.projectSlugs.map((projectSlug) => {
-    const project = localProjects.find((candidate) => candidate.slug === projectSlug)
-    if (!project) throw new Error(`Industry page "${slug}" references missing project "${projectSlug}".`)
-    return project
-  })
-  const serviceStructuredData = createServiceStructuredData({
-    slug: `industries/${slug}`,
-    title: industry.h1,
-    description: industry.description,
-  })
   const audienceLabel = industry.slug === 'technology-ict'
     ? 'technology or professional services'
     : industry.name.toLowerCase()
@@ -272,11 +275,10 @@ export function IndustryPage({ slug }: { slug: string }) {
   return (
     <main>
       <JsonLd data={createBreadcrumbStructuredData(breadcrumbs)} />
-      {serviceStructuredData && <JsonLd data={serviceStructuredData} />}
       <PageIntro
         eyebrow={`Website design / ${industry.name}`}
-        title={industry.h1}
-        description={industry.description}
+        title={industryEntry.h1}
+        description={industryEntry.metaDescription}
         breadcrumbs={breadcrumbs}
       />
       <section className="section-pad">
@@ -291,44 +293,7 @@ export function IndustryPage({ slug }: { slug: string }) {
           ))}
         </div>
       </section>
-      <section className="section-pad section-muted">
-        <div className="wrap">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">Portfolio references</span>
-              <h2 className="section-title">Related website previews.</h2>
-            </div>
-          </div>
-          <div className="insight-grid">
-            {projects.map((project) => (
-              <article className="insight-card" key={project.slug}>
-                <span className="eyebrow">{project.projectType === 'internal' ? 'Internal project preview' : 'Client website preview'}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description} This link opens the existing project destination; no performance results are claimed.</p>
-                <a className="line-link" href={project.destination} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${project.title} website (opens in a new tab)`}>
-                  Visit website <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section-pad">
-        <div className="wrap about-grid">
-          <div>
-            <span className="eyebrow">Frequently asked questions</span>
-            <h2 className="section-title">Scope, features and expectations.</h2>
-          </div>
-          <div className="faq-list">
-            {industry.faqs.map((faq) => (
-              <details key={faq.question}>
-                <summary>{faq.question}</summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <IndustryEntrySections industry={industryEntry} />
       <CTA
         title={`Have a digital or operational challenge in ${audienceLabel}?`}
         label="Discuss the problem"

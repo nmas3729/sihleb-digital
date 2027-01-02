@@ -5,6 +5,7 @@ import { ClosingActionStrip, HomepageBento, HomepageExperience } from '@/compone
 import { ProjectShowcase } from '@/components/project-showcase'
 import { TrustindexReviews } from '@/components/TrustindexReviews'
 import { JsonLd } from '@/components/json-ld'
+import { pricingData } from '@/data/pricing'
 import { homepageProjects } from '@/lib/site-content'
 import styles from '@/components/homepage-experience.module.css'
 import { createPageMetadata, SITE_URL } from '@/lib/seo'
@@ -72,7 +73,7 @@ export default function HomePage() {
                     <p className={styles.heroCtaDescription}>Explore website, custom system and automation costs.</p>
                   </div>
                 </div>
-                <p className={styles.heroRecommendation}><strong>Essential — R950/month</strong><span>· Recommended starting point</span></p>
+                <p className={styles.heroRecommendation}><strong>{pricingData.managed.plans[1].priceLabel}</strong><span>· Recommended starting point</span></p>
                 <div className={styles.googleTrust} role="img" aria-label="Five stars rating on Google">
                   <Image src="/images/google-reviews-mark.png" alt="Five stars rating on Google" width={363} height={72} sizes="220px" />
                 </div>
@@ -142,7 +143,7 @@ export default function HomePage() {
               <article className={`pricing-card managed-plan-card managed-plan-featured ${styles.essentialCard}`}>
                 <span className={`eyebrow ${styles.recommendedLabel}`}>Recommended</span>
                 <h3 className="eyebrow">Essential</h3>
-                <p className="pricing-price">R950<span className="price-unit">/month</span></p>
+                <p className="pricing-price">{pricingData.managed.plans[1].amountLabel}<span className="price-unit">/month</span></p>
                 <p className="service-copy">Dedicated custom pages for your services, hosted and looked after with ongoing updates as your business grows.</p>
                 <p className="service-copy">Monthly website improvements and designer access, subject to the plan’s defined allowances.</p>
                 <Link href="/express#essential" className={`line-link ${styles.planLink}`}>Explore Essential <ArrowUpRight size={15} aria-hidden="true" /></Link>
@@ -150,7 +151,7 @@ export default function HomePage() {
               <article className={`pricing-card managed-plan-card ${styles.expressCard}`}>
                 <span className="eyebrow">Entry-level fixed scope</span>
                 <h3 className="eyebrow">Express</h3>
-                <p className="pricing-price">R450<span className="price-unit">/month</span></p>
+                <p className="pricing-price">{pricingData.managed.plans[0].amountLabel}<span className="price-unit">/month</span></p>
                 <p className="service-copy">A fixed-scope, single-page website, custom built on SihleB’s in-house layout. Personalised with your logo, colours, copy and photos—not a bought template.</p>
                 <Link href="/express" className={`line-link ${styles.planLink}`}>See the plan details <ArrowUpRight size={15} aria-hidden="true" /></Link>
               </article>

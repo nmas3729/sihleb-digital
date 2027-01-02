@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:mock-resend": "node scripts/dev-mock-resend.mjs",
-    "build": "next build",
+    "build": "node --import ./scripts/register-typescript-loader.mjs scripts/validate-industries.ts && next build",
     "start": "next start",
     "lint": "eslint",
     "test:contact": "node --import ./scripts/register-typescript-loader.mjs --test lib/*.test.mjs"

@@ -9,6 +9,7 @@ import { EnquirySuccessDialog } from '@/components/enquiry-success-dialog'
 import { getContactFormApiError } from '@/lib/contact-form-errors'
 import { isGenuineEmailDelivery } from '@/lib/enquiry-success'
 import { createWhatsAppUrl } from '@/lib/whatsapp'
+import { contactBudgetOptions } from '@/data/pricing'
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
 
@@ -139,7 +140,7 @@ export function EnquiryForm({ initialService, initialPackage }: EnquiryFormProps
         {selectedPackage && <p className="form-context full-field">Package of interest: <strong>{selectedPackage}</strong></p>}
         <input type="hidden" name="package" value={selectedPackage} />
         {fieldErrors.package && <span className="field-error full-field" id="contact-package-error">{fieldErrors.package}</span>}
-        <label className="field">Estimated budget<select name="budget" defaultValue="" aria-invalid={Boolean(fieldErrors.budget)} aria-describedby={fieldErrors.budget ? 'contact-budget-error' : undefined}><option value="">Select a range (optional)</option><option>Managed plan (R450–R950/month)</option><option>R8,890–R14,779</option><option>R14,780–R18,499</option><option>R18,500–R31,999</option><option>R32,000+</option><option>Not sure yet</option></select>{fieldErrors.budget && <span className="field-error" id="contact-budget-error">{fieldErrors.budget}</span>}</label>
+        <label className="field">Estimated budget<select name="budget" defaultValue="" aria-invalid={Boolean(fieldErrors.budget)} aria-describedby={fieldErrors.budget ? 'contact-budget-error' : undefined}><option value="">Select a range (optional)</option>{contactBudgetOptions.map((option) => <option key={option}>{option}</option>)}</select>{fieldErrors.budget && <span className="field-error" id="contact-budget-error">{fieldErrors.budget}</span>}</label>
         <label className="field full-field">Tell us a little about your project<textarea name="details" rows={5} maxLength={2000} placeholder="What does your business do, and what would you like your website to achieve?" aria-invalid={Boolean(fieldErrors.details)} aria-describedby={fieldErrors.details ? 'contact-details-error' : undefined} />{fieldErrors.details && <span className="field-error" id="contact-details-error">{fieldErrors.details}</span>}</label>
         <label className="consent-field full-field"><input type="checkbox" name="consent" required aria-invalid={Boolean(fieldErrors.consent)} aria-describedby={fieldErrors.consent ? 'contact-consent-error' : undefined} /><span>I agree to send these enquiry details to SihleB by email.</span>{fieldErrors.consent && <span className="field-error" id="contact-consent-error">{fieldErrors.consent}</span>}</label>
       </div>

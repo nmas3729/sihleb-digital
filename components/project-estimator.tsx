@@ -7,6 +7,7 @@ import { submitContactEnquiry } from '@/app/actions/forms'
 import { isGenuineEmailDelivery } from '@/lib/enquiry-success'
 import { customBudgetOptions, estimatorDisclaimers, estimatorManagedPlans, onceOffBudgetOptions, onceOffWebsitePackages, type EstimatorPath } from '@/lib/project-estimator'
 import { createWhatsAppUrl } from '@/lib/whatsapp'
+import { pricingData } from '@/data/pricing'
 import styles from './project-estimator.module.css'
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
@@ -128,11 +129,11 @@ export function ProjectEstimator() {
     const informed = informationAvailable === 'Yes' && discussedInternally !== 'Not yet'
     if (effectivePath === 'managed') return ready && decisionMaker === 'Yes' ? 'Priority' : 'Potential'
     if (effectivePath === 'once-off') {
-      if (budget === 'Below R8,890') return 'Potential'
+      if (budget === pricingData.legacy.onceOffBelowMinimum) return 'Potential'
       if (ready && decisionMaker === 'Yes' && informed) return 'Priority'
       return 'Potential'
     }
-    if (budget === 'Below R20,000') {
+    if (budget === pricingData.legacy.customBudgetBands[0]) {
       if (trading === 'Yes' && problem && currentProcess.trim()) return 'Potential'
       return 'Not Currently Qualified'
     }
@@ -149,13 +150,13 @@ export function ProjectEstimator() {
       return { title: `${plan.label}`, subtitle: 'Monthly subscription', price: `R${plan.monthly}/month`, deposit: plan.deposit }
     }
     if (effectivePath === 'once-off') {
-      if (budget === 'Below R8,890') return { title: 'Below the R8,890 once-off minimum', subtitle: 'An alternative may be more suitable', price: 'Consider Express or Essential Managed Website Plans, or discuss a smaller defined requirement.' }
+      if (budget === pricingData.legacy.onceOffBelowMinimum) return { title: `Below the ${pricingData.onceOff.packages[0].price} once-off minimum`, subtitle: 'An alternative may be more suitable', price: 'Consider Express or Essential Managed Website Plans, or discuss a smaller defined requirement.' }
       return { title: onceOffPackage.name, subtitle: onceOffPackage.scope, price: onceOffPackage.price }
     }
-    if (budget === 'Below R20,000') {
-      return { title: 'Below the R20,000 custom-systems threshold', subtitle: 'An alternative may be more suitable', price: 'Discuss a smaller scoped requirement or an alternative SihleB service.' }
+    if (budget === pricingData.legacy.customBudgetBands[0]) {
+      return { title: `Below the ${pricingData.legacy.customSystemsMinimum} custom-systems threshold`, subtitle: 'An alternative may be more suitable', price: 'Discuss a smaller scoped requirement or an alternative SihleB service.' }
     }
-    return { title: 'Custom Business Systems & Automation', subtitle: 'Minimum qualification threshold', price: 'R20,000+' }
+    return { title: 'Custom Business Systems & Automation', subtitle: 'Minimum qualification threshold', price: pricingData.legacy.customSystemsMinimumPlus }
   }
 
   const estimate = getEstimatePresentation()
@@ -368,7 +369,7 @@ export function ProjectEstimator() {
             <p>Based on the information you have provided, this is an initial indication of the investment for your selected requirements.</p>
             <div className={styles.resultBreakdown}><div><span>{estimate.subtitle}</span><strong>{estimate.price}</strong></div>{estimate.deposit && <div><span>Refundable commitment deposit</span><strong>R{estimate.deposit}</strong></div>}</div>
             {effectivePath === 'managed' && <p className={styles.noLockIn}><strong>No contracts. No commitments.</strong><span>{"Cancel anytime — you stay because you love your site, not because you're locked in."}</span></p>}
-            {effectivePath === 'custom' && budget !== 'Below R20,000' && <p className={styles.disclaimerText}>{estimatorDisclaimers.custom}</p>}
+            {effectivePath === 'custom' && budget !== pricingData.legacy.customBudgetBands[0] && <p className={styles.disclaimerText}>{estimatorDisclaimers.custom}</p>}
             {effectivePath === 'once-off' && <p className={styles.disclaimerText}>{estimatorDisclaimers.onceOff}</p>}
             <p className={styles.disclaimerText}>{estimatorDisclaimers.general}</p>
             {effectivePath === 'managed' && <p className={styles.disclaimerText}>{estimatorDisclaimers.managed}</p>}

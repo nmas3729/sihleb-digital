@@ -95,7 +95,7 @@ export function TrustindexReviews({
     }
 
     const markReadyIfMounted = () => {
-      if (container.querySelector('.ti-widget-container')) {
+      if (container.querySelector('.ti-widget-container .ti-review-item')) {
         deduplicateReviews()
         setWidgetReady(true)
       }
